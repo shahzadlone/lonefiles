@@ -1,0 +1,221 @@
+{
+  "version": 3,
+  "skills": {
+    "adapt": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/adapt/SKILL.md",
+      "skillFolderHash": "3df398fa35d9ae4f875859480c49b0312773559f",
+      "installedAt": "2026-03-29T18:33:37.527Z",
+      "updatedAt": "2026-03-29T18:33:37.527Z"
+    },
+    "animate": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/animate/SKILL.md",
+      "skillFolderHash": "6242b4111ade542a18da2d30869e5714e6ebea99",
+      "installedAt": "2026-03-29T18:33:37.726Z",
+      "updatedAt": "2026-03-29T18:33:37.726Z"
+    },
+    "arrange": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/arrange/SKILL.md",
+      "skillFolderHash": "2bc9212d2a2b2de235dcebd555e812b7996a447a",
+      "installedAt": "2026-03-29T18:33:37.921Z",
+      "updatedAt": "2026-03-29T18:33:37.921Z"
+    },
+    "audit": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/audit/SKILL.md",
+      "skillFolderHash": "46d0962546696aad9095faf527f7e2f24d814c4b",
+      "installedAt": "2026-03-29T18:33:38.300Z",
+      "updatedAt": "2026-03-29T18:33:38.300Z"
+    },
+    "bolder": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/bolder/SKILL.md",
+      "skillFolderHash": "417cf3cecc29e7abb21c820b556a402d29036262",
+      "installedAt": "2026-03-29T18:33:38.508Z",
+      "updatedAt": "2026-03-29T18:33:38.508Z"
+    },
+    "clarify": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/clarify/SKILL.md",
+      "skillFolderHash": "5d53bf731210657a96adaeca9b2973bde636e603",
+      "installedAt": "2026-03-29T18:33:38.760Z",
+      "updatedAt": "2026-03-29T18:33:38.760Z"
+    },
+    "colorize": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/colorize/SKILL.md",
+      "skillFolderHash": "60e43005f7c59158603832dc37ce3a46ef422c7a",
+      "installedAt": "2026-03-29T18:33:38.987Z",
+      "updatedAt": "2026-03-29T18:33:38.987Z"
+    },
+    "critique": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/critique/SKILL.md",
+      "skillFolderHash": "599ee919c700ab236dfb3f594433a5ea16a5b916",
+      "installedAt": "2026-03-29T18:33:39.183Z",
+      "updatedAt": "2026-03-29T18:33:39.183Z"
+    },
+    "delight": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/delight/SKILL.md",
+      "skillFolderHash": "4b80dc3054347940b259e67cc89cb8b0b9ef2ccd",
+      "installedAt": "2026-03-29T18:33:39.472Z",
+      "updatedAt": "2026-03-29T18:33:39.472Z"
+    },
+    "distill": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/distill/SKILL.md",
+      "skillFolderHash": "0f2370ebd61393ff03568ee9a0cda4776748241c",
+      "installedAt": "2026-03-29T18:33:39.929Z",
+      "updatedAt": "2026-03-29T18:33:39.929Z"
+    },
+    "extract": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/extract/SKILL.md",
+      "skillFolderHash": "161565f6471d640fc75725718f9b37906848aa87",
+      "installedAt": "2026-03-29T18:33:40.155Z",
+      "updatedAt": "2026-03-29T18:33:40.155Z"
+    },
+    "frontend-design": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/frontend-design/SKILL.md",
+      "skillFolderHash": "f189767c1df18165c019c0354874fe46064d592b",
+      "installedAt": "2026-03-29T18:33:40.286Z",
+      "updatedAt": "2026-03-29T18:33:40.286Z"
+    },
+    "harden": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/harden/SKILL.md",
+      "skillFolderHash": "8a28ce8076cf52b22ce509d033bd2b81091bcc30",
+      "installedAt": "2026-03-29T18:33:40.366Z",
+      "updatedAt": "2026-03-29T18:33:40.366Z"
+    },
+    "normalize": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/normalize/SKILL.md",
+      "skillFolderHash": "c55efd164085466706df5968919a4693fceaeef8",
+      "installedAt": "2026-03-29T18:33:40.526Z",
+      "updatedAt": "2026-03-29T18:33:40.526Z"
+    },
+    "onboard": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/onboard/SKILL.md",
+      "skillFolderHash": "aea7fd84718820616d767bdafaba13aa43853f9b",
+      "installedAt": "2026-03-29T18:33:40.722Z",
+      "updatedAt": "2026-03-29T18:33:40.722Z"
+    },
+    "optimize": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/optimize/SKILL.md",
+      "skillFolderHash": "184f65b00517eb9612350c8fe5958bed788e0c20",
+      "installedAt": "2026-03-29T18:33:41.014Z",
+      "updatedAt": "2026-03-29T18:33:41.014Z"
+    },
+    "quieter": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/quieter/SKILL.md",
+      "skillFolderHash": "658350979bee5db55d1809781c891f196fd30a07",
+      "installedAt": "2026-03-29T18:33:41.235Z",
+      "updatedAt": "2026-03-29T18:33:41.235Z"
+    },
+    "teach-impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/teach-impeccable/SKILL.md",
+      "skillFolderHash": "6f7fb7c44d29fcc7760b3b6db320f772d89c476a",
+      "installedAt": "2026-03-29T18:33:41.500Z",
+      "updatedAt": "2026-03-29T18:33:41.500Z"
+    },
+    "typeset": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/typeset/SKILL.md",
+      "skillFolderHash": "4b03da6a5ec4abcb9f836943b14cd3cd8dc752d3",
+      "installedAt": "2026-03-29T18:33:41.701Z",
+      "updatedAt": "2026-03-29T18:33:41.701Z"
+    },
+    "overdrive": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/overdrive/SKILL.md",
+      "skillFolderHash": "45f17b570b0fed0709247d6efa1f3e7f0c2dfb81",
+      "installedAt": "2026-03-29T18:33:41.888Z",
+      "updatedAt": "2026-03-29T18:33:41.888Z"
+    },
+    "polish": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/polish/SKILL.md",
+      "skillFolderHash": "fe3d4baa60b9b5c8db22d2f88c38dcf57816b47d",
+      "installedAt": "2026-03-29T18:33:42.014Z",
+      "updatedAt": "2026-03-29T18:33:42.014Z"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
+      "installedAt": "2026-03-29T18:33:48.642Z",
+      "updatedAt": "2026-03-29T18:33:48.642Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-cli",
+    "opencode",
+    "warp",
+    "claude-code",
+    "openclaw"
+  ]
+}
