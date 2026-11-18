@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Apply/check the two explicit, rules-only Rulesync scopes."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check', action='store_true')
+args = parser.parse_args()
+source = Path(__file__).resolve().parent.parent
+home = Path.home()
+cli = shutil.which('rulesync') or str(home / '.local/share/agent-config-tools/node_modules/.bin/rulesync')
+version = subprocess.check_output([cli, '--version'], text=True).strip()
+if version != '43.9.1':
+    raise SystemExit(f'Expected Rulesync 43.9.1; found {version}')
+scopes = [
+    ('rulesync.jsonc', False, source, {'AGENTS.md'}),
+    ('rulesync.native.jsonc', True, home, {'.claude/CLAUDE.md', '.codex/AGENTS.md'}),
+]
+# Preflight both scopes before any write. Never pass arbitrary generator flags.
+commands = []
+for config, global_scope, output, allowed in scopes:
+    settings = json.loads((source / config).read_text())
+    if settings.get('features') != ['rules'] or settings.get('delete') is not False:
+        raise SystemExit(f'Refusing expanded generation scope: {config}')
+    for relative in allowed:
+        path = output / relative
+        if path.is_symlink() or path.parent.is_symlink():
+            raise SystemExit(f'Refusing linked output: {path}')
+    command = [cli, 'generate', '--config', config]
+    if global_scope:
+        command.append('--global')
+    plan = json.loads(subprocess.check_output(command + ['--dry-run', '--json'], cwd=source, text=True))
+    operations = plan['data']['plan']['operations']
+    if any(op['action'] != 'write' or op['feature'] != 'rules' or op['path'] not in allowed for op in operations):
+        raise SystemExit(f'Refusing unexpected operations: {config}')
+    commands.append(command)
+for command in commands:
+    subprocess.run(command + (['--check'] if args.check else []), cwd=source, check=True)

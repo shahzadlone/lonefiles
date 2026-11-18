@@ -1,0 +1,3 @@
+# Used-token trigger, constrained by the selected model's real window.
+model_auto_compact_token_limit = 300000
+model_auto_compact_token_limit_scope = "total"

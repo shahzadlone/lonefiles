@@ -2,14 +2,14 @@
 name: adapt
 description: Adapt designs to work across different screen sizes, devices, contexts, or platforms. Implements breakpoints, fluid layouts, and touch targets. Use when the user mentions responsive design, mobile layouts, breakpoints, viewport adaptation, or cross-device compatibility.
 user-invocable: true
-argument-hint: "[target] [context (mobile, tablet, print...)]"
+argument-hint: '[target] [context (mobile, tablet, print...)]'
 ---
 
 Adapt existing designs to work effectively across different contexts - different screen sizes, devices, platforms, or use cases.
 
 ## MANDATORY PREPARATION
 
-Invoke /frontend-design — it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding — if no design context exists yet, you MUST run /teach-impeccable first. Additionally gather: target platforms/devices and usage contexts.
+Read the `frontend-design` skill  -  it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding  -  if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first. Additionally gather: target platforms/devices and usage contexts.
 
 ---
 
@@ -41,7 +41,7 @@ Understand what needs adaptation and why:
 
 Create context-appropriate strategy:
 
-### Mobile Adaptation (Desktop → Mobile)
+### Mobile Adaptation (Desktop -> Mobile)
 
 **Layout Strategy**:
 - Single column instead of multi-column
@@ -82,7 +82,7 @@ Create context-appropriate strategy:
 - Side navigation drawers
 - Multi-column forms where appropriate
 
-### Desktop Adaptation (Mobile → Desktop)
+### Desktop Adaptation (Mobile -> Desktop)
 
 **Layout Strategy**:
 - Multi-column layouts (use horizontal space)
@@ -103,7 +103,7 @@ Create context-appropriate strategy:
 - Richer visualizations
 - More detailed descriptions
 
-### Print Adaptation (Screen → Print)
+### Print Adaptation (Screen -> Print)
 
 **Layout Strategy**:
 - Page breaks at logical points
@@ -117,7 +117,7 @@ Create context-appropriate strategy:
 - Include metadata (print date, page title)
 - Convert charts to print-friendly versions
 
-### Email Adaptation (Web → Email)
+### Email Adaptation (Web -> Email)
 
 **Layout Strategy**:
 - Narrow width (600px max)

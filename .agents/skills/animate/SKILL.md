@@ -2,14 +2,14 @@
 name: animate
 description: Review a feature and enhance it with purposeful animations, micro-interactions, and motion effects that improve usability and delight. Use when the user mentions adding animation, transitions, micro-interactions, motion design, hover effects, or making the UI feel more alive.
 user-invocable: true
-argument-hint: "[target]"
+argument-hint: '[target]'
 ---
 
 Analyze a feature and strategically add animations and micro-interactions that enhance understanding, provide feedback, and create delight.
 
 ## MANDATORY PREPARATION
 
-Invoke /frontend-design — it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding — if no design context exists yet, you MUST run /teach-impeccable first. Additionally gather: performance constraints.
+Read the `frontend-design` skill  -  it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding  -  if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first. Additionally gather: performance constraints.
 
 ---
 
@@ -58,7 +58,7 @@ Add motion systematically across these categories:
 ### Micro-interactions
 - **Button feedback**:
   - Hover: Subtle scale (1.02-1.05), color shift, shadow increase
-  - Click: Quick scale down then up (0.95 → 1), ripple effect
+  - Click: Quick scale down then up (0.95 -> 1), ripple effect
   - Loading: Spinner or pulse state
 - **Form interactions**:
   - Input focus: Border color transition, slight scale or glow
@@ -152,12 +152,12 @@ Use appropriate techniques for each animation:
 ```
 
 **NEVER**:
-- Use bounce or elastic easing curves—they feel dated and draw attention to the animation itself
-- Animate layout properties (width, height, top, left)—use transform instead
-- Use durations over 500ms for feedback—it feels laggy
-- Animate without purpose—every animation needs a reason
-- Ignore `prefers-reduced-motion`—this is an accessibility violation
-- Animate everything—animation fatigue makes interfaces feel exhausting
+- Use bounce or elastic easing curves - they feel dated and draw attention to the animation itself
+- Animate layout properties (width, height, top, left) - use transform instead
+- Use durations over 500ms for feedback - it feels laggy
+- Animate without purpose - every animation needs a reason
+- Ignore `prefers-reduced-motion` - this is an accessibility violation
+- Animate everything - animation fatigue makes interfaces feel exhausting
 - Block interaction during animations unless intentional
 
 ## Verify Quality

@@ -2,14 +2,14 @@
 name: clarify
 description: Improve unclear UX copy, error messages, microcopy, labels, and instructions to make interfaces easier to understand. Use when the user mentions confusing text, unclear labels, bad error messages, hard-to-follow instructions, or wanting better UX writing.
 user-invocable: true
-argument-hint: "[target]"
+argument-hint: '[target]'
 ---
 
 Identify and improve unclear, confusing, or poorly written interface text to make the product easier to understand and use.
 
 ## MANDATORY PREPARATION
 
-Invoke /frontend-design — it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding — if no design context exists yet, you MUST run /teach-impeccable first. Additionally gather: audience technical level and users' mental state in context.
+Read the `frontend-design` skill  -  it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding  -  if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first. Additionally gather: audience technical level and users' mental state in context.
 
 ---
 
@@ -159,7 +159,7 @@ Every piece of copy should follow these rules:
 
 **NEVER**:
 - Use jargon without explanation
-- Blame users ("You made an error" → "This field is required")
+- Blame users ("You made an error" -> "This field is required")
 - Be vague ("Something went wrong" without explanation)
 - Use passive voice unnecessarily
 - Write overly long explanations (be concise)

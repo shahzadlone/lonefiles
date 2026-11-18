@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Merge only the documented Claude and Codex compaction fields."""
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import tempfile
+import tomllib
+
+root = Path(__file__).resolve().parent.parent
+home = Path.home()
+backup_root = home / '.local/state/agent-config/backups'
+backup_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+backup_root.chmod(0o700)
+backup = Path(tempfile.mkdtemp(prefix='compaction-', dir=backup_root))
+
+def replace(path, before, after):
+    if path.is_symlink() or path.parent.is_symlink():
+        raise SystemExit(f'Refusing linked native settings: {path}')
+    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o600
+    (backup / path.parent.name).mkdir(mode=0o700)
+    saved = backup / path.parent.name / path.name
+    saved.write_bytes(before)
+    saved.chmod(0o600)
+    fd, name = tempfile.mkstemp(prefix='.' + path.name + '-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(after)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.chmod(name, mode)
+        if path.read_bytes() != before:
+            raise SystemExit(f'Native settings changed concurrently: {path}')
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+claude = home / '.claude/settings.json'
+before = claude.read_bytes()
+settings = json.loads(before)
+fragment = json.loads((root / 'harnesses/claude/compaction.json').read_text())
+settings['autoCompactWindow'] = fragment['autoCompactWindow']
+for model, fields in fragment['modelSettings'].items():
+    settings.setdefault('modelSettings', {}).setdefault(model, {}).update(fields)
+if settings.get('autoCompactEnabled') is False:
+    raise SystemExit('Claude auto-compaction is explicitly disabled; resolve this before applying.')
+claude_after = (json.dumps(settings, indent=2) + '\n').encode()
+
+codex = home / '.codex/config.toml'
+codex_before = codex.read_bytes()
+text = codex_before.decode()
+original = tomllib.loads(text)
+fields = tomllib.loads((root / 'harnesses/codex/compaction.toml').read_text())
+root_end = re.search(r'^\s*\[', text, re.M)
+boundary = root_end.start() if root_end else len(text)
+prefix, rest = text[:boundary], text[boundary:]
+for key, value in fields.items():
+    line = f'{key} = {json.dumps(value)}'
+    pattern = rf'^{re.escape(key)}\s*=.*$'
+    if key in original:
+        prefix, count = re.subn(pattern, lambda _: line, prefix, flags=re.M)
+        if count != 1:
+            raise SystemExit(f'Cannot safely update root Codex field: {key}')
+    else:
+        prefix = prefix.rstrip() + '\n' + line + '\n\n'
+codex_after = (prefix + rest).encode()
+expected = dict(original)
+expected.update(fields)
+if tomllib.loads(codex_after.decode()) != expected:
+    raise SystemExit('Unexpected Codex settings change')
+# Both complete proposed files have been parsed before either native write.
+if before != claude_after:
+    replace(claude, before, claude_after)
+if codex_before != codex_after:
+    replace(codex, codex_before, codex_after)
+print('Claude and Codex compaction fields are set to 300000; unrelated fields preserved.')

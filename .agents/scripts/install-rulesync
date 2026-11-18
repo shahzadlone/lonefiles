@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+agent_tools_prefix="${HOME}/.local/share/agent-config-tools"
+npm install --prefix "$agent_tools_prefix" --no-audit --no-fund rulesync@43.9.1
+"$agent_tools_prefix/node_modules/.bin/rulesync" --version

@@ -1,0 +1,15 @@
+# Pi-Bolt - future integration
+
+No pi-bolt or pibolt executable was found on PATH during the 2026-11-18 inventory.
+No package, profile, extension or authentication state was installed or changed.
+
+Identify the actual fork/version and supported profile paths before adoption.
+Reuse the Pi integration only for behavior documented as compatible in that
+version. Keep Bolt-only settings and package/extension ownership explicit.
+Qualify shared skill discovery, companion-resource access, instruction
+precedence, preservation, idempotence and rollback independently. Do not infer
+complete compatibility from the name or copy a free-token reserve as a 300K
+used-token threshold.
+
+Add a generator target only after the native baseline passes; the common
+sources and skill format need no redesign for this future tool.

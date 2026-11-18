@@ -1,0 +1,11 @@
+---
+interface:
+  display_name: "Leview"
+  short_description: "Deep multi-agent PR reviews with polished artifacts"
+  default_prompt: >-
+    Use $leview to review one or more pull requests through two clean audit
+    rounds per PR, preserving stacked SHA order and generating one aggregate
+    navigation desk plus Direct, Question, and Casual copy-ready per-PR artifacts
+    (Casual by default) when multiple targets are
+    supplied. Embed each complete inline finding's pinned code line with one
+    available numbered neighbor on either side in the self-contained viewer.

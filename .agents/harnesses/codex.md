@@ -1,0 +1,32 @@
+# Codex CLI
+
+Qualified version: 0.169.0 on 2026-11-18; selected model gpt-6.2-sol.
+
+Rulesync's explicit global rule target writes regular `~/.codex/AGENTS.md`.
+The previous link to shared AGENTS.md is privately retained as link metadata.
+No AGENTS.override.md was present at admission; recheck its higher precedence
+when diagnosing a later mismatch. Project guidance retains native precedence.
+
+Codex discovers the 46 public skills directly from `~/.agents/skills`. Native
+built-ins under `.codex/skills/.system` are preserved. Two private personal
+skills use native private links outside shared sources. App-server skills/list
+reported all 46 public entries after the migration.
+
+config.toml remains native and private/mixed. Commit only the public compaction
+fragment and bounded merge procedure. Native config/read reports
+model_auto_compact_token_limit 300000 and scope total. The cached catalog gives
+gpt-6.2-sol a 500000 default window; no model_context_window override was added.
+Other models may have lower effective limits and must be checked separately.
+
+Strict startup validation passed. A fresh read-only ephemeral model session
+loaded shared personal guidance, discovered frontend-design and opened its
+canonical typography reference. This verifies basic operation, not an actual
+300K-boundary or summary-recovery test. External MCP/apps were disabled only
+for the bounded test, preserving persistent client configuration.
+
+Rollback: restore affected native settings and prior instruction link from the
+private backup after checking intervening edits. Remove only owned discovery
+links; do not remove built-in or plugin roots.
+
+Sources: [instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
+[configuration](https://learn.chatgpt.com/docs/config-file/config-reference).
