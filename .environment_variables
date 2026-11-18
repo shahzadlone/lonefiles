@@ -23,15 +23,16 @@ export LC_TYPE=en_US.UTF-8
 #----------------------------------------------- }}}
 
 # ------------[ Go ]------------ {{{
-# Steps I do to install go locally:
+# Steps I do to install different go versions locally (and how to set `go` cmd to it):
 # - sudo tar -C ~/.local/bin/ -xvzf go1.18.5.linux-amd64.tar.gz
 # - then if is a `go` folder then: `mv go go1.18.5` and set the following.
-
 # Set the path to the go folder which has the binary we want to run when we
 #  call the `go` program.
-# export GOROOT="${LOCAL_BIN}/go1.20.6"
-# export GOROOT="${LOCAL_BIN}/go1.21.6"
-export GOROOT="${LOCAL_BIN}/go1.22.6"
+# export GOROOT="${LOCAL_BIN}/go1.23.6"
+#
+# To not have to update it all the time we will set to `go` for now, when needed to use
+#  a specific version can uncomment the above export with the specific go version.
+export GOROOT="${LOCAL_BIN}/go"
 
 # Set GOPATH to the "~/go"
 export GOPATH="${HOME}/go"

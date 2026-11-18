@@ -199,11 +199,13 @@
     chb = switch --create
     chbsm = switch --create --recurse-submodules
     chsm = switch --recurse-submodules
+    chd = switch --detach
     cht = switch --track
 
 
     #===================[ Commit ]===================
     c = commit -v
+    cf = commit --fixup
     ca = commit --amend
     cak = commit --amend --no-edit
     cad = !git commit --amend --no-edit --date \"$(date)\"
@@ -242,18 +244,22 @@
 
     #===================[ Pretty style log output formats ]===================
     l = log --pretty=custom
+    # Log with patch of the files in that commit.
     lp = log --patch-with-stat --pretty=custom
     # Log with only names of the files in that commit.
     ln = log --full-diff --name-status --pretty=custom 
-
     # Log with all commits that modified this file.
     lf = log --pretty=custom --
-    # Log with all commits that modified this file, and all file names changed in each commit.
+
+    # Log history of target file(s), each log shows the names of all files in that commit.
     lnf = log --full-diff --name-status --pretty=custom  --
-    # Show log history of a file with the commit's full patch of all files.
+    # Log history of target file(s) with the commit's full patch of all files.
     lpf = log --full-diff --patch-with-stat --pretty=custom --
-    # Show log history of a file with the commit's patch of only target files.
-    lpff = log --patch-with-stat --pretty=custom --
+
+    # Log history of target file(s), each log shows the names of only target file(s) in that commit.
+    lnof = log --name-status --pretty=custom  --
+    # Log history of target file(s) with the commit's patch of only target files.
+    lpof = log --patch-with-stat --pretty=custom --
 
     #===================[ Similar to above but normal format ]===================
     log = log
@@ -262,7 +268,8 @@
     logf = log --
     lognf = log --full-diff --name-status  --
     logpf = log --full-diff --patch-with-stat --
-    logpff = log --patch-with-stat --
+    lognof = log --name-status  --
+    logpof = log --patch-with-stat --
 
     #===================[ Other Logs ]===================
     lp1 = log --first-parent --format=fuller
@@ -296,6 +303,9 @@
     po = push origin
     pf = push --force-with-lease --force-if-includes
     pfo = push --force-with-lease --force-if-includes origin
+    pft = "!pft() { git push --force-with-lease --force-if-includes origin \"${1}:$(git branch --show-current)\"; }; pft"
+    pftx = "!pftx() { git push --force-with-lease --force-if-includes origin \"HEAD~${1}:$(git branch --show-current)\"; }; pftx"
+
     # Push current branch as a new branch on origin remote.
     pbr = "!pbr() { git symbolic-ref --short -q HEAD | xargs -I @ git push -u origin @; }; pbr"
     # Push current branch as a new branch on specified remote.
@@ -329,6 +339,7 @@
     #===================[ Rebase ]===================
     r = rebase
     ri = rebase -i
+    rin = rebase -i --no-autosquash
     rist = rebase -i --autostash
     rab = rebase --abort
     rc = rebase --continue
@@ -409,6 +420,10 @@
     # use the bash function that does this and handles this case.
     sts = !git stash push -m "sts:manual" && git stash apply --index
 
+    # Do stp with -m and sts with custom message.
+    stsm = "!stsm() { git stash push -m \"${@:1}\" && git stash apply --index; }; stsm"
+    stpm = "!stpm() { git stash push -m \"${@:1}\"; }; stpm"
+
     sta = stash apply --index
     stax = "!stax() { git stash apply --index stash@{\"${1}\"}; }; stax"
 
@@ -450,7 +465,10 @@
 
     # Reverts to one commit ahead of the specified commit, keeping all the previous
     #  history upto HEAD. Basically, commits one on top of the previous history.
-    revhis = "!keephistory() { git revert --no-commit \"${1}\"..HEAD; }; keephistory"
+    rev = "!rev() { git revert --no-commit \"${1}\"..HEAD; }; rev"
+    # Reverts last x commits, keeping all the previous history upto HEAD. Basically,
+    #  commits one on top of the previous history.
+    revx = "!revx() { git revert --no-commit HEAD~\"${1}\"..HEAD; }; revx"
 
     # Redate upto commit hash range to the time now.
     redate = "!redate() { git rebase \"${1}\" -x \"git commit --amend --no-edit --date \\\"$(date)\\\"\"; }; redate"
@@ -499,3 +517,8 @@
     # Unadds / Unstages a file or directory.
     #unadd = "!unadd() { git reset \"${@:1}\"; }; unadd"
     #unstage = "!unstage() { git reset HEAD -- \"${@:1}\"; }; unstage"
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

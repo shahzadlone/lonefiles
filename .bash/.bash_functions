@@ -391,6 +391,10 @@ ReplaceRgF() {
     \rg -F "${1}" --files-with-matches | \xargs \sed -i "s/${1}/${2}/g";
 }
 
+DeleteLineRg() {
+    \rg "${1}" --files-with-matches | \xargs \sed -i "/${1}/d";
+}
+
 
 # Usage: IncreaseSwapTo 8
 IncreaseSwapTo() {
@@ -421,7 +425,7 @@ sob() {
 }
 
 GitStatus() {
-    git status;
+    git status --ignored;
 
     # First run it supressed to ensure unpushed information is available.
     git --no-pager log --oneline @{push}.. > /dev/null 2>&1;
@@ -435,7 +439,7 @@ GitStatus() {
 }
 
 GitStatusVerbose() {
-    git status;
+    git status --ignored;
 
     # First run it supressed to ensure unpushed information is available.
     git --no-pager log --stat --oneline @{push}.. > /dev/null 2>&1;
@@ -686,7 +690,7 @@ GitPullAllBranches() {
     done
 }
 
-GitDefraConfigureRemotes() {
+GitDefraConfigureAndAddAllRemotes() {
     local ORIGIN_REMOTE="https://github.com/shahzadlone/defradb.git";
 
     # Add all the remotes I want to add.
@@ -715,10 +719,12 @@ GitDefraAddAllRemotes() {
 
     # Add other peoples repos as remotes.
     git remadd A "https://github.com/AndrewSisley/defradb.git";
+    git remadd B "https://github.com/Lodek/defradb.git";
+    git remadd C "https://github.com/ChrisBQu/defradb.git";
     git remadd F "https://github.com/fredcarle/defradb.git";
     git remadd I "https://github.com/islamaliev/defradb.git";
     git remadd K "https://github.com/nasdf/defradb.git";
-    git remadd B "https://github.com/Lodek/defradb.git";
+    git remadd xS "https://github.com/SharanRP/defradb.git";
     # git remadd O "https://github.com/orpheuslummis/defradb.git";
     # git remadd D "https://github.com/djat/defradb.git";
 

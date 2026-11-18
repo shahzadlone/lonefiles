@@ -255,3 +255,88 @@ alias utagram='~/Desktop/projects/instagram/unfollowsync/unfollowsync -wait 97';
 # Works like an alias for opening pdfs, uses okular and disconnects from terminal.
 #pdf() { "okular "${1}" 2> /dev/null &"; }
 # -------------------- }}}
+
+# -----[ OpenClaw ]----- {{{
+#
+# oc          — Start gateway (if needed) + open TUI
+# oc-yolo     — Same but with yolo profile (no guardrails)
+# oc-status   — Quick health check + probe
+# oc-stop     — Kill the gateway
+# oc-restart  — Stop + start fresh
+# oc-logs     — Tail gateway logs (oc-logs 100 for more lines)
+#
+
+# Internal: ensure gateway is running for a given profile, poll until healthy
+_oc_ensure_gateway() {
+    local profile_flag="${1:-}"
+    if openclaw $profile_flag gateway health &>/dev/null; then
+        return 0
+    fi
+    # Kill any leftover gateway processes so the port is free
+    pkill -f "openclaw-gateway" 2>/dev/null
+    pkill -f "openclaw gateway run" 2>/dev/null
+    sleep 0.5
+    # Start gateway in background, suppress job control noise
+    printf "Starting gateway "
+    nohup openclaw $profile_flag gateway run --bind loopback > /tmp/openclaw-gateway.log 2>&1 &
+    disown $! 2>/dev/null
+    # Poll for up to 10 seconds
+    local i
+    for i in {1..20}; do
+        if openclaw $profile_flag gateway health &>/dev/null; then
+            printf "\rGateway ready.                \n"
+            return 0
+        fi
+        printf "."
+        sleep 0.5
+    done
+    printf "\n"
+    echo "ERROR: Gateway failed to start. Check: /tmp/openclaw-gateway.log"
+    return 1
+}
+
+# oc — start gateway + open TUI (default profile)
+oc() {
+    _oc_ensure_gateway "" && openclaw tui "$@"
+}
+
+# oc-yolo — start gateway + open TUI (yolo profile, no guardrails)
+oc-yolo() {
+    _oc_ensure_gateway "--profile yolo" && openclaw --profile yolo tui "$@"
+}
+
+# oc-status — quick health check
+oc-status() {
+    echo "=== Gateway ==="
+    openclaw gateway health 2>&1
+    echo ""
+    echo "=== Probe ==="
+    openclaw gateway probe 2>&1
+}
+
+# oc-stop — kill the gateway
+oc-stop() {
+    openclaw gateway stop 2>&1 || true
+    # Fallback: kill any openclaw gateway process
+    pkill -f "openclaw gateway run" 2>/dev/null && echo "Gateway stopped." || echo "No gateway running."
+}
+
+# oc-restart — stop + start fresh
+oc-restart() {
+    oc-stop
+    sleep 1
+    _oc_ensure_gateway ""
+}
+
+# oc-logs — tail the gateway log
+oc-logs() {
+    local lines="${1:-50}"
+    tail -n "$lines" -f /tmp/openclaw-gateway.log 2>/dev/null || \
+    tail -n "$lines" -f /tmp/openclaw/openclaw-$(date +%Y-%m-%d).log 2>/dev/null || \
+    echo "No log file found."
+}
+# -------------------- }}}
+
+# -----[ Claude Code ]----- {{{
+alias claude-yolo='claude --permission-mode bypassPermissions'
+# -------------------- }}}

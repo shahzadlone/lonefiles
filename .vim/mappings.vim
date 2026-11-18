@@ -308,6 +308,9 @@ nnoremap <leader>tew :tabedit <C-R>=expand("%:.:h") . "/"<CR>
 " Open files located in the same dir as the current file (in a vertical split).
 nnoremap <leader>vew :vsplit <C-R>=expand("%:.:h") . "/"<CR>
 
+" Open files located in the same dir as the current file (in a horizontal split).
+nnoremap <leader>hew :split <C-R>=expand("%:.:h") . "/"<CR>
+
 " Open files located in the same dir as the current file (in same buffer).
 nnoremap <leader>ew :edit <C-R>=expand("%:.:h") . "/"<CR>
 

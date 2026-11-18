@@ -1,0 +1,4 @@
+[wsl2]
+memory=12GB     # cap below 15GB so WSL can never starve Windows
+swap=16GB       # big swap absorbs spikes instead of hard-freezing
+processors=6    # cap CPU so a runaway build can't peg every core

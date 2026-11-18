@@ -15,13 +15,19 @@ set -g @resurrect-strategy-vim 'session'
 set -g @resurrect-strategy-nvim 'session'
 # For resurrecting / restoring pane contents.
 set -g @resurrect-capture-pane-contents 'on'
+# Restore claude with --continue flag (resumes last conversation)
+set -g @resurrect-processes 'claude->claude --continue'
+# Post-restore hook: launch claude in panes that resurrect missed
+# set -g @resurrect-hook-post-restore-all 'run-shell "~/.local/bin/tmux-resurrect-post-restore.sh &"'
 
 #============================================================================== Continuum
 set -g @plugin 'tmux-plugins/tmux-continuum'
 # Enable automatic start with systemd.
 set -g @continuum-boot 'on'
+# Save state every 1 minute (default is 15 minutes).
+set -g @continuum-save-interval '1'
 # Restore last saved environment automatically when tmux is started.
-# set -g @continuum-restore 'on'
+set -g @continuum-restore 'on'
 
 #======================================================================== PrefixHighlight
 set -g @plugin 'tmux-plugins/tmux-prefix-highlight'

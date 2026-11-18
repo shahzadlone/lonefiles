@@ -226,3 +226,4 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 source ~/.zsh/igloo.zsh
+export PATH="$HOME/.npm-global/bin:$PATH"
