@@ -7,10 +7,8 @@ The previous link to shared AGENTS.md is privately retained as link metadata.
 No AGENTS.override.md was present at admission; recheck its higher precedence
 when diagnosing a later mismatch. Project guidance retains native precedence.
 
-Codex discovers the 46 public skills directly from `~/.agents/skills`. Native
-built-ins under `.codex/skills/.system` are preserved. Two private personal
-skills use native private links outside shared sources. App-server skills/list
-reported all 46 public entries after the migration.
+Codex discovers all 48 personal skills directly from `~/.agents/skills`,
+including both Lource entries. Built-ins live under `.codex/skills/.system`.
 
 config.toml remains native and private/mixed. Commit only the public
 [compaction fragment](compaction.toml) and bounded merge procedure. Native config/read reports

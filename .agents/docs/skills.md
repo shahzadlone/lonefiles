@@ -9,18 +9,16 @@ portable lowercase/hyphen naming, a task-specific discovery description and
 Classify the entire skill, including scripts, examples and references, by
 what can be committed to publishable dotfiles. A workflow based on public
 project material can live in [the shared library](../skills/) even if it serves
-one project. A workflow that bundles internal review material or personal work
-records belongs in the private library outside the dotfiles. Both libraries can
-serve multiple harnesses. The client that first supplied a skill does not
-determine its publication status. Built-in and plugin catalogs have their own
-owners and update paths.
+one project. Store internal review material and personal work records outside
+the dotfiles. Read them from the skill when the task calls for them. Built-in
+and plugin catalogs have their own owners and update paths.
 
 ## What the inventory counts
 
-The 46 public entries comprise the 38 original shared skills and eight
-workflows from Claude's personal skill directory. That directory also held
-two private workflows and two names whose original entries matched existing
-shared entries byte for byte. The matches were `soft-skill` to
+The 48 shared entries comprise the 38 original shared skills and ten
+workflows from Claude's personal skill directory, including `lource` and
+`lource-standup`. That directory also held two names whose original entries
+matched existing shared entries byte for byte. The matches were `soft-skill` to
 `high-end-visual-design` and `taste-skill` to `design-taste-frontend`.
 The [library directory](../skills/) lists the current canonical names.
 
@@ -55,9 +53,12 @@ extensions. It requires Python 3.11+ and PyYAML.
 
 Codex and Kimi Code discover `.agents/skills` natively. Claude uses one relative
 directory link per public skill. Keep vendor, plugin, built-in and synced skills
-under their native managers. Private personal skills and evidence are outside
-the public library and require native private integration; never link them into
-`.agents` or publish their records.
+under their native managers. Lource's guides, helpers and offline tests live
+in the shared library. Its private data directory is selected by
+`LOURCE_DATA_DIR` and defaults to `~/.local/share/lource`. Restore that directory
+separately to recover the evidence database and its accompanying
+`references/` (house rules, reviewer identities, ledger and historical notes).
+The standup workflow accepts supplied work records on a fresh dotfiles checkout.
 
 The retired installer lock at [provenance/skill-lock.v3.json](provenance/skill-lock.v3.json) records
 original upstream provenance; its
@@ -67,11 +68,12 @@ an updater that overwrites the curated library. Retain existing license
 metadata and attribution. Unknown provenance is not permission to invent a
 license. The explicit v1 design skill remains available for callers that need
 its original direction. Exact duplicate implementations were removed from
-discovery after preserving them privately; all 46 canonical Claude links are present. Two additional native manual
-launchers remain for compatibility: `defradb:bump:golang` maps to `defradb-bump-golang`, and
+discovery after preserving them privately. Claude has 48 canonical links and
+three manual launchers. `defradb:bump:golang` maps to `defradb-bump-golang`,
+`lource:standup` maps to `lource-standup`, and
 `react-view-transitions` maps to `vercel-react-view-transitions`. The manifest
 `harnesses/claude/skill-aliases.json` is read by maintenance validation, not by
-Claude. Portable orchestration uses canonical names; the two manual launchers
+Claude. Portable orchestration uses canonical names; the manual launchers
 delegate to canonical content and preserve existing user command names. Their
 companion directories link to the canonical resources; no skill body is copied.
 They disable automatic model invocation so agents choose canonical skills.

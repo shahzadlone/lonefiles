@@ -32,8 +32,8 @@ description: Find relevant agent skills, inspect their source and dependencies, 
    upstream provenance is in `~/.agents/docs/provenance/skill-lock.v3.json`, not
    an active installer lock. Never recreate global-manager ownership for these
    locally maintained paths.
-6. Apply only the requested reviewed source changes to the public library or
-   appropriate private library. Add an explicit native discovery entry when
+6. Apply the requested reviewed skill sources to the shared library. Keep
+   account data and private evidence outside it. Add a native discovery entry when
    required, then validate metadata, dependencies, resource paths and native
    discovery. Keep vendor/plugin managers separate from personal skills.
 7. Report the installed capability and validation, or continue the user's task

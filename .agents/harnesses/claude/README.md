@@ -12,11 +12,10 @@ The [Claude rule](../../.rulesync/rules/90-claude.md) is the editable source for
 Claude-only instructions. The [compaction settings](compaction.json) and
 [skill alias map](skill-aliases.json) live beside this guide.
 
-The 46 public personal skills use canonical relative links from
-`~/.claude/skills` into `~/.agents/skills`, plus two explicitly declared legacy
-manual launchers that delegate to canonical content. Original personal implementations and
-two duplicate aliases are privately retained. Private personal skills use
-native links to a separate private library, never through `.agents`. Keep
+The 48 shared personal skills use canonical relative links from
+`~/.claude/skills` into `~/.agents/skills`, plus three legacy manual launchers
+that delegate to canonical content. Lource reads its evidence from its
+private data directory. Original personal implementations are retained. Keep
 plugins, synced skills and vendor-managed entries unchanged.
 
 The existing reviewed public settings.json remains native. The compaction
@@ -25,7 +24,7 @@ and unrelated preferences/permissions. Do not copy mixed `.claude.json`, OAuth,
 projects, history or other runtime directories into shared sources.
 
 Native `/autocompact` reports Opus 5.5 at 300k from settings. `/context all`
-reports the 300k window and all 46 public names when Skill is enabled. The
+reported the 300k window and the initial 46 public names with Skill enabled. The
 33k internal buffer means this is not an assertion of a 300000-token trigger.
 Authenticated skill/resource smoke passed with Opus 5.5, the native Skill
 tool and successful reads of the canonical entry and typography reference.
@@ -53,6 +52,5 @@ controlled exact-300000 boundary or summary-quality benchmark.
 
 Installed-version discovery showed that using multiple links to the same skill
 did not register every canonical/legacy command name. Canonical links plus
-small manual launchers preserve both interfaces. Native diagnostics now show
-all 46 canonical names and both legacy names. The alias manifest is consumed
+small manual launchers preserve both interfaces. The alias manifest is consumed
 by maintenance validation; Claude reads the actual native launcher files.

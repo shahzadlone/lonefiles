@@ -27,6 +27,12 @@ Claude uses relative per-skill links committed separately from their targets.
 Codex and Kimi discover public skills directly. Restart sessions after changing
 discovery. Do not assume existing threads reloaded native instructions/settings. Never replace a whole client directory with a common link.
 
+For Lource, restore private data separately from the skills. Bring the archive
+database and its `references/` directory back under `LOURCE_DATA_DIR` (default
+`~/.local/share/lource`). Use a consistent SQLite backup if its database has
+active writers. A fresh checkout can use the standup workflow with supplied
+work records before the archive is restored.
+
 ## Native compaction
 
 `scripts/set-compaction` merges only documented Claude and Codex fields,

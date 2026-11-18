@@ -12,7 +12,6 @@ request. Do not present source inspection or doctor as authenticated operation.
 | Common guidance | Generated ~/.agents/AGENTS.md, discovered natively |
 | Optional Kimi-only guidance | ~/.kimi-code/AGENTS.md; no duplicate common copy |
 | Public personal skills | ~/.agents/skills, direct shared discovery |
-| Private personal skills | Native ~/.kimi-code/skills links to a private library |
 | Native settings | ~/.kimi-code/config.toml and tui.toml, private/mixed |
 | MCP | ~/.kimi-code/mcp.json, native/private |
 | Credentials, sessions, logs and migration reports | Native private profile; never shared |
@@ -50,8 +49,8 @@ Version/help and `kimi doctor` pass. ACP initialize succeeds, but session
 creation requires login. The host's inotify instance ceiling was also nearly
 exhausted. No unrelated process was stopped and no system limit was changed.
 After login and host capacity are available, qualify a fresh session's shared
-instructions, all skill names and a companion resource. The current 46 public
-and two private entries are configured for discovery; live loading is pending.
+instructions, all skill names and a companion resource. The shared discovery
+root contains all 48 personal entries. Live loading is pending.
 
 Retain the legacy client/data and rollback copies until that qualification is
 completed. Removing the uv-managed old package can unlink its registered

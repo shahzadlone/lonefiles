@@ -18,7 +18,7 @@ equivalent behavior.
 - `.agents/skills/<name>/SKILL.md` owns each public personal skill. Keep useful
   scripts, references, assets and licensing beside it. Use relative resource
   paths and capability descriptions; a slash command is a convenience.
-- Private skills and evidence stay outside this tree. Vendor, synced, plugin
+- Keep private skill data and evidence outside this tree. Vendor, synced, plugin
   and built-in skills retain their native managers and are not republished.
 
 Rulesync is limited to explicit rule targets, with `delete: false`. Do not run

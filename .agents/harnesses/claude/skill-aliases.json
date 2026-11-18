@@ -1,4 +1,5 @@
 {
   "defradb-bump-golang": "defradb:bump:golang",
+  "lource-standup": "lource:standup",
   "vercel-react-view-transitions": "react-view-transitions"
 }

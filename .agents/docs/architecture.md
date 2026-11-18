@@ -38,7 +38,7 @@ flowchart LR
 | --- | --- | --- |
 | Common instructions | Rulesync sources to explicit regular native files | Source and reviewed output |
 | Public personal skills | Canonical directories; discovery or individual links | Sources, resources and owned links |
-| Private personal skills | Separate private library and native links | Never staged |
+| Private skill data | Lource's data directory holds its database, reviewer mappings and historical records | Kept outside dotfiles |
 | Claude settings | Native file with bounded compaction merge | Existing reviewed public settings and fragment |
 | Codex settings | Native mixed/private TOML with bounded merge | Public fragment and procedure only |
 | Kimi settings and MCP | Modern native .kimi-code profile | Remain private |
@@ -60,7 +60,7 @@ Pi and Pi-Bolt are future integrations here. Add another tool through its own
 small qualification note without changing the shared skill format.
 
 
-Claude's two compatibility launcher names are listed in
+Claude's compatibility launcher names are listed in
 `harnesses/claude/skill-aliases.json`. This is a maintenance manifest consumed by
 validation; Claude itself reads the canonical native links and manual compatibility
 launchers. Canonical names are used

@@ -2,7 +2,7 @@
 
 Maintain portable personal instructions and public skills once. Rulesync 43.9.1
 generates regular instructions directly at native paths; skills use native
-discovery or individual links. Native settings, private skills, credentials
+discovery or individual links. Native settings, private skill data, credentials
 and runtime state have separate ownership.
 
 Read [AGENTS.md](AGENTS.md) and [STATE.md](STATE.md) before changing this setup.

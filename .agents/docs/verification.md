@@ -11,12 +11,12 @@ version/help output and source inspection alone are not live compatibility.
 | Missing/invalid sources and drift | Refused/detected; fixture rollback restored exact bytes |
 | Linked output guard | Refused; unmanaged fixture sentinel unchanged |
 | Mandatory policies | Original secret safeguards retained; Rust section preserved |
-| Public skill library | 46 unique portable entries; metadata, syntax and local links pass |
-| Private personal skills | 2 outside .agents; native links untracked; portability path checks and 83 existing helper tests pass |
+| Shared skill library | 48 unique portable entries pass metadata, syntax and resource checks |
+| Lource consolidation | 83 offline helper tests pass. All 18 external reference files match the originals. Six checks cover environment and CLI data directory selection across the three ledger consumers |
 | Relocated scripted skill | Helpers byte-identical; 279 + 29 + 4 + 63 = 375 tests pass |
 | Native field merge | 300K Claude/Codex controls; unrelated values preserved; reapply byte-idempotent |
-| Codex 0.169.0 | Strict startup, native skill/config API and authenticated resource smoke pass |
-| Claude 2.1.325 | Local 300k, 46 canonical commands plus two manual legacy launchers, and authenticated resource smoke pass |
+| Codex 0.169.0 | Fresh native catalog lists 48 shared skills and five system skills. The original rollout verified config and an authenticated resource read |
+| Claude 2.1.325 | Fresh native catalog registers 48 canonical commands and three legacy launchers. The original rollout verified 300k and an authenticated resource read |
 | Kimi Code 2.6.3 | Upgrade/doctor pass; live session deferred by user; login and watcher capacity remain prerequisites |
 | Gents 0.18.5 | 46 import/reimport, AgentContext binding and source-resource checks pass in isolated runtime |
 | Gents cleanup | Fixture server stopped; temporary identity/database removed; default runtime untouched |
@@ -25,8 +25,15 @@ version/help output and source inspection alone are not live compatibility.
 | Pi and Pi-Bolt | Not installed; qualification recipes only |
 | Final Opus review | Full and closing exact-model xhigh audits complete; no blocking/high/medium issues remain |
 
+After consolidating Lource, a fresh Codex session opened the shared standup
+entry and both companion guides. Claude Opus 5.5 invoked `lource-standup`
+and read the same two guides with zero tool errors after its usage reset.
+Both checks used only shared skill files. A separate local query read all
+2,474 ledger records using the explicit ledger path and an empty test data
+directory.
+
 The follow-up inventory compared the retained 38 shared skill directories and
-12 personal Claude directories with the current public and private libraries.
+12 personal Claude directories with the then-separate public and private libraries.
 All original directory names were accounted for, including the two duplicate
 entries. OpenClaw contributed 38 links to existing sources. The inspected
 Windows Codex user skill root contained only system skills. Claude's local
