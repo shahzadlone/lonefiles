@@ -1,8 +1,10 @@
 # Gents
 
 Installed version: 0.18.5, release commit 530bc0d1e8f8bc8fa02703125b1372f7254e0d60.
-Qualified on 2026-11-18. The default local runtime is not initialized; no user
-database or configuration was changed.
+Qualified in a disposable runtime on 2026-11-18. The default home contains
+an initialization file and database files. A separate desktop runtime binary
+reports 0.19.0. A read-only Skill query could not reach the local runtime
+with either binary, so the live database skill inventory is unknown.
 
 Gents imports SKILL.md into native Skill documents. It does not consume a
 symlinked database. Use its native config skill import against the explicitly

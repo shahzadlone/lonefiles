@@ -6,6 +6,32 @@ portable lowercase/hyphen naming, a task-specific discovery description and
 `references/` (or an existing `reference/` path), and reusable inputs under
 `assets/` when present. Do not add empty scaffolding.
 
+Classify the entire skill, including scripts, examples and references, by
+what can be committed to publishable dotfiles. A workflow based on public
+project material can live in [the shared library](../skills/) even if it serves
+one project. A workflow that bundles internal review material or personal work
+records belongs in the private library outside the dotfiles. Both libraries can
+serve multiple harnesses. The client that first supplied a skill does not
+determine its publication status. Built-in and plugin catalogs have their own
+owners and update paths.
+
+## What the inventory counts
+
+The 46 public entries comprise the 38 original shared skills and eight
+workflows from Claude's personal skill directory. That directory also held
+two private workflows and two names whose original entries matched existing
+shared entries byte for byte. The matches were `soft-skill` to
+`high-end-visual-design` and `taste-skill` to `design-taste-frontend`.
+The [library directory](../skills/) lists the current canonical names.
+
+A count of personal skills answers a different question from a client's
+command count. Count a native link or launcher against its canonical workflow.
+Record bundled, plugin-managed, account-synced and repository-local skills
+under their own owners. Compare each profile's actual discovery results with
+the library separately. One profile can expose a subset of the library.
+
+## Using a skill
+
 Long design catalogs use a short entry and linked workflow references. Detailed
 requirements, recipes and validation gates remain available. Smaller skills
 keep their workflow inline. Read required resources relative to the canonical

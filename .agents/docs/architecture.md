@@ -8,7 +8,8 @@
   rulesync.native.jsonc            global Claude/Codex generation
   AGENTS.md                        generated; Kimi discovers it natively
   skills/<name>/                   public personal skills and resources
-  harnesses/<tool>.md              paths, ownership and qualification
+  harnesses/<tool>/README.md       paths, ownership and qualification
+  harnesses/claude/skill-aliases.json  legacy command names for validation
   harnesses/claude/compaction.json  public native settings fragment
   harnesses/codex/compaction.toml   public native settings fragment
   tools/rulesync/                  pinned npm manifest and dependency lock

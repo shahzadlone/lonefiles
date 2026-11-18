@@ -70,10 +70,14 @@ history rewrite is part of the consolidation.
 
 ## Adding another harness
 
-Add `harnesses/<tool>.md` with its exact product/version, common-rule selection,
-native additions, real precedence, skill/resource discovery, output owner,
-private-state boundary, verification and removal procedure. Prefer native
-discovery, then documented imports, then individual links. Add a Rulesync
+Create `harnesses/<tool>/README.md` and keep the harness's publishable settings
+fragments and adapter manifests beside it. A future integration can start with
+just the README. Link to any target-specific rule in `.rulesync/rules/` and
+identify the native files the client loads. Record the exact product/version,
+common-rule selection, native additions, real precedence, skill/resource
+discovery, output owner, private-state boundary, verification and removal
+procedure. Prefer native discovery, then documented imports, then individual
+links. Add a Rulesync
 target only after its pinned adapter is qualified for the installed client.
 Keep unsupported settings explicit; do not invent a universal settings schema.
 

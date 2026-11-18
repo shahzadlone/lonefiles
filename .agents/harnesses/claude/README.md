@@ -8,6 +8,10 @@ native discovery and the existing isolated Chrome DevTools profile requirement.
 Do not edit the rendered file independently. Project memory and managed
 instructions retain native precedence.
 
+The [Claude rule](../../.rulesync/rules/90-claude.md) is the editable source for
+Claude-only instructions. The [compaction settings](compaction.json) and
+[skill alias map](skill-aliases.json) live beside this guide.
+
 The 46 public personal skills use canonical relative links from
 `~/.claude/skills` into `~/.agents/skills`, plus two explicitly declared legacy
 manual launchers that delegate to canonical content. Original personal implementations and
@@ -28,7 +32,7 @@ tool and successful reads of the canonical entry and typography reference.
 The initial invocation had incorrect Read patterns and was rejected; it is
 recorded as a failed test, not a pass. The corrected invocation had zero tool
 errors. The full and closing independent Opus reviews are complete; their findings
-are resolved in docs/review.md.
+are resolved in the [review record](../../docs/review.md).
 Tests disable hooks and external MCP only for the bounded invocation; safe mode
 is excluded from skill smoke because it disables the sources being tested.
 

@@ -12,8 +12,8 @@ built-ins under `.codex/skills/.system` are preserved. Two private personal
 skills use native private links outside shared sources. App-server skills/list
 reported all 46 public entries after the migration.
 
-config.toml remains native and private/mixed. Commit only the public compaction
-fragment and bounded merge procedure. Native config/read reports
+config.toml remains native and private/mixed. Commit only the public
+[compaction fragment](compaction.toml) and bounded merge procedure. Native config/read reports
 model_auto_compact_token_limit 300000 and scope total. The cached catalog gives
 gpt-6.2-sol a 500000 default window; no model_context_window override was added.
 Other models may have lower effective limits and must be checked separately.

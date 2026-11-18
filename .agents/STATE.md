@@ -19,5 +19,10 @@ Kimi live testing is deferred by the user; preserve all its legacy client,
 data and rollback copies. Gents production was not adopted; its isolated
 fixture passed. Pi/Pi-Bolt remain uninstalled future integrations.
 
+A subsequent inventory found OpenClaw already consuming 38 of the 46 public
+skills in one profile. Its other checked profile listed bundled skills only.
+The Gents default database inventory is unverified while the service is
+offline. See the [harness verification](docs/verification.md).
+
 No push or history rewrite is part of this rollout. Private runtime evidence
 and retained originals remain outside this publishable tree.

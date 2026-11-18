@@ -16,9 +16,10 @@ in `skills/<name>/`, retaining useful resources and licensing.
 - [Research and design decisions](docs/research.md)
 - [Verification and limits](docs/verification.md)
 - [Independent review and resolutions](docs/review.md)
-- Harness notes: [Claude](harnesses/claude.md), [Codex](harnesses/codex.md),
-  [Kimi Code](harnesses/kimi-code.md), [Gents](harnesses/gents.md),
-  [Pi](harnesses/pi.md), [Pi-Bolt](harnesses/pi-bolt.md)
+- Harness guides for [Claude](harnesses/claude/README.md), [Codex](harnesses/codex/README.md),
+  [Kimi Code](harnesses/kimi-code/README.md), [Gents](harnesses/gents/README.md),
+  [OpenClaw](harnesses/openclaw/README.md), [Pi](harnesses/pi/README.md) and
+  [Pi-Bolt](harnesses/pi-bolt/README.md)
 
 ```sh
 cd ~/.agents
