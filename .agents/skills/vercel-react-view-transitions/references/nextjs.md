@@ -12,9 +12,9 @@ const nextConfig = {
 module.exports = nextConfig;
 ```
 
-This wraps every `<Link>` navigation in `document.startViewTransition`. Any VT with `default="auto"` fires on **every** link click  -  use `default="none"` to prevent competing animations.
+This wraps every `<Link>` navigation in `document.startViewTransition`. Any VT with `default="auto"` fires on **every** link click - use `default="none"` to prevent competing animations.
 
-Do **not** install `react@canary`  -  see SKILL.md "Availability" for details.
+Do **not** install `react@canary` - see SKILL.md "Availability" for details.
 
 ---
 
@@ -24,19 +24,19 @@ When following `implementation.md`, apply these additions:
 
 **After Step 2:** Enable the experimental flag above.
 
-**Step 4:** Use `transitionTypes` on `<Link>`  -  see "The `transitionTypes` Prop" section below for usage and availability.
+**Step 4:** Use `transitionTypes` on `<Link>` - see "The `transitionTypes` Prop" section below for usage and availability.
 
-**After Step 6:** For same-route dynamic segments (e.g., `/collection/[slug]`), use the `key` + `name` + `share` pattern  -  see Same-Route Dynamic Segment Transitions below.
+**After Step 6:** For same-route dynamic segments (e.g., `/collection/[slug]`), use the `key` + `name` + `share` pattern - see Same-Route Dynamic Segment Transitions below.
 
 ---
 
 ## Layout-Level ViewTransition
 
-**Do NOT add a layout-level VT wrapping `{children}` if pages have their own VTs.** Nested VTs never fire enter/exit when inside a parent VT  -  page-level enter/exit will silently not work. Remove the layout VT entirely.
+**Do NOT add a layout-level VT wrapping `{children}` if pages have their own VTs.** Nested VTs never fire enter/exit when inside a parent VT - page-level enter/exit will silently not work. Remove the layout VT entirely.
 
 A bare `<ViewTransition>` in layout works only if pages have **no** VTs of their own.
 
-**Layouts persist across navigations**  -  `enter`/`exit` only fire on initial mount, not on route changes. Don't use type-keyed maps in layouts.
+**Layouts persist across navigations** - `enter`/`exit` only fire on initial mount, not on route changes. Don't use type-keyed maps in layouts.
 
 ---
 
@@ -50,7 +50,7 @@ No wrapper component needed, works in Server Components:
 
 Replaces the manual pattern of `onNavigate` + `startTransition` + `addTransitionType` + `router.push()`. Reserve manual `startTransition` for non-link interactions (buttons, forms).
 
-**Availability:** `transitionTypes` requires `experimental.viewTransition: true` and is available in Next.js 15+ canary builds and Next.js 16+. If unavailable, use `startTransition` + `addTransitionType` + `router.push()` (see Programmatic Navigation below). To check: `grep -r "transitionTypes" node_modules/next/dist/`  -  if no results, fall back to programmatic navigation.
+**Availability:** `transitionTypes` requires `experimental.viewTransition: true` and is available in Next.js 15+ canary builds and Next.js 16+. If unavailable, use `startTransition` + `addTransitionType` + `router.push()` (see Programmatic Navigation below). To check: `grep -r "transitionTypes" node_modules/next/dist/` - if no results, fall back to programmatic navigation.
 
 ---
 
@@ -153,7 +153,7 @@ Same rules as explicit `<Suspense>`: use simple string props (not type maps) sin
 
 ## Same-Route Dynamic Segment Transitions
 
-When navigating between dynamic segments of the same route (e.g., `/collection/[slug]`), the page stays mounted  -  enter/exit never fire. Use `key` + `name` + `share`:
+When navigating between dynamic segments of the same route (e.g., `/collection/[slug]`), the page stays mounted - enter/exit never fire. Use `key` + `name` + `share`:
 
 ```tsx
 <Suspense fallback={<Skeleton />}>
@@ -172,5 +172,5 @@ When navigating between dynamic segments of the same route (e.g., `/collection/[
 ## Server Components
 
 - `<ViewTransition>` works in both Server and Client Components
-- `<Link transitionTypes>` works in Server Components  -  no `'use client'` needed
+- `<Link transitionTypes>` works in Server Components - no `'use client'` needed
 - `addTransitionType` and `startTransition` for programmatic nav require Client Components

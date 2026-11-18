@@ -30,3 +30,10 @@ links; do not remove built-in or plugin roots.
 
 Sources: [instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
 [configuration](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+
+Trusted project configuration and the selected native profile can override user
+compaction defaults. Verify effective settings in the project/profile actually
+used. The 0.169.0 clamp is implemented in
+[ModelInfo](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/protocol/src/openai_models.rs#L543),
+not asserted from the configuration reference alone.

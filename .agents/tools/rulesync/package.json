@@ -1,0 +1,11 @@
+{
+  "name": "personal-agent-config-tools",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "dependencies": {
+    "rulesync": "43.9.1"
+  }
+}

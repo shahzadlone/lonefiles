@@ -25,10 +25,10 @@ Effective binding requires two components:
 
 Enterprise systems use strict XML tagging to separate prompt components, reducing the cognitive load required for the model to parse intent:
 
-1. **System instructions**  -  Persona definition, quality expectations, explicit prohibitions on filler content.
-2. **Context block** (`<context>`)  -  Passive background data: architecture details, configurations, existing code.
-3. **Data block** (`<data>`, `<logs>`, `<config>`)  -  Active information the model must process against the context.
-4. **Task block** (`<tasks>`)  -  Numbered list of specific actions to execute.
+1. **System instructions** - Persona definition, quality expectations, explicit prohibitions on filler content.
+2. **Context block** (`<context>`) - Passive background data: architecture details, configurations, existing code.
+3. **Data block** (`<data>`, `<logs>`, `<config>`) - Active information the model must process against the context.
+4. **Task block** (`<tasks>`) - Numbered list of specific actions to execute.
 
 This compartmentalization ensures the model can distinguish between persistent rules, background context, and immediate work items. It significantly reduces the confusion that triggers premature truncation.
 

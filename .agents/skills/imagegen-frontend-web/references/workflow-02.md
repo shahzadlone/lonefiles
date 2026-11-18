@@ -76,14 +76,14 @@ Choose exactly 2:
 - cinematic fade-through energy
 
 ### Composition Anchor (per-section)
-The **left-text / right-image** layout is allowed, but it is the most overused AI pattern  -  do not use it as the default. Reach for it only when it is the genuinely best fit.
+The **left-text / right-image** layout is allowed, but it is the most overused AI pattern - do not use it as the default. Reach for it only when it is the genuinely best fit.
 
 Each section picks 1 anchor; across the site at least 3 different anchors must appear; vary the hero so the page does not open on the AI default.
 - Centered statement
 - Top-left lead, support bottom-right
 - Bottom-left text over background image
 - Bottom-right CTA cluster
-- Left-third caption + right-two-thirds visual (classic  -  use sparingly, never twice in a row)
+- Left-third caption + right-two-thirds visual (classic - use sparingly, never twice in a row)
 - Right-third caption + left-two-thirds visual (inverted classic)
 - Centered low (text in lower 40% over hero image)
 - Off-grid editorial offset (asymmetric pull)
@@ -91,11 +91,11 @@ Each section picks 1 anchor; across the site at least 3 different anchors must a
 - Image-as-canvas with text overlaid in a clean safe area
 
 ### Background Mode (per-section)
-Pick 1 per section; vary across the page so it is never all the same mode. Be **confident** with backgrounds  -  they are a primary tool, not a risk.
+Pick 1 per section; vary across the page so it is never all the same mode. Be **confident** with backgrounds - they are a primary tool, not a risk.
 - Solid surface with inline asset
 - Subtle texture / paper / grid as background
 - Full-bleed image background with tonal overlay (text remains highly readable)
-- Editorial side-image (50/50, 60/40, 40/60  -  invertible)
+- Editorial side-image (50/50, 60/40, 40/60 - invertible)
 - Image as the entire visual + text overlaid in a clean safe area
 - Flat color block + small product / detail crop as accent
 - Cinematic tonal gradient (palette-matched, low chroma, professional)
@@ -117,21 +117,21 @@ Pick the CTA style that fits each section, not a default pill every time:
 Across the site, vary CTA style at least once. The page's primary action stays unmistakable.
 
 ### Hero Scale (per-page)
-Pick 1  -  must match brand mood:
+Pick 1 - must match brand mood:
 - Giant Statement Hero (massive type, large image, dominant first viewport)
 - Mid Editorial Hero (balanced type/image, cinematic but not screen-filling)
 - Mini Minimalist Hero (tiny logo + short statement + thin CTA, almost no image, lots of negative space)
 
-Mini does not mean weak  -  it means confident restraint.
+Mini does not mean weak - it means confident restraint.
 
 ### Narrative / Concept Spine
 Pick 1 and let it thread through visuals and short copy across the page.
-- Artifact / collectible  -  proof, specimen, treasured object framing
-- Journey / pilgrimage  -  directional flow, waypoint sections, roadmap feeling
-- Tool / precision instrument  -  machined detail, calibrated UI, tactile controls
-- Living system / garden  -  organic growth metaphor, branching layout, nurtured tone
-- Stage / spotlight  -  theatrical contrast, performer + audience framing
-- Archive / dossier  -  indexed rows, captions, understated authority
+- Artifact / collectible - proof, specimen, treasured object framing
+- Journey / pilgrimage - directional flow, waypoint sections, roadmap feeling
+- Tool / precision instrument - machined detail, calibrated UI, tactile controls
+- Living system / garden - organic growth metaphor, branching layout, nurtured tone
+- Stage / spotlight - theatrical contrast, performer + audience framing
+- Archive / dossier - indexed rows, captions, understated authority
 
 ### Second-Read Moment
 Pick exactly 1 unobvious but legible motif and place it deliberately, once across the page:

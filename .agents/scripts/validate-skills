@@ -3,14 +3,25 @@
 
 Requires PyYAML. Native invocation hints are intentional compatible extensions.
 """
+import argparse
 import ast
+import json
 from pathlib import Path
 import re
 import sys
 import yaml
 
-root = Path(__file__).resolve().parent.parent / 'skills'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--native', action='store_true', help='Also check this home\'s public Claude links')
+args = parser.parse_args()
+source = Path(__file__).resolve().parent.parent
+root = source / 'skills'
+aliases = json.loads((source / 'harnesses/claude/skill-aliases.json').read_text())
+if not isinstance(aliases, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in aliases.items()):
+    raise SystemExit('Claude alias manifest must map canonical names to native names')
 errors = []
+if (source / '.skill-lock.json').exists():
+    errors.append('An active installer lock reappeared beside the curated library; keep historical provenance under docs/provenance')
 names = set()
 count = 0
 allowed = {'name', 'description', 'license', 'metadata', 'allowed-tools',
@@ -25,7 +36,7 @@ for directory in sorted(root.iterdir()):
         if parts[0] or len(parts) != 3:
             raise ValueError('missing YAML frontmatter')
         meta = yaml.safe_load(parts[1])
-        if meta['name'] != directory.name or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', meta['name']):
+        if meta['name'] != directory.name or len(meta['name']) > 64 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', meta['name']):
             raise ValueError('name must match its portable directory')
         if meta['name'] in names:
             raise ValueError('duplicate name')
@@ -40,8 +51,16 @@ for directory in sorted(root.iterdir()):
                 raise ValueError(key + ' must be Boolean')
         if 'argument-hint' in meta and not isinstance(meta['argument-hint'], str):
             raise ValueError('argument-hint must be a string')
+        metadata = meta.get('metadata', {})
+        if not isinstance(metadata, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in metadata.items()):
+            raise ValueError('metadata must contain string keys and values')
     except (ValueError, KeyError, TypeError, yaml.YAMLError) as error:
         errors.append(f'{entry.relative_to(root)}: {error}')
+native_commands = {'ask', 'plugin', 'reload-plugins', 'security-review', 'code-review', 'ui-ux-pro-max'}
+non_skill_tokens = {'tmp', 'path', 'old-path', 'new-path', 'name', 'command-name', 'etc', 'head', 'pr', 'materialized', 'slug', 'dynamic'}
+removed_aliases = {'soft-skill': 'high-end-visual-design', 'react-view-transitions': 'vercel-react-view-transitions'}
+removed_aliases.update({native_name: canonical for canonical, native_name in aliases.items()})
+command_pattern = re.compile(r'(?<![\w/.:<])\/([a-z][a-z0-9]*(?:[-:][a-z0-9]+)*)(?![/\w.-])')
 for path in root.rglob('*'):
     if path.is_symlink():
         errors.append(f'{path.relative_to(root)}: shared source must not hide a linked private tree')
@@ -63,12 +82,54 @@ for path in root.rglob('*'):
             fenced = not fenced
         if fenced:
             continue
+        # Dependency/UI contexts, rather than every code identifier or URL.
+        if re.search(r'\b(?:skill|invoke|run|apply|use|load|follow|consult)\b', line, re.I):
+            for match in command_pattern.finditer(line):
+                token = match[1]
+                if token not in names and token not in native_commands and token not in non_skill_tokens and not token.startswith('codex:'):
+                    errors.append(f'{path.relative_to(root)}:{number}: unknown skill/command reference {token}')
+        for token, canonical in removed_aliases.items():
+            if re.search(r'[`/]'+re.escape(token)+r'(?:`|\b)', line) and 'https://' not in line:
+                errors.append(f'{path.relative_to(root)}:{number}: use canonical skill {canonical}')
+        skill_root = root / path.relative_to(root).parts[0]
+        for resource in re.findall(r'`((?:reference|references|scripts|assets)/[^`\s]+\.[a-z]+)`', line):
+            if not (skill_root / resource).is_file():
+                errors.append(f'{path.relative_to(root)}:{number}: missing companion path {resource}')
         for target in re.findall(r'\]\(([^)\s]+)\)', line):
             if re.match(r'^(?:[a-z][\w+.-]*:|#|~|/)', target, re.I) or any(c in target for c in '<>{}'):
                 continue
             if not (path.parent / target.split('#')[0]).exists():
                 errors.append(f'{path.relative_to(root)}:{number}: missing resource {target}')
+aliases_valid = not (set(aliases) - names) and len(set(aliases.values())) == len(aliases) and all(re.fullmatch(r'[a-z0-9][a-z0-9:-]*', value) for value in aliases.values())
+if not aliases_valid:
+    errors.append('Invalid or colliding Claude alias manifest')
+if len({aliases.get(name, name) for name in names}) != len(names):
+    errors.append('Claude alias collides with another canonical skill name')
+    aliases_valid = False
+if args.native and aliases_valid:
+    native = Path.home() / '.claude/skills'
+    expected = {name: name for name in names}
+    for native_name, name in expected.items():
+        path = native / native_name
+        if not path.is_symlink() or path.resolve() != root / name:
+            errors.append(f'Claude public discovery entry missing or changed: {native_name}')
+    actual = {p.name for p in native.iterdir() if p.is_symlink() and p.resolve().is_relative_to(root)} if native.is_dir() else set()
+    for extra in actual - set(expected):
+        errors.append(f'Unowned extra Claude link into public library: {extra}')
+    for canonical, native_name in aliases.items():
+        directory = native / native_name
+        entry = directory / 'SKILL.md'
+        if directory.is_symlink() or not entry.is_file():
+            errors.append(f'Claude compatibility launcher missing or linked: {native_name}')
+            continue
+        parts = entry.read_text().split('---', 2)
+        metadata = yaml.safe_load(parts[1]) if len(parts) == 3 else {}
+        if not isinstance(metadata, dict) or metadata.get('disable-model-invocation') is not True or f'~/.agents/skills/{canonical}/SKILL.md' not in parts[-1]:
+            errors.append(f'Claude compatibility launcher does not delegate correctly: {native_name}')
+        for child in (root / canonical).iterdir():
+            if child.name != 'SKILL.md' and (directory / child.name).resolve() != child:
+                errors.append(f'Claude compatibility resource missing: {native_name}/{child.name}')
 if errors:
     print('\n'.join(errors), file=sys.stderr)
     raise SystemExit(1)
-print(f'{count} personal skills: metadata, names, Python syntax and local resource links pass.')
+print(f'{count} personal skills: metadata, dependencies, Python syntax and companion resources pass.' + (' Public Claude links match.' if args.native else ''))

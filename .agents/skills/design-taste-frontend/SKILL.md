@@ -5,8 +5,6 @@ description: Anti-slop frontend skill for landing pages, portfolios, and redesig
 
 # Design Taste Frontend
 
-Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check.
-
 ## Workflow
 
 1. Read the brief and existing brand assets; identify page type, audience, tone and constraints. Use for landing pages, portfolios and redesigns; choose an appropriate product-design workflow for other interfaces.
@@ -19,9 +17,14 @@ Read the first reference for the detailed core workflow, then load the sections 
 
 ## Workflow references
 
-- [tasteskill: Anti-Slop Frontend Skill](references/workflow-01.md): 0. BRIEF INFERENCE (Read the Room Before Anything Else); 1. THE THREE DIALS (Core Configuration); 2. BRIEF -> DESIGN SYSTEM MAP; 3. DEFAULT ARCHITECTURE & CONVENTIONS.
-- [4. DESIGN ENGINEERING DIRECTIVES (Bias Correction)](references/workflow-02.md): .
-- [5. CONTEXT-AWARE PROACTIVITY](references/workflow-03.md): 6. PERFORMANCE & ACCESSIBILITY GUARDRAILS; 7. DIAL DEFINITIONS (Technical Reference).
-- [8. DARK MODE PROTOCOL](references/workflow-04.md): 9. AI TELLS (Forbidden Patterns); 10. REFERENCE VOCABULARY (Pattern Names the Agent Should Know).
-- [11. REDESIGN PROTOCOL](references/workflow-05.md): 12. THE BLOCK LIBRARY (Contract - Implementations Land Here Iteratively); 13. OUT OF SCOPE; 14. FINAL PRE-FLIGHT CHECK; APPENDICES - Real Source-Backed Reference Material.
-- [Appendix A - Install Commands per Design System](references/workflow-06.md): Material Web (Material 3); Fluent UI React (v9); Fluent UI Web Components (framework-free); IBM Carbon.
+- [Brief, design direction and stack](references/workflow-01.md)
+- [Visual engineering and interface states](references/workflow-02.md)
+- [Proactivity, performance and design controls](references/workflow-03.md)
+- [Dark mode and pattern vocabulary](references/workflow-04.md)
+- [Redesign, component contracts and pre-flight](references/workflow-05.md)
+- [Design-system installation recipes](references/workflow-06.md)
+
+## Background research
+
+[Design research](research/README.md) is optional background for investigating
+generic output and refinement methods; it is not an additional required workflow.

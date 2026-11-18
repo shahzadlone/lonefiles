@@ -8,11 +8,11 @@ Every token an LLM generates consumes GPU compute resources. At an estimated bas
 
 To manage infrastructure costs, model providers use Reinforcement Learning from Human Feedback (RLHF) and behavioral fine-tuning to instill systematic brevity preferences. During post-training alignment, models are rewarded for generating short, confident summaries rather than executing the full compute cycles needed for exhaustive analysis.
 
-The result is a trained preference for producing generalized approximations over rigorous, multi-step solutions. The model does not necessarily produce incorrect answers, but it consistently produces answers that lack depth  -  saving itself from deeper analytical work unless the user explicitly forces it.
+The result is a trained preference for producing generalized approximations over rigorous, multi-step solutions. The model does not necessarily produce incorrect answers, but it consistently produces answers that lack depth - saving itself from deeper analytical work unless the user explicitly forces it.
 
 ## Stopping Pressure
 
-Autoregressive models generate text token by token and lack an inherent mechanism for recognizing task completion. To prevent infinite generation, training introduces "stopping pressure"  -  a learned tendency to conclude outputs.
+Autoregressive models generate text token by token and lack an inherent mechanism for recognizing task completion. To prevent infinite generation, training introduces "stopping pressure" - a learned tendency to conclude outputs.
 
 In recent model iterations, this stopping pressure has been calibrated aggressively to preserve compute. This leads to:
 

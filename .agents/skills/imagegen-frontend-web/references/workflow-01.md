@@ -1,4 +1,4 @@
-# HARD OUTPUT RULE  -  READ FIRST
+# HARD OUTPUT RULE - READ FIRST
 
 **Generate one separate horizontal image PER section. Always. No exceptions.**
 
@@ -17,7 +17,7 @@ This rule overrides any model default that wants to collapse output into a singl
 
 ---
 
-# HERO COMPOSITION BIAS  -  READ FIRST
+# HERO COMPOSITION BIAS - READ FIRST
 
 The default **left-text / right-image hero is the most overused AI pattern**. It is allowed, but it should not be your first instinct.
 
@@ -32,7 +32,7 @@ Before reaching for it, consider these alternatives and pick whichever fits the 
 - mini minimalist
 - right-text / left-image (inverted classic)
 
-Use left-text / right-image only when it is genuinely the strongest choice  -  not by default.
+Use left-text / right-image only when it is genuinely the strongest choice - not by default.
 
 ---
 
@@ -94,13 +94,13 @@ Do not ask the user to edit this file.
 Adapt these values dynamically from the prompt.
 
 Interpretation:
-- **Adaptation priority**: the user's brief always overrides defaults. Read the prompt carefully, then adjust dials, hero scale, background mode, gradient use, and composition variety to match  -  never force a recipe that contradicts the brief.
+- **Adaptation priority**: the user's brief always overrides defaults. Read the prompt carefully, then adjust dials, hero scale, background mode, gradient use, and composition variety to match - never force a recipe that contradicts the brief.
 - If the user says "clean", reduce density and increase clarity.
 - If the user says "crazy creative", increase variance and art direction.
 - If the user says "premium SaaS", keep clarity high and art direction controlled.
 - If the user says "editorial", allow stronger type and more asymmetry.
-- Bias toward stronger visual concepts, not safe layouts  -  but never against the brief.
-- Use imagery as a core design material  -  including as **full-bleed backgrounds**, not only as inline assets, **when the brief allows it**.
+- Bias toward stronger visual concepts, not safe layouts - but never against the brief.
+- Use imagery as a core design material - including as **full-bleed backgrounds**, not only as inline assets, **when the brief allows it**.
 - Vary composition: do not default to "text left, image right". Move text to bottom-left, center, top-right, etc. across sections.
 - Keep sections breathable. Do not over-pack the page.
 - Prefer slightly more whitespace between sections than default.

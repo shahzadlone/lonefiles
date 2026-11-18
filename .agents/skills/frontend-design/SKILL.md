@@ -10,12 +10,12 @@ This skill guides creation of distinctive, production-grade frontend interfaces 
 
 Establish enough project context to choose a defensible design direction.
 
-**Required context**  -  every design skill needs at minimum:
+**Required context** - every design skill needs at minimum:
 - **Target audience**: Who uses this product and in what context?
 - **Use cases**: What jobs are they trying to get done?
 - **Brand personality/tone**: How should the interface feel?
 
-Individual skills may require additional context  -  check the skill's preparation section for specifics.
+Individual skills may require additional context - check the skill's preparation section for specifics.
 
 Use the current brief, applicable instructions, `.impeccable.md`, project docs,
 brand assets and existing interface. Code establishes implementation constraints;

@@ -6,7 +6,7 @@ The standard pattern for managing large context requirements across AI agents is
 
 A skill is a folder containing a `SKILL.md` file with:
 
-- **YAML front-matter:** Contains `name` and a precise `description`. This metadata acts as the discovery hook  -  the agent reads only this during initialization (~100 tokens per skill).
+- **YAML front-matter:** Contains `name` and a precise `description`. This metadata acts as the discovery hook - the agent reads only this during initialization (~100 tokens per skill).
 - **Markdown body:** Full workflows, rules, and instructions. Loaded on-demand only when the agent determines the skill is relevant.
 
 This architecture yields a documented 35% reduction in average context usage and prevents context dilution. However, discovery reliability depends on the specificity of the YAML description:

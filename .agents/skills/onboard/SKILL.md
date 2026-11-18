@@ -7,7 +7,7 @@ argument-hint: '[target]'
 
 ## MANDATORY PREPARATION
 
-Read the `frontend-design` skill  -  it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding  -  if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first. Additionally gather: the "aha moment" you want users to reach, and users' experience level.
+Read the `frontend-design` skill - it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding - if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first. Additionally gather: the "aha moment" you want users to reach, and users' experience level.
 
 ---
 
@@ -183,7 +183,7 @@ Every empty state needs:
 ### What Will Be Here
 "Your recent projects will appear here"
 
-### Why It Matters  
+### Why It Matters
 "Projects help you organize your work and collaborate with your team"
 
 ### How to Get Started

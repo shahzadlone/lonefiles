@@ -8,11 +8,11 @@ with the concrete defaults worth folding in and exactly when/how makeover invoke
 skill directory. This library shares each dependency once. Optional external
 tools degrade gracefully as described in the main skill.
 
-Many of these skills come from the same lineage (the "taste-skill" family, github.com/Leonxlnx/taste-skill):
-`taste-skill` is the canonical brain; `design-taste-frontend` is its productized twin;
-`gpt-taste`=gpt-tasteskill, `redesign-existing-projects`=redesign-skill, `stitch-design-taste`=stitch-skill,
-`full-output-enforcement`=output-skill, `image-to-code`=image-to-code-skill, and `brandkit`/`imagegen-*`
-are shared. Treat duplicates as one capability; do not run two that do the same thing.
+Several skills originate from [taste-skill](https://github.com/Leonxlnx/taste-skill).
+The upstream entry named `taste-skill` is maintained here as
+`design-taste-frontend`. Other upstream labels map to `gpt-taste`,
+`redesign-existing-projects`, `stitch-design-taste`, `full-output-enforcement`
+and `image-to-code`. Resolve the local canonical name once for each capability.
 
 ---
 
@@ -20,7 +20,7 @@ are shared. Treat duplicates as one capability; do not run two that do the same 
 
 | Skill | What it adds | How makeover uses it |
 |---|---|---|
-| **taste-skill** / **design-taste-frontend** | Brief-inference + the 3 dials + design-system routing + 100+ anti-AI-tells | Phase 1: write a one-line **Design Read** of the brief; set **DESIGN_VARIANCE / MOTION_INTENSITY / VISUAL_DENSITY** (baseline 8 / 6 / 4, adjust to brief). Phase 2: route to an official design system when one fits. Phase 6: run the AI-tells pre-flight. |
+| **design-taste-frontend** | Brief-inference + the 3 dials + design-system routing + 100+ anti-AI-tells | Phase 1: write a one-line **Design Read** of the brief; set **DESIGN_VARIANCE / MOTION_INTENSITY / VISUAL_DENSITY** (baseline 8 / 6 / 4, adjust to brief). Phase 2: route to an official design system when one fits. Phase 6: run the AI-tells pre-flight. |
 | **frontend-design** | Anti-slop principles + Context Gathering Protocol + AI Slop Test | Mandatory prep (already). The taste gate's qualitative half. |
 | **teach-impeccable** | Establishes persistent Design Context | Run in prep if no Design Context exists. |
 | **redesign-existing-projects** | 13-category audit of an existing codebase + priority fix order, non-destructive | Phase 1 (existing projects only): scan and list debt by category BEFORE redesigning; sequence Phase 5 work by its priority order (font -> color -> states -> layout -> components -> states -> polish). |
@@ -54,7 +54,7 @@ These are fixed looks. They are Phase-2 options, never all-on at once. Each carr
   - *Tactical Telemetry (CRT)*: bg `#0A0A0A-#121212`, text `#EAEAEA`, red accent, optional `#4AF626` on ONE element.
   - Macro-type `clamp(4rem,10vw,15rem)` ls -0.03..-0.06em lh 0.85-0.95 uppercase; data type mono 10-14px ls 0.05-0.1em;
     ZERO border-radius; grid `gap:1px` over contrasting parent for hairlines; CRT scanlines via `repeating-linear-gradient`.
-- **soft-skill**: premium, calm, spacious, spring-motion aesthetic (the gentle counterpart to brutalist).
+- **high-end-visual-design**: premium, calm, spacious, spring-motion aesthetic (the gentle counterpart to brutalist).
 - **high-end-visual-design** archetypes: Vibe (Ethereal Glass / Editorial Luxury / Soft Structuralism) x Layout
   (Asymmetrical Bento / Z-Axis Cascade / Editorial Split) - see section D for its component grammar.
 
@@ -71,7 +71,7 @@ an explicit theme, a narrower maintenance scope, or a requested number of varian
 
 | Engine | Distinct flavor it brings to a variant |
 |---|---|
-| **taste-skill** / **design-taste-frontend** | The "default-correct, anti-slop" direction at the chosen dials. |
+| **design-taste-frontend** | The "default-correct, anti-slop" direction at the chosen dials. |
 | **high-end-visual-design** | The "$150k agency" direction: Variance Engine rolls a Vibe x Layout pair. |
 | **gpt-taste** | The "Awwwards / motion-forward" direction: Python-seeded RNG forces non-default choices, mandates a `<design_plan>` pre-flight (proves hero is 2-3 lines via `max-w-6xl` + `clamp(3rem,5vw,5.5rem)`, gapless bento via `grid-auto-flow:dense`), GSAP ScrollTrigger motion. STACK NOTE: it prescribes GSAP - only offer it where GSAP fits; otherwise treat as inspiration, not literal. |
 | **design-taste-frontend-v1** | The "Creative Arsenal" direction: 30+ advanced patterns + 5 Bento card archetypes + canonical GSAP scroll skeletons (sticky-stack, horizontal-pan). Use as a Phase-5 motion library for high MOTION_INTENSITY / dashboards. |
@@ -148,7 +148,7 @@ image-first path and design directly against DESIGN.md (degrade gracefully).
 | brandkit | 2, 4 | core enrichment |
 | ui-ux-pro-max | 2, 3, 5 | external knowledge base |
 | stitch-design-taste | 2 | core (DESIGN.md structure) |
-| minimalist-ui / industrial-brutalist-ui / soft-skill | 2 | selectable theme kit |
+| minimalist-ui / industrial-brutalist-ui / high-end-visual-design | 2 | selectable theme kit |
 | high-end-visual-design | 2, 5 | core grammar + variant archetypes |
 | gpt-taste | 2 | variant generator (GSAP-gated) |
 | design-taste-frontend-v1 | 5 | motion library (high MOTION) |
@@ -156,7 +156,7 @@ image-first path and design directly against DESIGN.md (degrade gracefully).
 | image-to-code | 5 | image-first option |
 | imagegen-frontend-mobile | 5b | mobile (app targets) |
 | action skills (arrange..extract) | 3, 5 | core tools |
-| nextjs-animate / react-view-transitions | 5 | React/Next only |
+| nextjs-animate / vercel-react-view-transitions | 5 | React/Next only |
 | shadcn MCP | 5 | React/Next + Tailwind only |
 | critique / audit / polish | 6 | gates |
 | chrome-devtools / playwright MCP | 1, 6 | verify (web only) |

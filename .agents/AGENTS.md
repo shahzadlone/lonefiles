@@ -72,10 +72,7 @@ file requires an adapter and is not automatically understood by every client.
 
 ## Shared agent configuration workstream
 
-When working on this directory's configuration consolidation, start with
-`~/.agents/README.md` and `~/.agents/STATE.md`. The accepted plan, research,
-context and independent Opus 5.5 review are linked there. Proposed
-configuration files and example commands are not evidence of installed behavior.
+When editing `~/.agents`, read `~/.agents/README.md` and `~/.agents/STATE.md`.
 
 ## Rust build cleanup (required)
 

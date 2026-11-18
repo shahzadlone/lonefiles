@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+agent_source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 agent_tools_prefix="${HOME}/.local/share/agent-config-tools"
-npm install --prefix "$agent_tools_prefix" --no-audit --no-fund rulesync@43.9.1
+mkdir -p -- "$agent_tools_prefix"
+cp -- "$agent_source_dir/tools/rulesync/package.json" "$agent_source_dir/tools/rulesync/package-lock.json" "$agent_tools_prefix/"
+npm ci --prefix "$agent_tools_prefix" --ignore-scripts --no-audit --no-fund
 "$agent_tools_prefix/node_modules/.bin/rulesync" --version

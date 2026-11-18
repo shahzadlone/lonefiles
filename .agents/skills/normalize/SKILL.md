@@ -9,7 +9,7 @@ Analyze and redesign the feature to perfectly match our design system standards,
 
 ## MANDATORY PREPARATION
 
-Read the `frontend-design` skill  -  it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding  -  if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first.
+Read the `frontend-design` skill - it contains design principles, anti-patterns, and the **Context Gathering Protocol**. Follow the protocol before proceeding - if no design context exists yet, you MUST read and follow the `teach-impeccable` skill first.
 
 ---
 
@@ -22,7 +22,7 @@ Before making changes, deeply understand the context:
    - Target audience and personas
    - Component patterns and conventions
    - Design tokens (colors, typography, spacing)
-   
+
    **CRITICAL**: If something isn't clear, ask. Don't guess at design system principles.
 
 2. **Analyze the current feature**: Assess what works and what doesn't:
@@ -34,7 +34,7 @@ Before making changes, deeply understand the context:
    - Which components can be replaced with design system equivalents?
    - Which styles need to use design tokens instead of hard-coded values?
    - How can UX patterns match established user flows?
-   
+
    **IMPORTANT**: Great design is effective design. Prioritize UX consistency and usability over visual polish alone. Think through the best possible experience for your use case and personas first.
 
 ## Execute

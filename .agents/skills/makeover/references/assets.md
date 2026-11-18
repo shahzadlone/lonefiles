@@ -139,7 +139,7 @@ assets/
   data-viz/        # chart palette swatches / theme tokens (if used)
 ```
 
-Keep a short `assets/README.md` (or a section in DESIGN.md) noting what lives where, so the structure stays legible as it grows.
+Keep a short `<project>/assets/README.md` (or a section in DESIGN.md) noting what lives where, so the structure stays legible as it grows.
 
 ### Reconcile with framework-served paths
 

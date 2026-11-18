@@ -1,5 +1,9 @@
 # Operations
 
+Maintenance scripts require Python 3.11+ and PyYAML, and the pinned compiler
+requires Node 22.22+. Clients can read committed native artifacts and skills
+without running these maintenance tools.
+
 ## Restore and regenerate
 
 Restore explicit dotfiles through the existing bare repository; keep native
@@ -10,7 +14,7 @@ compiler outside the publishable tree:
 cd ~/.agents
 scripts/install-rulesync
 scripts/sync-instructions --check
-scripts/validate-skills
+scripts/validate-skills --native
 ```
 
 After editing rule sources, privately back up affected outputs, run
@@ -21,7 +25,7 @@ exclusive maintenance window. Multi-file generation is not atomic.
 
 Claude uses relative per-skill links committed separately from their targets.
 Codex and Kimi discover public skills directly. Restart sessions after changing
-discovery. Never replace a whole client directory with a common link.
+discovery. Do not assume existing threads reloaded native instructions/settings. Never replace a whole client directory with a common link.
 
 ## Native compaction
 
@@ -59,3 +63,29 @@ Retain old native skill implementations, previous instructions and legacy
 Kimi data until final user-approved retirement. Active default instruction
 paths and working links are not obsolete. Our disposable fixture identities
 and test services may be removed after their processes stop.
+
+
+For a bounded Claude qualification invocation, filesystem-root Read patterns
+use two leading slashes, such as `Read(//absolute/public/fixture/**)`. Glob and
+Grep path rules are not substitutes for Read rules. Keep these grants scoped
+to the invocation and verify actual tool results. See
+[Claude permissions](https://code.claude.com/docs/en/permissions).
+
+
+The dedicated tools prefix is `~/.local/share/agent-config-tools`. The installer
+copies the committed manifest/lock there and uses `npm ci --ignore-scripts`;
+keep unrelated packages out of this owned prefix. Upgrade by reviewing a new
+lockfile in scratch, testing its output, and committing the qualified change.
+
+The compaction merge changes user defaults only. Codex trusted-project
+`.codex/config.toml` and selected `$CODEX_HOME/<name>.config.toml` profiles can
+override them. Claude project/local/managed settings, environment variables and
+CLI flags can override or disable user defaults. Verify a fresh effective
+session rather than treating the merge's exit code as proof of precedence.
+Codex 0.169.0 limits its trigger using the resolved model window in its
+[pinned model implementation](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/protocol/src/openai_models.rs#L543).
+
+
+Codex 0.169.0 app-server does not accept the runtime --profile flag. Its default
+config/read check here verifies base user settings; qualify a selected profile
+through the actual runtime path rather than assuming that diagnostic selected it.

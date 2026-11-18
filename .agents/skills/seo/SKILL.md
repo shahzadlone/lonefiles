@@ -9,8 +9,6 @@ metadata:
 
 # Seo
 
-Optimize for search engine visibility and ranking. Use when asked to "improve SEO", "optimize for search", "fix meta tags", "add structured data", "sitemap optimization", or "search engine optimization".
-
 ## Workflow
 
 1. Identify the site framework, routes, existing metadata and the specific SEO problem.
@@ -23,6 +21,6 @@ Read the first reference for the detailed core workflow, then load the sections 
 
 ## Workflow references
 
-- [SEO optimization](references/workflow-01.md): SEO fundamentals; Technical SEO; /robots.txt; Block admin/private areas.
-- [Structured data (JSON-LD)](references/workflow-02.md): AI search visibility (emerging); Mobile SEO; International SEO.
-- [SEO audit checklist](references/workflow-03.md): Tools; References.
+- [Crawlability and page metadata](references/workflow-01.md)
+- [Structured data, mobile and international SEO](references/workflow-02.md)
+- [Audit checklist, tools and sources](references/workflow-03.md)

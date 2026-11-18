@@ -11,7 +11,10 @@ parser.add_argument('--check', action='store_true')
 args = parser.parse_args()
 source = Path(__file__).resolve().parent.parent
 home = Path.home()
-cli = shutil.which('rulesync') or str(home / '.local/share/agent-config-tools/node_modules/.bin/rulesync')
+locked_cli = home / '.local/share/agent-config-tools/node_modules/.bin/rulesync'
+cli = str(locked_cli) if locked_cli.is_file() else shutil.which('rulesync')
+if not cli:
+    raise SystemExit('Run scripts/install-rulesync before generating instructions')
 version = subprocess.check_output([cli, '--version'], text=True).strip()
 if version != '43.9.1':
     raise SystemExit(f'Expected Rulesync 43.9.1; found {version}')

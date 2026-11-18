@@ -5,8 +5,6 @@ description: Conduct a rigorous pull-request or commit-range review with indepen
 
 # Leview
 
-Conduct a rigorous pull-request or commit-range review with independent reviewers, verified findings, scope checks and review artifacts. Use for deep review, re-review, reply preparation or stacked pull-request analysis.
-
 ## Workflow
 
 1. Read all workflow references before starting a review. They contain the required scope binding, hostile-input handling, isolated worktree protocol, independent-review gates and publication boundaries.
@@ -17,6 +15,6 @@ Conduct a rigorous pull-request or commit-range review with independent reviewer
 
 ## Workflow references
 
-- [Leview](references/workflow-01.md): Non-negotiable rules; Skill and style maintenance; First step on every review invocation; Required artifact layout.
-- [Review workflow](references/workflow-02.md): <substantive review brief title>.
-- [Re-review mode](references/workflow-03.md): Personal installation.
+- [Review safeguards, scope and artifact contract](references/workflow-01.md)
+- [Independent review and validation workflow](references/workflow-02.md)
+- [Re-review and canonical installation](references/workflow-03.md)

@@ -1,6 +1,6 @@
 # Heuristics Scoring Guide
 
-Score each of Nielsen's 10 Usability Heuristics on a 0-4 scale. Be honest  -  a 4 means genuinely excellent, not "good enough."
+Score each of Nielsen's 10 Usability Heuristics on a 0-4 scale. Be honest - a 4 means genuinely excellent, not "good enough."
 
 ## Nielsen's 10 Heuristics
 
@@ -126,7 +126,7 @@ Minimize memory load. Make objects, actions, and options visible or easily retri
 
 ### 7. Flexibility and Efficiency of Use
 
-Accelerators  -  invisible to novices  -  speed up expert interaction.
+Accelerators - invisible to novices - speed up expert interaction.
 
 **Check for**:
 - Keyboard shortcuts for common actions

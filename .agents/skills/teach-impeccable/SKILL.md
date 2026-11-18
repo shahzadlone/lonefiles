@@ -1,6 +1,6 @@
 ---
 name: teach-impeccable
-description: One-time setup that gathers design context for your project and saves it to your AI config file. Run once to establish persistent design guidelines.
+description: Gather project design context and persist it in .impeccable.md for future agents. Use when the audience, use cases, brand direction or design principles need to be established.
 user-invocable: true
 ---
 
@@ -21,7 +21,9 @@ Note what you've learned and what remains unclear.
 
 ## Step 2: Ask UX-Focused Questions
 
-ask the user directly to clarify what you cannot infer. Focus only on what you couldn't infer from the codebase:
+Ask only for missing choices that materially affect the design. Reuse the brief,
+project documentation and context already supplied; continue independent work
+while an answer is pending. Consider these topics when relevant:
 
 ### Users & Purpose
 - Who uses this? What's their context when using it?
@@ -66,6 +68,8 @@ Synthesize your findings and the user's answers into a `## Design Context` secti
 
 Write this section to `.impeccable.md` in the project root. If the file already exists, update the Design Context section in place.
 
-Then ask the user directly to clarify what you cannot infer. whether they'd also like the Design Context appended to .github/copilot-instructions.md. If yes, append or update the section there as well.
+If the project already uses `.github/copilot-instructions.md`, keep an existing
+Design Context section consistent when this is within the authorized task. Do
+not create a client-specific file solely to store this portable context.
 
 Confirm completion and summarize the key design principles that will now guide all future work.

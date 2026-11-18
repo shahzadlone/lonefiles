@@ -85,7 +85,7 @@ Use one controlled palette across the entire site:
 - 1 accent (used sparingly for CTA / highlight)
 - a neutral scale (background, surface, text, hairline)
 
-Section-level mood shifts must reuse the same palette  -  no full theme swap per section.
+Section-level mood shifts must reuse the same palette - no full theme swap per section.
 
 ### Background-image harmony
 When using full-bleed image backgrounds:
@@ -117,7 +117,7 @@ Do not retreat to plain white surfaces by default. When the brief, brand mood, o
 - a duotone or graded photo,
 - a tonal gradient,
 - a tactile material,
-or a confident flat color field  -  picked deliberately, not as decoration.
+or a confident flat color field - picked deliberately, not as decoration.
 
 ### Strong guidance
 - avoid rainbow randomness

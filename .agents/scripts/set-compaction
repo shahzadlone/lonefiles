@@ -11,13 +11,16 @@ import tomllib
 root = Path(__file__).resolve().parent.parent
 home = Path.home()
 backup_root = home / '.local/state/agent-config/backups'
-backup_root.mkdir(parents=True, exist_ok=True, mode=0o700)
-backup_root.chmod(0o700)
-backup = Path(tempfile.mkdtemp(prefix='compaction-', dir=backup_root))
+backup = None
 
 def replace(path, before, after):
+    global backup
     if path.is_symlink() or path.parent.is_symlink():
         raise SystemExit(f'Refusing linked native settings: {path}')
+    if backup is None:
+        backup_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        backup_root.chmod(0o700)
+        backup = Path(tempfile.mkdtemp(prefix='compaction-', dir=backup_root))
     mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o600
     (backup / path.parent.name).mkdir(mode=0o700)
     saved = backup / path.parent.name / path.name
@@ -76,3 +79,4 @@ if before != claude_after:
 if codex_before != codex_after:
     replace(codex, codex_before, codex_after)
 print('Claude and Codex compaction fields are set to 300000; unrelated fields preserved.')
+print('Verify effective values in a fresh session: native project/profile/managed settings, environment and CLI flags can override these user fields.')

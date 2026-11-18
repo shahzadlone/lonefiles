@@ -38,13 +38,13 @@ Across the slice, deliberately vary foreground/background intensity at least twi
 Prefer one unmistakable primary action per major viewport tier; secondary actions must look secondary (scale, outline, ghost), not clones of primary.
 
 ### Image variety inside one comp
-Mix at least **two distinct image crops** where multiple sections exist  -  e.g. macro product + contextual environment, or portrait editorial + widescreen artifact  -  avoiding one repeated stock silhouette.
+Mix at least **two distinct image crops** where multiple sections exist - e.g. macro product + contextual environment, or portrait editorial + widescreen artifact - avoiding one repeated stock silhouette.
 
 ### Data-viz restraint
 Charts, sparklines, and graphs appear only when the site type logically needs them (analytics, pricing, infra, observability brands). Else keep proof human (quotes, receipts, timelines, screenshots of real workflows).
 
 ### Cultural / tonal alignment
-When the brief names an industry or region, steer palette and typographic temperament to match  -  don't ship default "neutral SF startup" unless the brief is intentionally generic SaaS.
+When the brief names an industry or region, steer palette and typographic temperament to match - don't ship default "neutral SF startup" unless the brief is intentionally generic SaaS.
 
 ### Mobile-implied fidelity (even for desktop mocks)
 Maintain tap-friendly hit sizes and readable caption sizes visually; stacking order should imply a sane single-column narrative.
@@ -74,10 +74,10 @@ When the user asks for a frontend design:
 1. infer site type and primary conversion goal
 2. infer number of sections (if unclear, use the defaults from §5: landing page = 6, full website = 8)
 3. **commit out loud** to the section count and announce it ("Generating N horizontal images, one per section")
-4. plan ONE horizontal image PER SECTION  -  always separate generations, never collapse
+4. plan ONE horizontal image PER SECTION - always separate generations, never collapse
 5. choose Hero Scale for the whole site (giant / mid / mini)
 5. choose a strong visual combination (theme, type, hero arch, section system, motion, narrative spine, second-read moment)
-7. for each section: pick a Composition Anchor, Background Mode, and CTA Variation  -  vary across sections
+7. for each section: pick a Composition Anchor, Background Mode, and CTA Variation - vary across sections
 8. choose 4 signature components used appropriately across sections
 9. enforce hero minimalism + section size variety (some giant, some mini)
 10. enforce strong image usage including full-bleed backgrounds where it fits

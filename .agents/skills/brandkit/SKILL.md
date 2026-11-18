@@ -5,8 +5,6 @@ description: Generate brand identity boards, logo concepts, color and typography
 
 # Brandkit
 
-Generate brand identity boards, logo concepts, color and typography systems, and branded applications. Use for a brand kit, identity presentation, logo system or brand-guidelines imagery.
-
 ## Workflow
 
 1. Establish the brand purpose, audience, positioning, existing assets and required deliverable.
@@ -20,7 +18,7 @@ Read the first reference for the detailed core workflow, then load the sections 
 
 ## Workflow references
 
-- [BRANDKIT IMAGE GENERATION SKILL](references/workflow-01.md): REFERENCE STYLE DNA; CORE PRINCIPLE; DEFAULT OUTPUT; BRAND STRATEGY FIRST.
-- [5. Construction Geometry](references/workflow-02.md): BOARD COMPOSITION DNA; DEFAULT 3 x 3 PANEL SYSTEM; 1. Logo Cover; 2. Logo Construction.
-- [Luxury / Beauty / Fashion](references/workflow-03.md): Voice / Communication; Cultural / Experimental; PREMIUM DETAIL LANGUAGE; TEXT RULES.
-- [ANTI-GENERIC RULES](references/workflow-04.md): REFERENCE USAGE; PROMPT TEMPLATE; FINAL OUTPUT STANDARD.
+- [Brand strategy and logo concepts](references/workflow-01.md)
+- [Board layouts and visual modes](references/workflow-02.md)
+- [Applications, typography and image direction](references/workflow-03.md)
+- [Prompt construction and final checks](references/workflow-04.md)

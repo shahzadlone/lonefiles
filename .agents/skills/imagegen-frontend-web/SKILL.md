@@ -5,8 +5,6 @@ description: Generate a separate readable horizontal design reference for each w
 
 # Imagegen Frontend Web
 
-Generate a separate readable horizontal design reference for each website section. Use for website art direction, landing-page concepts or section imagery that will guide implementation.
-
 ## Workflow
 
 1. Establish the audience, conversion goal, brand direction and complete section inventory.
@@ -20,8 +18,8 @@ Read the first reference for the detailed core workflow, then load the sections 
 
 ## Workflow references
 
-- [HARD OUTPUT RULE  -  READ FIRST](references/workflow-01.md): HERO COMPOSITION BIAS  -  READ FIRST; CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION; 1. ACTIVE BASELINE CONFIGURATION.
-- [2. THE COMBINATORIAL VARIATION ENGINE](references/workflow-02.md): 3. FRONTEND REFERENCE RULE; 4. HERO MINIMALISM RULES.
-- [5. IMAGE COUNT & PAGE SLICING](references/workflow-03.md): 6. CREATIVITY ESCALATION RULE; 7. IMAGE-FIRST ART DIRECTION; 8. ANTI-AI-SLOP RULES; 9. TYPOGRAPHY-FIRST DISCIPLINE.
-- [11. COMPONENT EXECUTION GUIDELINES](references/workflow-04.md): 12. DENSITY & SPACING DISCIPLINE; 13. COLOR & MATERIAL RULES; 14. IMAGE / MEDIA DIRECTION; 15. DEFAULT SITE PACKS.
-- [17. CLARITY CHECK](references/workflow-05.md): 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE; 19. RESPONSE BEHAVIOR; 20. EXAMPLE INTERPRETATIONS; 21. FINAL GOAL.
+- [Output inventory and baseline direction](references/workflow-01.md)
+- [Visual variation and hero composition](references/workflow-02.md)
+- [Section generation, art direction and typography](references/workflow-03.md)
+- [Components, color and media consistency](references/workflow-04.md)
+- [Clarity checks and delivery examples](references/workflow-05.md)

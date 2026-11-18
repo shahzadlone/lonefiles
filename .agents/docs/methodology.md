@@ -40,6 +40,8 @@ window, retain affected originals privately, and check both scopes afterward.
    state. Check idempotence, drift detection and companion-resource access.
 5. Run native loading diagnostics and bounded fresh-session behavior checks.
    Record the exact version, result and evidence limit in the harness note.
+   Check successful tool results and actual resource reads; a successful process
+   exit or model response alone does not establish that the requested check passed.
 6. Review intended staged blobs for credentials, private data, accidental
    caches, unresolved links and unwanted outputs. Commit explicit paths only.
 7. Obtain the requested independent review, resolve findings and update the

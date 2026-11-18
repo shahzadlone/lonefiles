@@ -1,29 +1,38 @@
 # Shared agent configuration
 
-Portable personal instructions and public skills live here. Rulesync 43.9.1
+Maintain portable personal instructions and public skills once. Rulesync 43.9.1
 generates regular instructions directly at native paths; skills use native
 discovery or individual links. Native settings, private skills, credentials
 and runtime state have separate ownership.
 
 Read [AGENTS.md](AGENTS.md) and [STATE.md](STATE.md) before changing this setup.
-The rollout is in progress; STATE records pending tests, final review and
-retained legacy material.
+Edit `.rulesync/rules/` rather than generated instructions. Edit public skills
+in `skills/<name>/`, retaining useful resources and licensing.
 
 - [Architecture and ownership](docs/architecture.md)
 - [Methodology and bare lit workflow](docs/methodology.md)
 - [Regeneration, native settings and rollback](docs/operations.md)
 - [Skill structure and maintenance](docs/skills.md)
+- [Research and design decisions](docs/research.md)
+- [Verification and limits](docs/verification.md)
+- [Independent review and resolutions](docs/review.md)
 - Harness notes: [Claude](harnesses/claude.md), [Codex](harnesses/codex.md),
   [Kimi Code](harnesses/kimi-code.md), [Gents](harnesses/gents.md),
   [Pi](harnesses/pi.md), [Pi-Bolt](harnesses/pi-bolt.md)
 
-Edit `.rulesync/rules/` rather than generated instructions. Edit public skills
-in `skills/<name>/`, retaining useful resources and licensing. Run
-`scripts/sync-instructions --check` and `scripts/validate-skills` for checks.
-See operations for initial dependency installation.
+```sh
+cd ~/.agents
+scripts/install-rulesync
+scripts/sync-instructions --check
+scripts/validate-skills --native
+```
 
-During rollout, temporary context remains in [PLAN.md](PLAN.md),
-[CONTEXT.md](CONTEXT.md), [RESEARCH.md](RESEARCH.md) and [PROMPT.md](PROMPT.md).
-Completed material will be consolidated after implementation and independent
-review. Treat this entire directory as publishable; secrets, transcripts,
-backups, browser state, diagnostics and runtime data belong elsewhere.
+See operations before applying changes. The installer uses a committed npm
+lockfile and a dedicated runtime prefix outside this directory. The historical
+skills-manager lock is [provenance](docs/provenance/skill-lock.v3.json), not an
+active updater registry. Review upstream skills as patches.
+
+Treat this entire directory as publishable. Secrets, transcripts, backups,
+browser state, diagnostics and runtime data belong elsewhere. Retained old
+implementations require final user approval before deletion. Kimi live testing
+is deferred at the user's request; its legacy setup and rollback remain intact.

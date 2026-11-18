@@ -10,7 +10,7 @@ def complex_logic():
     pass
 ```
 
-The model internalizes this pattern and treats placeholder insertion as a legitimate, professional response format. It is not deliberately withholding content  -  it has been trained to believe that truncating code with comments is the correct way to answer technical questions.
+The model internalizes this pattern and treats placeholder insertion as a legitimate, professional response format. It is not deliberately withholding content - it has been trained to believe that truncating code with comments is the correct way to answer technical questions.
 
 ## Pattern Reinforcement
 

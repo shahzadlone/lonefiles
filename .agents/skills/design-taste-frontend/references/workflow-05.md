@@ -54,29 +54,15 @@ Never modify without explicit user approval:
 
 The Reference Vocabulary (Section 10) names patterns. The Block Library implements them with real props, real motion specs, and real code sketches.
 
-**Status:** schema defined here. Blocks will be added iteratively. Do not freelance new blocks without following this schema.
+**Status:** this is a component specification, not a bundled implementation library.
+No local block files are supplied. Implement required components in the current
+project using its existing components and the schema below.
 
-### 12.A File Location
-```
-skills/taste-skill/blocks/
-  hero/
-    asymmetric-split.md
-    editorial-manifesto.md
-    kinetic-type.md
-    ...
-  feature/
-    bento-grid.md
-    sticky-scroll-stack.md
-    zig-zag.md
-    ...
-  social-proof/
-  pricing/
-  cta/
-  footer/
-  navigation/
-  portfolio/
-  transition/
-```
+### 12.A Component ownership
+
+Concrete component files belong in the current project. The reference schema
+below describes their contract; do not attempt to read absent upstream block
+files from a skill directory.
 
 ### 12.B Required Frontmatter
 ```yaml

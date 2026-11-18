@@ -11,6 +11,7 @@
   harnesses/<tool>.md              paths, ownership and qualification
   harnesses/claude/compaction.json  public native settings fragment
   harnesses/codex/compaction.toml   public native settings fragment
+  tools/rulesync/                  pinned npm manifest and dependency lock
   scripts/                         bounded maintenance commands
   docs/                            methodology, operations and evidence
 ```
@@ -56,3 +57,11 @@ promise universal runtime deduplication.
 
 Pi and Pi-Bolt are future integrations here. Add another tool through its own
 small qualification note without changing the shared skill format.
+
+
+Claude's two compatibility launcher names are listed in
+`harnesses/claude/skill-aliases.json`. This is a maintenance manifest consumed by
+validation; Claude itself reads the canonical native links and manual compatibility
+launchers. Canonical names are used
+inside portable skill workflows. Historical manager state lives only in
+`docs/provenance/skill-lock.v3.json`; no external updater owns the curated paths.

@@ -4,7 +4,8 @@ The first independent architecture review completed on 2026-11-18 using
 claude-opus-5-5 at xhigh, confirmed through native effort status and response
 metadata. It completed 94 web research calls and recommended a smaller native
 baseline, explicit per-tool differences and preservation before generation.
-The final implementation review is still pending; raw review transcripts and
+The implementation review is complete with five medium findings addressed;
+its closing check also passed with no blocking/high/medium issues. Raw review transcripts and
 runtime diagnostics are private and are not publication artifacts.
 
 ## Direct native outputs
@@ -78,3 +79,10 @@ Pi and Pi-Bolt remain uninstalled here. Their reserve-token and extension
 semantics require independent qualification. Memory services, gateways,
 shared session databases and automated cross-harness delegation remain
 unadopted; no evidence from this rollout establishes a need to add them.
+
+
+The external skills CLI can overwrite same-name installations and uses its
+live global lock to select updates. The imported lock is now archival
+provenance outside that live path. Search/fetch uses disposable project scope;
+curated updates are reviewed patches. See the
+[primary CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
