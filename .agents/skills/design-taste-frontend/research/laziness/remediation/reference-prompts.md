@@ -27,7 +27,7 @@ Write the complete, production-ready implementation. Every function, every
 import, every edge case handler must be present in the output.
 
 Do not use placeholder comments (// TODO, // implement here, // similar
-to above). Do not describe what code should do — write the actual code.
+to above). Do not describe what code should do  -  write the actual code.
 
 If the implementation requires multiple files, output each file completely
 with its full path as a header.

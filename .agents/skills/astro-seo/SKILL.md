@@ -132,7 +132,8 @@ Skip **Nice** checks for small personal blogs unless the user asks for the full 
 
 ## Phase 2: Improve
 
-Based on the audit, produce the concrete code. Always ask before overwriting. **Read `AGENTS.md` for detailed recipes.**
+Based on the audit, produce scoped code changes within the authorized task.
+Preserve unrelated configuration and user content. **Read `AGENTS.md` for detailed recipes.**
 
 **Branch on the Phase 0 findings.** If `@jdevalk/astro-seo-graph` is already installed, skip the install step and focus on wiring the features the audit flagged as missing (IndexNow, FuzzyRedirect, schema endpoints, build validation). If the user has a hand-rolled setup that already satisfies the **Must** checks in category 1, don't rip it out  -  add only what's missing. Replacement is a last resort, not the default.
 
@@ -142,9 +143,17 @@ Based on the audit, produce the concrete code. Always ask before overwriting. **
 
 ## Phase 2.5: Metadata and readability pass
 
-Invoke the `metadata-check` skill on every short string the skill generated or modified: page titles, meta descriptions, schema `description` fields, FAQ answers, and any blog post frontmatter `excerpt` values you wrote. It checks front-loading, concreteness, filler, active voice, title/description duplication, difficult words, SERP-truncation fit (title 30-65, description 70-200  -  the same bounds `validateMetadataLength` enforces), and one-idea-per-field. Apply the fixes directly. Skip the pass entirely for technical strings (URLs, schema `@id` values, enum values).
+Check every generated or modified title, description, schema description, FAQ
+answer and excerpt. Use `metadata-check` when available; otherwise perform the
+same checks directly: front-load the subject, use concrete active language,
+remove filler and duplicate fields, and keep one idea per field. Validate the
+project's configured metadata-length bounds. Its character bounds are a local
+validation convention, not a guarantee of search-result display width. Skip
+prose checks for URLs, schema IDs and enum values.
 
-If the project has a blog or docs content collection, mention to the user as a follow-up that the `readability-check` skill can audit individual posts for multi-paragraph prose quality  -  but don't audit the entire content corpus yourself.
+For blog/docs prose, use `readability-check` if installed and relevant, or offer
+a scoped manual prose pass. Do not expand an SEO request into a full content
+corpus rewrite.
 
 ---
 

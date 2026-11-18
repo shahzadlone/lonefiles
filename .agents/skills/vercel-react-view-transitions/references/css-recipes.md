@@ -156,7 +156,7 @@ Usage:
 
 Usage: `<ViewTransition name={`product-${id}`} share="morph" />`
 
-**Note:** Shared element transitions take raster snapshots. For text with significant size differences (e.g., `<h3>` → `<h1>`), the old snapshot gets scaled up, producing a visible ghost artifact. Use `text-morph` for text shared elements.
+**Note:** Shared element transitions take raster snapshots. For text with significant size differences (e.g., `<h3>` -> `<h1>`), the old snapshot gets scaled up, producing a visible ghost artifact. Use `text-morph` for text shared elements.
 
 ## Text Morph
 

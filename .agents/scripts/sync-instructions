@@ -19,15 +19,24 @@ scopes = [
     ('rulesync.jsonc', False, source, {'AGENTS.md'}),
     ('rulesync.native.jsonc', True, home, {'.claude/CLAUDE.md', '.codex/AGENTS.md'}),
 ]
+for relative in ['.rulesync/rules/00-common.md', '.rulesync/rules/90-claude.md']:
+    rule = source / relative
+    if not rule.is_file() or rule.is_symlink() or not rule.read_text().strip():
+        raise SystemExit(f'Required maintained rule is missing or linked: {relative}')
 # Preflight both scopes before any write. Never pass arbitrary generator flags.
 commands = []
 for config, global_scope, output, allowed in scopes:
     settings = json.loads((source / config).read_text())
+    expected_targets = ['claudecode', 'codexcli'] if global_scope else ['agentsmd']
+    if settings.get('targets') != expected_targets or settings.get('global') is not global_scope:
+        raise SystemExit(f'Refusing changed target or scope: {config}')
+    if set(settings) - {'$schema', 'targets', 'features', 'delete', 'global'}:
+        raise SystemExit(f'Review new generator options before applying: {config}')
     if settings.get('features') != ['rules'] or settings.get('delete') is not False:
         raise SystemExit(f'Refusing expanded generation scope: {config}')
     for relative in allowed:
         path = output / relative
-        if path.is_symlink() or path.parent.is_symlink():
+        if path.is_symlink() or path.parent.resolve() != path.parent:
             raise SystemExit(f'Refusing linked output: {path}')
     command = [cli, 'generate', '--config', config]
     if global_scope:

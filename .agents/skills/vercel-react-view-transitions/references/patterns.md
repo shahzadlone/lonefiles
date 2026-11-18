@@ -145,7 +145,7 @@ Give matching controls in fallback and content the same `viewTransitionName`:
 <input placeholder="Search..." style={{ viewTransitionName: 'search-input' }} />
 ```
 
-Don't put manual `viewTransitionName` on the root DOM node inside `<ViewTransition>` — React's auto-generated name overrides it.
+Don't put manual `viewTransitionName` on the root DOM node inside `<ViewTransition>`  -  React's auto-generated name overrides it.
 
 ## Reusable Animated Collapse
 
@@ -185,8 +185,8 @@ const [optimisticSort, setOptimisticSort] = useOptimistic(sort);
 function cycleSort() {
   const nextSort = getNextSort(optimisticSort);
   startTransition(() => {
-    setOptimisticSort(nextSort);  // before snapshot — no animation
-    setSort(nextSort);            // between snapshots — animates
+    setOptimisticSort(nextSort);  // before snapshot  -  no animation
+    setSort(nextSort);            // between snapshots  -  animates
   });
 }
 
@@ -226,10 +226,10 @@ The `types` array (second argument) lets you vary animation based on transition 
 
 | Interaction | Duration |
 |------------|----------|
-| Direct toggle (expand/collapse) | 100–200ms |
-| Route transition (slide) | 150–250ms |
-| Suspense reveal (skeleton → content) | 200–400ms |
-| Shared element morph | 300–500ms |
+| Direct toggle (expand/collapse) | 100-200ms |
+| Route transition (slide) | 150-250ms |
+| Suspense reveal (skeleton -> content) | 200-400ms |
+| Shared element morph | 300-500ms |
 
 ---
 
@@ -259,4 +259,4 @@ The `types` array (second argument) lets you vary animation based on transition 
 
 **Skeleton controls slide away:** Give matching controls the same `viewTransitionName`.
 
-**Batching:** Multiple updates during animation are batched. A→B→C→D becomes B→D.
+**Batching:** Multiple updates during animation are batched. A->B->C->D becomes B->D.

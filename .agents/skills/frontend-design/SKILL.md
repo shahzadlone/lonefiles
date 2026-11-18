@@ -8,7 +8,7 @@ This skill guides creation of distinctive, production-grade frontend interfaces 
 
 ## Context Gathering Protocol
 
-Design skills produce generic output without project context. You MUST have confirmed design context before doing any design work.
+Establish enough project context to choose a defensible design direction.
 
 **Required context**  -  every design skill needs at minimum:
 - **Target audience**: Who uses this product and in what context?
@@ -17,12 +17,12 @@ Design skills produce generic output without project context. You MUST have conf
 
 Individual skills may require additional context  -  check the skill's preparation section for specifics.
 
-**CRITICAL**: You cannot infer this context by reading the codebase. Code tells you what was built, not who it's for or what it should feel like. Only the creator can provide this context.
-
-**Gathering order:**
-1. **Check current instructions (instant)**: If your loaded instructions already contain a **Design Context** section, proceed immediately.
-2. **Check .impeccable.md (fast)**: If not in instructions, read `.impeccable.md` from the project root. If it exists and contains the required context, proceed.
-3. **Run teach-impeccable (REQUIRED)**: If neither source has context, you MUST read and follow the `teach-impeccable` skill NOW before doing anything else. Do NOT skip this step. Do NOT attempt to infer context from the codebase instead.
+Use the current brief, applicable instructions, `.impeccable.md`, project docs,
+brand assets and existing interface. Code establishes implementation constraints;
+it does not by itself prove user intent. Record reasonable inferences as
+assumptions. If a missing choice would materially change the result, use the
+`teach-impeccable` workflow to ask only the unresolved questions while continuing
+independent work. Reuse context already supplied instead of repeating setup.
 
 ---
 

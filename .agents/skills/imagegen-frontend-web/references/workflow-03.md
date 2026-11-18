@@ -181,7 +181,7 @@ Use short, believable, design-friendly copy.
 - auto-play-style hero dots with no semantic purpose
 
 ### Data / KPI slop
-- three identical stat columns (99% satisfaction, $10 saved, ∞ scale) unless user asked for KPIs
+- three identical stat columns (99% satisfaction, $10 saved, infinity scale) unless user asked for KPIs
 - fake dashboards with pointless charts shading the real layout
 
 ---

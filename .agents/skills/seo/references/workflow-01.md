@@ -27,7 +27,7 @@ Disallow: /api/
 Disallow: /private/
 
 # Don't block resources needed for rendering
-# ❌ Disallow: /static/
+# No Disallow: /static/
 
 Sitemap: https://example.com/sitemap.xml
 ```
@@ -90,11 +90,11 @@ Sitemap: https://example.com/sitemap.xml
 ### URL structure
 
 ```
-✅ Good URLs:
+Yes Good URLs:
 https://example.com/products/blue-widget
 https://example.com/blog/how-to-use-widgets
 
-❌ Poor URLs:
+No Poor URLs:
 https://example.com/p?id=12345
 https://example.com/products/item/category/subcategory/blue-widget-2024-sale-discount
 ```
@@ -131,11 +131,11 @@ X-Frame-Options: DENY
 ### Title tags
 
 ```html
-<!-- ❌ Missing or generic -->
+<!-- No Missing or generic -->
 <title>Page</title>
 <title>Home</title>
 
-<!-- ✅ Descriptive with primary keyword -->
+<!-- Yes Descriptive with primary keyword -->
 <title>Blue Widgets for Sale | Premium Quality | Example Store</title>
 ```
 
@@ -149,10 +149,10 @@ X-Frame-Options: DENY
 ### Meta descriptions
 
 ```html
-<!-- ❌ Missing or duplicate -->
+<!-- No Missing or duplicate -->
 <meta name="description" content="">
 
-<!-- ✅ Compelling and unique -->
+<!-- Yes Compelling and unique -->
 <meta name="description" content="Shop premium blue widgets with free shipping. 30-day returns. Rated 4.9/5 by 10,000+ customers. Order today and save 20%.">
 ```
 
@@ -166,12 +166,12 @@ X-Frame-Options: DENY
 ### Heading structure
 
 ```html
-<!-- ❌ Poor structure -->
+<!-- No Poor structure -->
 <h2>Welcome to Our Store</h2>
 <h4>Products</h4>
 <h1>Contact Us</h1>
 
-<!-- ✅ Proper hierarchy -->
+<!-- Yes Proper hierarchy -->
 <h1>Blue Widgets - Premium Quality</h1>
   <h2>Product Features</h2>
     <h3>Durability</h3>
@@ -189,10 +189,10 @@ X-Frame-Options: DENY
 ### Image SEO
 
 ```html
-<!-- ❌ Poor image SEO -->
+<!-- No Poor image SEO -->
 <img src="IMG_12345.jpg">
 
-<!-- ✅ Optimized image -->
+<!-- Yes Optimized image -->
 <img src="blue-widget-product-photo.webp"
      alt="Blue widget with chrome finish, side view showing control panel"
      width="800"
@@ -210,11 +210,11 @@ X-Frame-Options: DENY
 ### Internal linking
 
 ```html
-<!-- ❌ Non-descriptive -->
+<!-- No Non-descriptive -->
 <a href="/products">Click here</a>
 <a href="/widgets">Read more</a>
 
-<!-- ✅ Descriptive anchor text -->
+<!-- Yes Descriptive anchor text -->
 <a href="/products/blue-widgets">Browse our blue widget collection</a>
 <a href="/guides/widget-maintenance">Learn how to maintain your widgets</a>
 ```

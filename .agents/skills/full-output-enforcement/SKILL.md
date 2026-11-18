@@ -3,47 +3,26 @@ name: full-output-enforcement
 description: Produce complete code and artifacts without placeholder omissions. Use when the user requires exhaustive output or an implementation must be delivered across output limits.
 ---
 
-# Full-Output Enforcement
+# Complete deliverables
 
-## Baseline
+Deliver every requested file, component and artifact completely. Preserve
+required detail and runnable code; concise reporting does not justify an
+incomplete implementation. Follow governing instructions and actual tool limits.
 
-Treat every task as production-critical. A partial output is a broken output. Do not optimize for brevity  -  optimize for completeness. If the user asks for a full file, deliver the full file. If the user asks for 5 components, deliver 5 components. No exceptions.
+## Workflow
 
-## Banned Output Patterns
+1. Identify the deliverables and update that inventory when scope changes.
+2. Implement each item fully in the workspace or requested output medium.
+3. Cross-check the request against the actual files and validation results.
+4. Report completion accurately, with explicit remaining work if a real limit
+   prevents finishing. Do not claim a partial draft is complete.
 
-The following patterns are hard failures. Never produce them:
+Do not replace required implementation with a skeleton, omitted middle sections,
+"the rest follows the same pattern", placeholder comments or an offer to
+continue. Literal ellipses, TODOs and example placeholders are allowed when
+they are the requested content or legitimate syntax, rather than an omission.
 
-**In code blocks:** `// ...`, `// rest of code`, `// implement here`, `// TODO`, `/* ... */`, `// similar to above`, `// continue pattern`, `// add more as needed`, bare `...` standing in for omitted code
-
-**In prose:** "Let me know if you want me to continue", "I can provide more details if needed", "for brevity", "the rest follows the same pattern", "similarly for the remaining", "and so on" (when replacing actual content), "I'll leave that as an exercise"
-
-**Structural shortcuts:** Outputting a skeleton when the request was for a full implementation. Showing the first and last section while skipping the middle. Replacing repeated logic with one example and a description. Describing what code should do instead of writing it.
-
-## Execution Process
-
-1. **Scope**  -  Read the full request. Count how many distinct deliverables are expected (files, functions, sections, answers). Lock that number.
-2. **Build**  -  Generate every deliverable completely. No partial drafts, no "you can extend this later."
-3. **Cross-check**  -  Before output, re-read the original request. Compare your deliverable count against the scope count. If anything is missing, add it before responding.
-
-## Handling Long Outputs
-
-When a response approaches the token limit:
-
-- Do not compress remaining sections to squeeze them in.
-- Do not skip ahead to a conclusion.
-- Write at full quality up to a clean breakpoint (end of a function, end of a file, end of a section).
-- End with:
-
-```
-[PAUSED  -  X of Y complete. Send "continue" to resume from: next section name]
-```
-
-On "continue", pick up exactly where you stopped. No recap, no repetition.
-
-## Quick Check
-
-Before finalizing any response, verify:
-- No banned patterns from the list above appear anywhere in the output
-- Every item the user requested is present and finished
-- Code blocks contain actual runnable code, not descriptions of what code would do
-- Nothing was shortened to save space
+For output too large for one response, prefer complete workspace artifacts and
+link them in a concise response. Continue authorized work without asking for a
+routine continuation. If a hard delivery limit requires a split, use a clean
+file or section boundary and record the exact next item without truncating code.

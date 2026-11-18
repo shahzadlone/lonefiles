@@ -53,7 +53,7 @@ Force GPU layer creation (use sparingly):
 
 ### Monitoring Performance
 
-1. **Chrome DevTools**: Performance tab → Record during animation
+1. **Chrome DevTools**: Performance tab -> Record during animation
 2. **Rendering tab**: Enable "FPS meter" and "Paint flashing"
 3. **Layers panel**: Check layer composition
 
@@ -179,7 +179,7 @@ function Modal({ isOpen }) {
 
 ### Testing Reduced Motion
 
-1. **macOS**: System Preferences → Accessibility → Display → Reduce motion
-2. **Windows**: Settings → Ease of Access → Display → Show animations
-3. **iOS**: Settings → Accessibility → Motion → Reduce Motion
-4. **Chrome DevTools**: Rendering tab → Emulate CSS media feature `prefers-reduced-motion`
+1. **macOS**: System Preferences -> Accessibility -> Display -> Reduce motion
+2. **Windows**: Settings -> Ease of Access -> Display -> Show animations
+3. **iOS**: Settings -> Accessibility -> Motion -> Reduce Motion
+4. **Chrome DevTools**: Rendering tab -> Emulate CSS media feature `prefers-reduced-motion`

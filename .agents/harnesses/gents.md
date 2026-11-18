@@ -25,3 +25,14 @@ reset as a configuration update.
 The installed `gents config skill import --help` and `gents config --help`
 provide the version-matched interface. Requalify source-directory semantics,
 idempotence, resource permissions and removal on upgrades.
+
+
+The fixture also reapplied the import and retained exactly 46 Skill documents.
+The installed schema calls its context collection AgentContext. The fixture
+explicitly bound and verified all 46 skill_ids there. Import alone does not
+establish that an active behavior can see the skills.
+In this CLI version, import upserts by directory-derived skill_id, so check
+collisions before using an existing multi-agent database. A dedicated fixture
+is not evidence that another agent's existing records would be preserved.
+
+Pinned source: [skill import](https://github.com/gents-ai/gents/blob/v0.18.5/crates/gents-cli/src/commands/config/skill.rs).

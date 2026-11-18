@@ -169,23 +169,23 @@ A class of AI search engines (ChatGPT search, Perplexity, Gemini Overviews) cite
 ### Responsive design
 
 ```html
-<!-- ❌ Not mobile-friendly -->
+<!-- No Not mobile-friendly -->
 <meta name="viewport" content="width=1024">
 
-<!-- ✅ Responsive viewport -->
+<!-- Yes Responsive viewport -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
 
 ### Tap targets
 
 ```css
-/* ❌ Too small for mobile */
+/* No Too small for mobile */
 .small-link {
   padding: 4px;
   font-size: 12px;
 }
 
-/* ✅ Adequate tap target */
+/* Yes Adequate tap target */
 .mobile-friendly-link {
   padding: 12px;
   font-size: 16px;
@@ -197,12 +197,12 @@ A class of AI search engines (ChatGPT search, Perplexity, Gemini Overviews) cite
 ### Font sizes
 
 ```css
-/* ❌ Too small on mobile */
+/* No Too small on mobile */
 body {
   font-size: 10px;
 }
 
-/* ✅ Readable without zooming */
+/* Yes Readable without zooming */
 body {
   font-size: 16px;
   line-height: 1.5;

@@ -1,4 +1,4 @@
-# Astro SEO — Implementation recipes
+# Astro SEO  -  Implementation recipes
 
 Detailed code recipes for Phase 2 (Improve). Read this file when you need to implement a specific fix flagged by the audit. The parent `SKILL.md` has the workflow and audit checklist.
 
@@ -16,9 +16,9 @@ If installed but behind the latest npm version (checked in Phase 0):
 npm install @jdevalk/astro-seo-graph@latest
 ```
 
-Read the package's [changelog](https://github.com/jdevalk/seo-graph/blob/main/packages/astro-seo-graph/CHANGELOG.md) between the installed and latest version before upgrading — new defaults may need explicit opt-out if the project relied on old behavior.
+Read the package's [changelog](https://github.com/jdevalk/seo-graph/blob/main/packages/astro-seo-graph/CHANGELOG.md) between the installed and latest version before upgrading  -  new defaults may need explicit opt-out if the project relied on old behavior.
 
-**1.0.0 migration note.** `<Seo>` is now a first-party component (drops the `astro-seo` dep) and `buildAstroSeoProps` / the `AstroSeoProps` type were removed. If the project called `buildAstroSeoProps` directly, migrate to `buildSeoContext` (returns a flat `SeoContext`). Sites using `<Seo>` through the normal prop interface need no code change — the upgrade also fixes three silent bugs (`articlePublisher` now renders, canonical no longer leaks on `noindex` pages, single `og:image` and single `<meta name="robots">` per page).
+**1.0.0 migration note.** `<Seo>` is now a first-party component (drops the `astro-seo` dep) and `buildAstroSeoProps` / the `AstroSeoProps` type were removed. If the project called `buildAstroSeoProps` directly, migrate to `buildSeoContext` (returns a flat `SeoContext`). Sites using `<Seo>` through the normal prop interface need no code change  -  the upgrade also fixes three silent bugs (`articlePublisher` now renders, canonical no longer leaks on `noindex` pages, single `og:image` and single `<meta name="robots">` per page).
 
 ## Integration config
 
@@ -28,7 +28,7 @@ import seoGraph from '@jdevalk/astro-seo-graph/integration';
 
 // Only submit to IndexNow on the production host. Local `npm run build`
 // and preview deploys should not ping the endpoint with URLs the host
-// hasn't served yet — that gets the key rejected (403) and forces rotation.
+// hasn't served yet  -  that gets the key rejected (403) and forces rotation.
 const isProductionBuild =
     process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main';
     // Vercel: process.env.VERCEL_ENV === 'production'
@@ -43,7 +43,7 @@ export default defineConfig({
             validateImageAlt: true,
             validateMetadataLength: true,
             validateInternalLinks: {
-                // ≥ 1.1.1 recognises non-HTML files from public/ as valid
+                // >= 1.1.1 recognises non-HTML files from public/ as valid
                 // link targets automatically. `skip` is still useful for
                 // SSR-only routes, wildcards, and `[slug]` params.
                 skip: (href) => href.startsWith('/api/'),
@@ -62,7 +62,7 @@ export default defineConfig({
             // Emit <link rel="alternate" type="text/markdown"> on every
             // page. Only enable once `createMarkdownEndpoint` is wired at
             // the matching path (see § Markdown alternates below),
-            // otherwise the link 404s. Requires ≥ 1.2.0.
+            // otherwise the link 404s. Requires >= 1.2.0.
             markdownAlternate: true,
         }),
     ],
@@ -94,7 +94,7 @@ export const collections = {
 
 ## Per-collection sitemap + git lastmod
 
-Import `gitLastmod` from `@jdevalk/astro-seo-graph` (≥ 1.4.0) — don't hand-roll it. The export skips bulk commits (imports, reformats, mass renames) via `excludeCommits`, which a plain `git log -1` can't do, and returns `null` cleanly when git is unavailable so the caller can fall back to `publishDate`.
+Import `gitLastmod` from `@jdevalk/astro-seo-graph` (>= 1.4.0)  -  don't hand-roll it. The export skips bulk commits (imports, reformats, mass renames) via `excludeCommits`, which a plain `git log -1` can't do, and returns `null` cleanly when git is unavailable so the caller can fall back to `publishDate`.
 
 ```js
 import sitemap from '@astrojs/sitemap';
@@ -122,16 +122,16 @@ sitemap({
 });
 ```
 
-`gitLastmod` shells out to `git`, so it only runs at build time on Node — not in browser bundles or edge runtimes. Resolve `filePath` relative to the build CWD. The same export feeds `dateModified` on JSON-LD pieces if you need consistent "updated" dates across sitemap and schema.
+`gitLastmod` shells out to `git`, so it only runs at build time on Node  -  not in browser bundles or edge runtimes. Resolve `filePath` relative to the build CWD. The same export feeds `dateModified` on JSON-LD pieces if you need consistent "updated" dates across sitemap and schema.
 
 ## OG image route
 
-The goal: every page has a 1200×675 JPEG OG image with a deterministic URL derived from the slug, generated at build time. No manual upload step, no runtime rendering.
+The goal: every page has a 1200x675 JPEG OG image with a deterministic URL derived from the slug, generated at build time. No manual upload step, no runtime rendering.
 
 **Pick the renderer.**
 
-- **Text-heavy cards** (title + subtitle + site name over a solid or gradient background) — use [`satori`](https://github.com/vercel/satori) to render JSX/HTML to SVG, then [`sharp`](https://sharp.pixelplumbing.com/) to rasterize to JPEG. This is the common case. Satori doesn't support every CSS feature — stick to flexbox, basic typography, absolute positioning.
-- **Photo-heavy cards** (hero image with a title overlay) — skip satori. Use `sharp`'s composite pipeline: load the hero from `public/`, resize to 1200×675, composite an SVG overlay for the title band, encode JPEG. Faster and avoids satori's CSS limits.
+- **Text-heavy cards** (title + subtitle + site name over a solid or gradient background)  -  use [`satori`](https://github.com/vercel/satori) to render JSX/HTML to SVG, then [`sharp`](https://sharp.pixelplumbing.com/) to rasterize to JPEG. This is the common case. Satori doesn't support every CSS feature  -  stick to flexbox, basic typography, absolute positioning.
+- **Photo-heavy cards** (hero image with a title overlay)  -  skip satori. Use `sharp`'s composite pipeline: load the hero from `public/`, resize to 1200x675, composite an SVG overlay for the title band, encode JPEG. Faster and avoids satori's CSS limits.
 
 **Build-time route vs. build script.**
 
@@ -139,7 +139,7 @@ A route at `src/pages/og/[...slug].jpg.ts` that runs in `getStaticPaths` is the 
 
 **Fonts.**
 
-Satori needs font buffers, not CSS. Commit a `woff2` (or TTF — satori accepts both) under `src/fonts/` and read it with `fs.readFileSync` at build time. For text that might contain glyphs the primary font doesn't cover (CJK, emoji, extended Latin), pass multiple fonts in the `satori({ fonts: [...] })` array — satori falls back through them in order. Don't rely on system fonts; the build environment won't have them.
+Satori needs font buffers, not CSS. Commit a `woff2` (or TTF  -  satori accepts both) under `src/fonts/` and read it with `fs.readFileSync` at build time. For text that might contain glyphs the primary font doesn't cover (CJK, emoji, extended Latin), pass multiple fonts in the `satori({ fonts: [...] })` array  -  satori falls back through them in order. Don't rely on system fonts; the build environment won't have them.
 
 **Localized sites.**
 
@@ -179,30 +179,30 @@ export async function GET({ props }) {
 
 Wire the URL into `<Seo>` as the `openGraph.image` value.
 
-**If the project already has an OG route,** verify: output is 1200×675 JPEG (not WebP/AVIF/PNG — social platforms don't all support those), the URL is deterministic from the slug, and the route runs at build time (not SSR on request — that's a per-crawl cost).
+**If the project already has an OG route,** verify: output is 1200x675 JPEG (not WebP/AVIF/PNG  -  social platforms don't all support those), the URL is deterministic from the slug, and the route runs at build time (not SSR on request  -  that's a per-crawl cost).
 
 ## Schema endpoints and schema map
 
-Each endpoint collects every entry in a content collection, builds the JSON-LD graph per entry, and serves the combined result as `application/ld+json`. Don't hand-write the mapper — the full implementation with entity builders (`buildWebPage`, `buildArticle`, etc.) and their expected arguments is documented in the [`astro-seo-graph` schema endpoints docs](https://github.com/jdevalk/seo-graph/tree/main/packages/astro-seo-graph#schema-endpoints). Copy from there. Then add `/schemamap.xml` listing every endpoint, and a `Schemamap:` directive in `robots.txt`.
+Each endpoint collects every entry in a content collection, builds the JSON-LD graph per entry, and serves the combined result as `application/ld+json`. Don't hand-write the mapper  -  the full implementation with entity builders (`buildWebPage`, `buildArticle`, etc.) and their expected arguments is documented in the [`astro-seo-graph` schema endpoints docs](https://github.com/jdevalk/seo-graph/tree/main/packages/astro-seo-graph#schema-endpoints). Copy from there. Then add `/schemamap.xml` listing every endpoint, and a `Schemamap:` directive in `robots.txt`.
 
 ## `llms.txt`
 
-Pass an options object to `llmsTxt` on the `seoGraph()` integration (requires `@jdevalk/astro-seo-graph` ≥ 0.9.0). Required fields: `title` (the H1 for the file) and `siteUrl` (used to resolve crawled HTML paths). Optional: `summary` (rendered as a blockquote), `details` (extra paragraphs), `sections` (user-supplied sections; when given, no pages are auto-collected), `filter` / `autoSectionName` / `outputPath` to tune the auto-generated output. For rendering outside the integration hook, import `renderLlmsTxt` from the package.
+Pass an options object to `llmsTxt` on the `seoGraph()` integration (requires `@jdevalk/astro-seo-graph` >= 0.9.0). Required fields: `title` (the H1 for the file) and `siteUrl` (used to resolve crawled HTML paths). Optional: `summary` (rendered as a blockquote), `details` (extra paragraphs), `sections` (user-supplied sections; when given, no pages are auto-collected), `filter` / `autoSectionName` / `outputPath` to tune the auto-generated output. For rendering outside the integration hook, import `renderLlmsTxt` from the package.
 
 ## Markdown alternates
 
-Serve clean markdown copies of every page at a parallel `.md` URL for AI agents (Claude, ChatGPT, Perplexity, Cloudflare's crawlers) to consume without HTML parsing. Requires `@jdevalk/astro-seo-graph` ≥ 1.2.0; ≥ 1.3.0 adds build-output verification of the discovery link. Two pieces:
+Serve clean markdown copies of every page at a parallel `.md` URL for AI agents (Claude, ChatGPT, Perplexity, Cloudflare's crawlers) to consume without HTML parsing. Requires `@jdevalk/astro-seo-graph` >= 1.2.0; >= 1.3.0 adds build-output verification of the discovery link. Two pieces:
 
-1. **The route.** Create `src/pages/[...slug].md.ts` (or whatever path shape you need) and export `createMarkdownEndpoint`. It serves a YAML frontmatter block (title, canonical, pubDate, updatedDate, author, description, tags, categories) followed by the markdown body, with `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex, follow`, `X-Markdown-Tokens: <n>`, and a `Link: <canonical>; rel="canonical"` header pointing crawlers back at the HTML. Token count defaults to `chars/4`; swap in `gpt-tokenizer` or `@anthropic-ai/tokenizer` via `estimateTokens` for accuracy. **Slug-match guard required** in the `mapper`: return `null` when `post.id !== slug`, otherwise the first entry whose mapper returns non-null wins for *every* URL — a silent 200-with-wrong-content bug.
-2. **The discovery link.** Set `markdownAlternate: true` on the `seoGraph()` integration (see the integration config above). `<Seo>` will emit `<link rel="alternate" type="text/markdown" href="…">` on every page, derived from the canonical (`/blog/post/` → `/blog/post.md`). **Only turn this on after the route is wired** at the matching path — otherwise the link 404s. ≥ 1.3.0 walks the build output and strips any link whose target `.md` isn't on disk (with a per-occurrence `warn`), so misconfigured endpoints surface as build warnings instead of shipped 404s. SSR users whose `.md` endpoints aren't prerendered should leave this off and emit the link themselves — the verification will otherwise strip every link.
+1. **The route.** Create `src/pages/[...slug].md.ts` (or whatever path shape you need) and export `createMarkdownEndpoint`. It serves a YAML frontmatter block (title, canonical, pubDate, updatedDate, author, description, tags, categories) followed by the markdown body, with `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex, follow`, `X-Markdown-Tokens: <n>`, and a `Link: <canonical>; rel="canonical"` header pointing crawlers back at the HTML. Token count defaults to `chars/4`; swap in `gpt-tokenizer` or `@anthropic-ai/tokenizer` via `estimateTokens` for accuracy. **Slug-match guard required** in the `mapper`: return `null` when `post.id !== slug`, otherwise the first entry whose mapper returns non-null wins for *every* URL  -  a silent 200-with-wrong-content bug.
+2. **The discovery link.** Set `markdownAlternate: true` on the `seoGraph()` integration (see the integration config above). `<Seo>` will emit `<link rel="alternate" type="text/markdown" href="...">` on every page, derived from the canonical (`/blog/post/` -> `/blog/post.md`). **Only turn this on after the route is wired** at the matching path  -  otherwise the link 404s. >= 1.3.0 walks the build output and strips any link whose target `.md` isn't on disk (with a per-occurrence `warn`), so misconfigured endpoints surface as build warnings instead of shipped 404s. SSR users whose `.md` endpoints aren't prerendered should leave this off and emit the link themselves  -  the verification will otherwise strip every link.
 
-**Content negotiation on a static host.** On Cloudflare Pages, add a Transform Rule that rewrites `Accept: text/markdown` requests to the `.md` path. Use `wildcard_replace` (free plan) — `regex_replace` is paid-only. **Don't add a `Vary: Accept` response-header rule:** Cloudflare strips custom `Vary` values at the edge, and the URL rewrite already separates cache entries per content type. Trailing-slash canonical URLs use `wildcard_replace(http.request.uri.path, "*/", "${1}.md")`; extensionless non-trailing-slash URLs need a separate rule that matches `not ends_with(…, "/")` and rewrites with `concat(http.request.uri.path, ".md")`. The `astro-seo-graph` README has the full rule config; copy from there.
+**Content negotiation on a static host.** On Cloudflare Pages, add a Transform Rule that rewrites `Accept: text/markdown` requests to the `.md` path. Use `wildcard_replace` (free plan)  -  `regex_replace` is paid-only. **Don't add a `Vary: Accept` response-header rule:** Cloudflare strips custom `Vary` values at the edge, and the URL rewrite already separates cache entries per content type. Trailing-slash canonical URLs use `wildcard_replace(http.request.uri.path, "*/", "${1}.md")`; extensionless non-trailing-slash URLs need a separate rule that matches `not ends_with(..., "/")` and rewrites with `concat(http.request.uri.path, ".md")`. The `astro-seo-graph` README has the full rule config; copy from there.
 
-For rendering outside the route, import `renderMarkdownAlternate` — pure renderer, same frontmatter + body + token-count output. For callers building their own pipelines, ≥ 1.3.0 also exports `findMarkdownAlternateLink`, `stripMarkdownAlternateLink`, and `resolveMarkdownAlternatePath` (the same primitives the post-build verifier uses).
+For rendering outside the route, import `renderMarkdownAlternate`  -  pure renderer, same frontmatter + body + token-count output. For callers building their own pipelines, >= 1.3.0 also exports `findMarkdownAlternateLink`, `stripMarkdownAlternateLink`, and `resolveMarkdownAlternatePath` (the same primitives the post-build verifier uses).
 
 ## API catalog
 
-`@jdevalk/astro-seo-graph` ≥ 1.4.0 ships `createApiCatalog`, an Astro route factory that returns RFC 9727 `application/linkset+json`. Drop it at `src/pages/.well-known/api-catalog.ts`:
+`@jdevalk/astro-seo-graph` >= 1.4.0 ships `createApiCatalog`, an Astro route factory that returns RFC 9727 `application/linkset+json`. Drop it at `src/pages/.well-known/api-catalog.ts`:
 
 ```ts
 import { createApiCatalog } from '@jdevalk/astro-seo-graph';
@@ -317,7 +317,7 @@ If no feed exists, add `@astrojs/rss`:
 npm install @astrojs/rss
 ```
 
-Create `src/pages/feed.xml.ts` that pulls the blog collection and renders full post bodies (not excerpts) — truncated feeds frustrate readers and give AI agents less to work with. Advertise the feed in the `<Seo>` component's `extraLinks` with `rel="alternate"` and `type="application/rss+xml"`.
+Create `src/pages/feed.xml.ts` that pulls the blog collection and renders full post bodies (not excerpts)  -  truncated feeds frustrate readers and give AI agents less to work with. Advertise the feed in the `<Seo>` component's `extraLinks` with `rel="alternate"` and `type="application/rss+xml"`.
 
 ## Redirects and FuzzyRedirect
 
@@ -329,17 +329,17 @@ Seeding `_redirects` from scratch is the unpleasant part. Practical approach:
 
 Syntax depends on the host:
 
-- **Cloudflare Pages / Netlify:** `public/_redirects` — `/old-path /new-path 301` per line.
+- **Cloudflare Pages / Netlify:** `public/_redirects`  -  `/old-path /new-path 301` per line.
 - **Vercel:** `vercel.json` with a `redirects` array.
 - **Other hosts:** server config (nginx, Apache, etc.).
 
-Then add `<FuzzyRedirect>` to the 404 page. Confirm the 404 page returns a 404 status, not 200 — platform-specific behavior, check the deployed response.
+Then add `<FuzzyRedirect>` to the 404 page. Confirm the 404 page returns a 404 status, not 200  -  platform-specific behavior, check the deployed response.
 
 ## Performance headers
 
 Syntax depends on the host. Pick the one matching Phase 0's detected deployment target.
 
-**Cloudflare Pages / Netlify** — `public/_headers`:
+**Cloudflare Pages / Netlify**  -  `public/_headers`:
 
 ```text
 /_astro/*
@@ -349,7 +349,7 @@ Syntax depends on the host. Pick the one matching Phase 0's detected deployment 
   No-Vary-Search: key-order, params=("utm_source" "utm_medium" "utm_campaign" "utm_content" "utm_term")
 ```
 
-**Vercel** — `vercel.json`:
+**Vercel**  -  `vercel.json`:
 
 ```json
 {
@@ -366,7 +366,7 @@ Syntax depends on the host. Pick the one matching Phase 0's detected deployment 
 }
 ```
 
-**Other hosts** — configure equivalents in server config; syntax varies.
+**Other hosts**  -  configure equivalents in server config; syntax varies.
 
 ## Broken link checker in CI
 
@@ -381,7 +381,7 @@ on:
       - 'src/pages/**'
       - '*.md'
   schedule:
-    - cron: '0 9 * * 1'  # Weekly, Mondays 09:00 UTC — catches link rot
+    - cron: '0 9 * * 1'  # Weekly, Mondays 09:00 UTC  -  catches link rot
   workflow_dispatch:
 
 jobs:
