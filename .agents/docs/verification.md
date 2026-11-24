@@ -37,7 +37,11 @@ All three returned independent live Opus 5.5 and GPT-6.2 Astra replies with
 the intended provider/model. Within one running RPC process per client, the
 model picker selected GLM, Anthropic and OpenAI Codex successively. Each
 registered the same small TypeScript extension and exposed all 48 canonical
-skill commands. These tests did not exhaust a subscription or benchmark a
+skill commands. Each used its native read tool to open the shared frontend
+typography reference and returned its first level-two heading. A local probe
+saw the new portability guidance in Pi and Pi-Bolt's assembled system prompts
+and in OMP's outgoing GLM payload before transmission. Only the assertion
+was recorded. These tests did not exhaust a subscription or benchmark a
 compaction boundary. [Pi family guide](pi-clients.md)
 
 After consolidating Lource, a fresh Codex session opened the shared standup
