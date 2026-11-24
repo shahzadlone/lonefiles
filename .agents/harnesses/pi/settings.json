@@ -1,0 +1,4 @@
+{
+  "compaction": {"enabled": true},
+  "skills": ["~/.agents/skills"]
+}

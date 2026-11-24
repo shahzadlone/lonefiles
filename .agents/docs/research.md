@@ -75,8 +75,8 @@ database. The isolated installed-version fixture passed import, reimport,
 context attachment and canonical resource-path checks.
 [Pinned import implementation](https://github.com/gents-ai/gents/blob/v0.18.5/crates/gents-cli/src/commands/config/skill.rs).
 
-Pi and Pi-Bolt remain uninstalled here. Their reserve-token and extension
-semantics require independent qualification. Memory services, gateways,
+At the original rollout Pi and Pi-Bolt were future integrations. The subsequent
+[Pi family qualification](pi-clients.md) covers both and OMP. Memory services, gateways,
 shared session databases and automated cross-harness delegation remain
 unadopted; no evidence from this rollout establishes a need to add them.
 

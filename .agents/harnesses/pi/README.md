@@ -1,20 +1,15 @@
 # Pi
 
-Use `pi-glm` for the verified Chat Completions route. The launcher sets
-`PI_CODING_AGENT_DIR` to `~/.local/share/agent-gateway/pi`, writes native
-`models.json` and `settings.json` there, and links its `AGENTS.md` to the
-generated common instructions. The native skills setting points at
-`~/.agents/skills`. The model configuration resolves the gateway key on demand.
+Start `pi` and use `/model` to switch providers in the current conversation.
+The normal agent directory is `~/.pi/agent`. Pi-Bolt shares that directory.
+The [settings fragment](settings.json) owns shared skill discovery and automatic
+compaction. The [catalog reader](model-windows.mjs) uses the installed SDK's
+model windows to apply the common token target per provider and model.
 
-On 2026-11-24, Pi 0.52.9 bundled with OpenClaw completed a real model/tool
-round trip. Its loader resolved 48 canonical skills, common instructions and
-the typography companion resource. Use a standalone pinned Pi executable when
-you want an upgrade lifecycle independent of OpenClaw. Set the private route's
-`pi_binary` or install `pi` on PATH, then rerun verification.
+The renderer merges these fields into native settings, preserves the user's
+selected default, and adds the privately configured gateway only under
+`source-llm`. The other providers keep their own endpoints and login flows.
+The bundled OpenClaw Pi and its previous gateway profile have separate ownership.
 
-`compaction.reserveTokens` is free headroom. The launcher calculates it from
-the verified input capacity and the [shared policy](../context-policy.json).
-For profile ownership, rotation and protocol results see the
-[gateway runbook](../../docs/gateway.md). [Pi models](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md),
-[skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md),
-[compaction](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md)
+See [setup, account switching and extensions](../../docs/pi-clients.md) and
+[Pi's provider documentation](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/providers.md).

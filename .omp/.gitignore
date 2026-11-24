@@ -1,0 +1,6 @@
+# Native profiles contain credentials, sessions and private model configuration.
+/*
+!/.gitignore
+!/agent/
+/agent/*
+!/agent/AGENTS.md

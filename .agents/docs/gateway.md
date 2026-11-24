@@ -1,11 +1,10 @@
 # Model routing and credentials
 
-Use `pi-glm` for work on the private gateway. Start a new plain `claude`
-session for an Anthropic review or a new plain `codex` session for an OpenAI
-review. Leave gateway credentials and base URLs out of shell startup and
-shared MCP configuration. A model switch inside an existing session can
-retain its provider. A requested reviewer name alone is insufficient evidence
-of which model answered.
+Start `pi`, `pi-bolt`, or `omp` and select the provider and model inside
+the session. Only the custom GLM provider uses the private gateway. An
+Anthropic, OpenAI or Kimi subscription uses its own provider's sign-in.
+See [Pi family setup and portability](pi-clients.md) for the actual profile
+paths, sign-in commands and dotfile restore procedure.
 
 ## Change a route or rotate a key
 
@@ -15,7 +14,7 @@ of which model answered.
 | Gateway credential | `~/.agents/scripts/gateway-model rotate-key` prompts privately and validates the replacement before writing the owner-only `~/.config/source-llm/key` |
 | Encrypted-store alternative | Set `pass_entry` in the private route. The launcher uses the first line from that password-store entry. Rotate with `pass insert` |
 | Shared compaction target and gateway headroom | [Context policy](../harnesses/context-policy.json) |
-| Pi executable | Defaults to `pi` on PATH. An optional private `pi_binary` selects a specific installation |
+| Daily harness | `pi`, `pi-bolt` or `omp`. The optional private `pi_binary` belongs to the legacy single-model profile |
 
 1. Obtain a virtual key restricted to the exact deployment ID. For a model
    migration, change `model` in the private route before validating the new
@@ -37,8 +36,7 @@ of which model answered.
    `~/.agents/scripts/set-compaction` to update plain Claude and Codex.
 
 On a new machine restore the publishable dotfiles, the private route and the
-chosen credential store separately. Install Pi or set `pi_binary` for that
-machine. With an encrypted store, unlock it and verify recovery. With a file
+chosen credential store separately. Install the [pinned clients](pi-clients.md) for that machine. With an encrypted store, unlock it and verify recovery. With a file
 credential, create the private directory and route first, then use
 `rotate-key` to provision the key. Re-run sync and the client smoke. The
 verification receipt and generated profiles can be recreated.
@@ -54,11 +52,11 @@ and a companion reference. The two native gateway probes both returned HTTP
 
 | Client | Routing and context behavior |
 | --- | --- |
-| Pi | `pi-glm` writes a dedicated private Pi profile with one gateway model, an instruction link, the canonical skills path and automatic compaction. The active binary is currently bundled with OpenClaw. OpenClaw has its own profile lifecycle. |
+| Pi | Plain `pi` reads its standard multi-provider profile. The gateway adapter adds one provider. The user selects and saves defaults in the native picker. |
 | Codex | The gateway provider lives in the private `glm.config.toml` profile. `codex-glm` requires a passing Responses probe. Plain Codex uses its native provider. |
 | Claude Code | `claude-glm` requires a passing Messages probe. The old hybrid launcher exits with directions. Use plain Claude for named Anthropic reviews. |
-| [Pi-Bolt](../harnesses/pi-bolt/README.md) | Candidate for the same Pi settings on a version-qualified build. Test the dedicated profile and a separate session directory before adoption. |
-| [Oh My Pi](../harnesses/oh-my-pi/README.md) | Has its own YAML, model roles, fallback chains and compaction controls. A small native adapter is needed. |
+| [Pi-Bolt](../harnesses/pi-bolt/README.md) | The installed build shares Pi 1.6's native config, skills, sessions and subscription logins. |
+| [Oh My Pi](../harnesses/oh-my-pi/README.md) | The installed adapter renders native YAML and selects the same GLM deployment. OMP stores its own subscriptions and can rotate among accounts of one provider. |
 | [Gents](../harnesses/gents/README.md) | A named backend and profile fit a persistent agent. Its database and schema migration need independent qualification before enabling it on existing data. |
 | Kimi Code and OpenClaw | Each has native model, skill and compaction settings. Check the active profile, effective budget, summary model and tool round trip separately for each. Kimi live testing is deferred. |
 
@@ -75,11 +73,9 @@ On a replacement deployment the adapter derives the budget again.
 Treat the provider, exact model, protocol and credential reference as one
 selection. Feature-specific models, including summarizers, reviewers, retries
 and subagents, also need a route. Keep fallback chains on the same approved
-model or stop when the route is unavailable. Open a fresh native session for
-a named review and check the provider and returned model. For an audit that
+model or stop when the route is unavailable. For a named review, select the exact provider/model and verify the returned identity. For an audit that
 requires upstream identity, verify the actual deployment in gateway records.
-The launcher blocks explicit routing overrides and requires a single-model
-catalog. These checks cover its startup path. Interactive commands, direct
+The single-model compatibility launchers block explicit routing overrides. The normal multi-provider pickers deliberately support switching. Gateway synchronization requires a single-model gateway catalog. Interactive commands, direct
 client invocations, project settings and extensions have separate behavior.
 
 Ask the gateway operator to enforce the virtual key's model allowlist and
@@ -148,7 +144,6 @@ accepts a bare value or a previously single-prefixed value and supplies exactly
 one `Bot ` prefix. Empty values and malformed prefixes fail before the server
 starts. Choose `--format raw` for a server whose SDK builds the header itself.
 The gateway's Bearer header is another consumer-specific transformation.
-Default Pi and the dedicated Pi gateway profile have separate configurations.
-Neither contained an MCP file on this WSL installation at qualification time.
-Check the MCP extension and its actual config path when enabling a new profile.
+Pi 1.6 and its matching Pi-Bolt build read `~/.pi/agent/mcp.json` natively.
+OMP owns a separate MCP configuration. Check each server's actual token format.
 [Discord authentication](https://docs.discord.com/developers/reference#authentication)

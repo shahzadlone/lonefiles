@@ -38,7 +38,7 @@ and consistent optional metadata-check handling.
 The reviewer also listed Kimi, Gents production and absent Pi clients as live
 gates. The accepted scope qualifies actual installed integrations incrementally:
 Gents was deliberately tested in an isolated fixture; no default runtime was
-adopted. Pi/Pi-Bolt remain future integrations. The user explicitly deferred
+adopted. Pi/Pi-Bolt were future integrations at the time of this review. The user explicitly deferred
 Kimi live testing and its legacy retirement. These limitations remain visible.
 The suggested extra approval for fixes was unnecessary under the user's scope.
 The suggested HOME override for atomic global staging was not adopted; direct

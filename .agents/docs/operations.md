@@ -48,10 +48,10 @@ must be resolved before applying; the script does not silently override it.
 - Codex: model_auto_compact_token_limit 300000, scope total. The used-token
   trigger is constrained by real model capacity and native headroom. Do not
   invent a larger model_context_window to force an unsupported limit.
-- For the dedicated Pi profile, run `scripts/gateway-model sync` and launch
-  `pi-glm` to apply. The reserve derives from the model's verified input capacity.
-  Gents has a fractional threshold. Kimi, Pi-Bolt, OMP and OpenClaw need checks
-  under their own profile before claiming the same effective behavior.
+- Run `scripts/gateway-model sync` to update Pi, Pi-Bolt and OMP. For an
+  unchanged verified gateway, `sync-clients` refreshes the native settings
+  without making inference calls. Gents uses a fractional threshold. Kimi
+  Code and OpenClaw have separate native controls.
 
 Diagnostics plus a short successful session verify configuration and basic
 operation. They do not prove an actual 300K boundary, summary quality, recovery,

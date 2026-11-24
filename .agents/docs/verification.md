@@ -22,7 +22,7 @@ version/help output and source inspection alone are not live compatibility.
 | Gents cleanup | Fixture server stopped; temporary identity/database removed; default runtime untouched |
 | Gents default database | Existing local data; the read-only Skill query could not reach the service. Contents unverified |
 | OpenClaw 2026.2.9 | Default profile lists 38 eligible links to canonical public skills and 49 bundled entries. A second profile lists only bundled entries |
-| Pi and Pi-Bolt | Not installed; qualification recipes only |
+| Pi and Pi-Bolt | Future clients on November 18. See the November 24 qualification below. |
 | Final Opus review | Full and closing exact-model xhigh audits complete; no blocking/high/medium issues remain |
 
 On 2026-11-24 the Pi CLI bundled with OpenClaw was qualified on the new
@@ -30,6 +30,15 @@ Chat Completions gateway. Its loader found the common instructions and all
 48 canonical skills. An actual model-driven tool read and a local companion
 resource check passed. Native gateway compatibility and the per-model context
 budget are recorded in [model routing](gateway.md).
+
+Later on November 24 the standalone Pi 1.6.0, matching Pi-Bolt 1.3.0
+and OMP 19.1.1 each returned the expected fixture from a GLM tool call.
+All three returned independent live Opus 5.5 and GPT-6.2 Astra replies with
+the intended provider/model. Within one running RPC process per client, the
+model picker selected GLM, Anthropic and OpenAI Codex successively. Each
+registered the same small TypeScript extension and exposed all 48 canonical
+skill commands. These tests did not exhaust a subscription or benchmark a
+compaction boundary. [Pi family guide](pi-clients.md)
 
 After consolidating Lource, a fresh Codex session opened the shared standup
 entry and both companion guides. Claude Opus 5.5 invoked `lource-standup`

@@ -148,6 +148,16 @@ def sync_profile(config, verified):
         replace(PROFILE, after.encode())
 
 
+def pi_provider(config, verified):
+    model, window = verified['model'], verified['window']
+    key_command = ('!pass show ' + config['pass_entry'] + ' | head -n 1' if 'pass_entry' in config
+                   else '!head -n 1 < "$HOME/.config/source-llm/key"')
+    return {
+        'api': 'openai-completions', 'apiKey': key_command, 'baseUrl': config['base_url'].rstrip('/') + '/v1',
+        'models': [{'id': model, 'name': model, 'input': ['text'], 'contextWindow': window,
+                    'maxTokens': min(8192, window - verified['compact_at'])}]}
+
+
 def pi_command(config, verified):
     # This is a separate Pi profile: Pi keeps sessions here, outside the credential directory.
     directory = Path.home() / '.local/share/agent-gateway/pi'
@@ -158,12 +168,7 @@ def pi_command(config, verified):
     models = json.loads(private_bytes(models_file)) if models_file.exists() else {}
     settings = json.loads(private_bytes(settings_file)) if settings_file.exists() else {}
     model, window = verified['model'], verified['window']
-    key_command = ('!pass show ' + config['pass_entry'] + ' | head -n 1' if 'pass_entry' in config
-                   else '!head -n 1 < "$HOME/.config/source-llm/key"')
-    models.setdefault('providers', {})['source-llm'] = {
-        'api': 'openai-completions', 'apiKey': key_command, 'baseUrl': config['base_url'].rstrip('/') + '/v1',
-        'models': [{'id': model, 'name': model, 'input': ['text'], 'contextWindow': window,
-                    'maxTokens': min(8192, window - verified['compact_at'])}]}
+    models.setdefault('providers', {})['source-llm'] = pi_provider(config, verified)
     settings.update(defaultProvider='source-llm', defaultModel=model, enabledModels=['source-llm/' + model])
     settings.setdefault('compaction', {}).update(enabled=True, reserveTokens=window - verified['compact_at'])
     skills = settings.setdefault('skills', [])
@@ -183,9 +188,18 @@ def pi_command(config, verified):
     return [binary, '--provider', 'source-llm', '--model', model]
 
 
+def sync_clients(config, verified, policy):
+    if not shutil.which('pi') and not shutil.which('omp'):
+        return
+    import runpy
+    adapter = runpy.run_path(str(ROOT / 'scripts/pi-profiles.py'))
+    provider = pi_provider(config, verified) if verified['supports']['chat'] else None
+    adapter['configure'](ROOT, provider, verified, policy, replace)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['sync', 'status', 'rotate-key', 'claude', 'codex', 'pi'])
+    p.add_argument('action', choices=['sync', 'sync-clients', 'status', 'rotate-key', 'claude', 'codex', 'pi'])
     p.add_argument('args', nargs=argparse.REMAINDER)
     args = p.parse_args()
     st = PRIVATE.lstat()
@@ -198,7 +212,7 @@ def main():
     url = urlsplit(config['base_url'])
     if url.scheme != 'https' or not url.hostname or url.username or url.password or url.query or url.fragment or url.path not in ('', '/'):
         raise GatewayError('Expected a private HTTPS origin without credentials, path or query')
-    if args.action in ('sync', 'status', 'rotate-key') and args.args:
+    if args.action in ('sync', 'sync-clients', 'status', 'rotate-key') and args.args:
         p.error('This action accepts no arguments')
     if args.action == 'rotate-key':
         if 'pass_entry' in config:
@@ -228,6 +242,7 @@ def main():
             if PROFILE.parent.is_dir() or shutil.which('codex'):
                 PROFILE.parent.mkdir(mode=0o700, exist_ok=True)
                 sync_profile(config, verified)
+            sync_clients(config, verified, policy)
             replace(receipt, json.dumps(dict(verified, fingerprint=fingerprint)).encode())
         print(f"{model}: input budget {verified['window']}, compaction target {verified['compact_at']}")
         return
@@ -236,6 +251,9 @@ def main():
     verified = json.loads(private_bytes(receipt))
     if verified['fingerprint'] != fingerprint:
         raise GatewayError('Route, key or context policy changed. Run gateway-model sync.')
+    if args.action == 'sync-clients':
+        sync_clients(config, verified, policy)
+        return
     if args.action == 'status':
         print(json.dumps({k: v for k, v in verified.items() if k != 'fingerprint'}, indent=2))
         return

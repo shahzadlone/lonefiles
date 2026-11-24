@@ -12,6 +12,7 @@ in `skills/<name>/`, retaining useful resources and licensing.
 - [Architecture and ownership](docs/architecture.md)
 - [Methodology and bare lit workflow](docs/methodology.md)
 - [Regeneration, native settings and rollback](docs/operations.md)
+- [Pi, Pi-Bolt and OMP setup, accounts and portable extensions](docs/pi-clients.md)
 - [Model routing, key rotation and vault recovery](docs/gateway.md)
 - [Skill structure and maintenance](docs/skills.md)
 - [Research and design decisions](docs/research.md)
@@ -21,7 +22,7 @@ in `skills/<name>/`, retaining useful resources and licensing.
   [Kimi Code](harnesses/kimi-code/README.md), [Gents](harnesses/gents/README.md),
   [OpenClaw](harnesses/openclaw/README.md), [Pi](harnesses/pi/README.md) and
   [Pi-Bolt](harnesses/pi-bolt/README.md). [Oh My Pi](harnesses/oh-my-pi/README.md)
-  has a proposed native adapter.
+  uses its native YAML adapter.
 
 ```sh
 cd ~/.agents

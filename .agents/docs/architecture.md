@@ -57,8 +57,9 @@ and generic entries in its native order. Work inside this configuration tree
 may load global and project artifacts; singular source ownership does not
 promise universal runtime deduplication.
 
-The dedicated Pi gateway profile loads the same 48 skills and common instructions.
-Pi-Bolt and Oh My Pi have admission notes beside the other harnesses. Add each
+Pi and Pi-Bolt share one native profile. OMP has a separate YAML profile. All
+three expose the same 48 portable skills and use the generated common instructions.
+[Portable edits and native overrides](pi-clients.md) explains what to commit. Add each
 new client through its native adapter and qualification note. Private routing
 and credential references have their own [runbook](gateway.md).
 

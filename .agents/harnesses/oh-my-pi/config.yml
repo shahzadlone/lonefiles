@@ -1,0 +1,7 @@
+compaction:
+  enabled: true
+retry:
+  modelFallback: false
+skills:
+  customDirectories:
+    - ~/.agents/skills
