@@ -1,0 +1,4 @@
+{
+  "compact_at_tokens": 300000,
+  "gateway_headroom_tokens": 32768
+}

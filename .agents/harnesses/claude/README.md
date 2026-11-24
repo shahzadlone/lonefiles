@@ -1,5 +1,12 @@
 # Claude Code
 
+Use plain Claude for named Anthropic reviews. The `claude-glm` launcher
+requires a verified Messages endpoint. The former hybrid launcher has been
+retired. The scoped gateway process receives `ANTHROPIC_BASE_URL`,
+`ANTHROPIC_AUTH_TOKEN` and the exact model. The launcher pins the
+compaction target and denies the Agent tool for named delegation in this
+profile. See [gateway routing](../../docs/gateway.md).
+
 Qualified version: 2.1.325 on 2026-11-18.
 
 Rulesync's explicit global rules target writes the regular native

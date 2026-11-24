@@ -22,7 +22,15 @@ provenance remain required. No deletion is authorized by a model review.
 
 Kimi live testing is deferred by the user; preserve all its legacy client,
 data and rollback copies. Gents production was not adopted; its isolated
-fixture passed. Pi/Pi-Bolt remain uninstalled future integrations.
+fixture passed. Pi-Bolt and Oh My Pi are candidate integrations.
+
+On 2026-11-24 the non-Flash gateway passed a streamed Pi tool round trip
+using the Pi CLI bundled with OpenClaw. The dedicated Pi profile loads all
+48 canonical skills. The deployment reports a 262144-token maximum input.
+Its effective Pi compaction target is 229376 under the shared 300000 policy.
+Both native gateway aliases stop because their required APIs returned HTTP
+400. Key rotation, vault migration and client qualification are documented
+in the [gateway runbook](docs/gateway.md).
 
 A subsequent inventory found OpenClaw already consuming 38 shared
 skills in one profile. Its other checked profile listed bundled skills only.

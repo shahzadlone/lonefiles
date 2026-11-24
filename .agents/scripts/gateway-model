@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Verify a private inference route and launch the native GLM profiles."""
+import argparse
+import fcntl
+import getpass
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import tomllib
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = Path.home() / '.config/source-llm'
+PROFILE = Path.home() / '.codex/glm.config.toml'
+APIS = {'chat': '/v1/chat/completions', 'claude': '/v1/messages', 'codex': '/v1/responses'}
+
+
+class GatewayError(Exception):
+    """An operator-facing message safe to print."""
+
+
+def private_bytes(path):
+    st = path.lstat()
+    if (not stat.S_ISREG(st.st_mode) or st.st_uid != os.getuid() or
+            st.st_mode & 0o077 or path.parent.resolve() != path.parent):
+        raise GatewayError('Expected an owner-only regular file: ' + path.name)
+    return path.read_bytes()
+
+
+def replace(path, data):
+    if path.is_symlink() or path.parent.resolve() != path.parent:
+        raise GatewayError('Refusing linked path: ' + path.name)
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix='.' + path.name + '-')
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+    finally:
+        Path(temp).unlink(missing_ok=True)
+
+
+def read_key(config):
+    if 'pass_entry' in config:
+        entry = config['pass_entry']
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_/-]*', entry) or '..' in entry.split('/'):
+            raise GatewayError('Invalid password-store entry name')
+        result = subprocess.run(['pass', 'show', entry], stdout=subprocess.PIPE, check=True)
+        key = result.stdout.decode().splitlines()[0]
+    else:
+        key = private_bytes(PRIVATE / 'key').decode().strip()
+    if not key or not key.isascii() or any(c.isspace() for c in key):
+        raise GatewayError('Invalid gateway credential format')
+    return key
+
+
+def api(url, key, path, body=None):
+    # Never follow a redirect or send a virtual key to an ambient HTTP proxy.
+    conn = http.client.HTTPSConnection(url.hostname, url.port or 443, timeout=45)
+    try:
+        headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+                   'anthropic-version': '2023-06-01'}
+        conn.request('POST' if body else 'GET', path, json.dumps(body) if body else None, headers)
+        resp = conn.getresponse()
+        raw = resp.read(8_000_001)
+        if len(raw) > 8_000_000:
+            raise GatewayError('Unexpectedly large gateway response')
+        if resp.status != 200:
+            return resp.status, {}
+        return resp.status, json.loads(raw)
+    finally:
+        conn.close()
+
+
+def verify(config, url, key, policy):
+    model = config['model']
+    status, catalog = api(url, key, '/v1/models')
+    if status != 200 or {x['id'] for x in catalog.get('data', [])} != {model}:
+        raise GatewayError('Expected a key listing exactly the configured model; check the key and its model allowlist.')
+    _, metadata = api(url, key, '/model/info')
+    limits = [config['input_limit']] if 'input_limit' in config else []
+    for row in metadata.get('data', []):
+        if row.get('model_name') == model:
+            info = row.get('model_info', {})
+            limit = info.get('max_input_tokens')
+            if type(limit) is int and limit > 0:
+                limits.append(limit)
+    if not limits or not all(type(n) is int and n > 0 for n in limits):
+        raise GatewayError('Supply a verified private input_limit if the gateway omits model input metadata.')
+    window = min(limits)
+    trigger = min(policy['compact_at_tokens'], window - policy['gateway_headroom_tokens'])
+    if trigger <= 0:
+        raise GatewayError('The model has insufficient context for the configured reserve.')
+    results = {}
+    message = {'role': 'user', 'content': 'Reply OK.'}
+    for client, path in APIS.items():
+        body = {'input': [message], 'max_output_tokens': 128} if client == 'codex' else {'messages': [message], 'max_tokens': 128}
+        status, reply = api(url, key, path, dict(body, model=model))
+        output = {'claude': 'content', 'codex': 'output', 'chat': 'choices'}[client]
+        results[client] = status == 200 and reply.get('model') == model and bool(reply.get(output))
+        print(f'{client}: HTTP {status}, verified={results[client]}')
+    return {'model': model, 'window': window, 'compact_at': trigger, 'supports': results}
+
+
+def sync_profile(config, verified):
+    before = private_bytes(PROFILE).decode() if PROFILE.exists() else ''
+    parsed = tomllib.loads(before)
+    managed = {'model': config['model'], 'model_provider': 'source-llm',
+               'review_model': config['model'], 'model_context_window': verified['window'],
+               'model_auto_compact_token_limit': verified['compact_at'],
+               'model_auto_compact_token_limit_scope': 'total'}
+    # Keep all project tables and unowned settings. Check semantic preservation before writing.
+    section = re.search(r'^\s*\[', before, re.M)
+    split = section.start() if section else len(before)
+    head, rest = before[:split], before[split:]
+    if head.startswith('# Profile "glm" (codex --profile glm,'):
+        head = re.sub(r'\A(?:#[^\n]*\n)+', '', head)
+    for k in managed:
+        head = re.sub(r'^' + k + r'\s*=.*\n?', '', head, flags=re.M)
+    provider = {'name': 'GLM gateway', 'base_url': config['base_url'].rstrip('/') + '/v1',
+                'env_key': 'SOURCE_LLM_KEY', 'wire_api': 'responses'}
+    old_provider = parsed.get('model_providers', {}).get('source-llm')
+    if old_provider is not None:
+        if set(old_provider) != set(provider):
+            raise GatewayError('GLM profile has additional provider fields; review before replacing.')
+        rest, count = re.subn(r'^\[model_providers\.source-llm\][^\n]*\n.*?(?=^[ \t]*\[|\Z)',
+                              '', rest, flags=re.M | re.S)
+        if count != 1:
+            raise GatewayError('Could not update the scoped provider table.')
+    def fields(values):
+        return ''.join(f'{k} = {json.dumps(v)}\n' for k, v in values.items())
+    after = (head.strip() + '\n\n' if head.strip() else '') + fields(managed)
+    after += '\n[model_providers.source-llm]\n' + fields(provider) + '\n' + rest.lstrip('\n')
+    parsed.update(managed)
+    parsed.setdefault('model_providers', {})['source-llm'] = provider
+    if tomllib.loads(after) != parsed or (PROFILE.exists() and private_bytes(PROFILE).decode() != before):
+        raise GatewayError('Unexpected or concurrent change to the native Codex profile.')
+    if after != before:
+        replace(PROFILE, after.encode())
+
+
+def pi_command(config, verified):
+    # This is a separate Pi profile: Pi keeps sessions here, outside the credential directory.
+    directory = Path.home() / '.local/share/agent-gateway/pi'
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if directory.resolve() != directory or directory.stat().st_mode & 0o077:
+        raise GatewayError('Expected an owner-only Pi profile')
+    models_file, settings_file = directory / 'models.json', directory / 'settings.json'
+    models = json.loads(private_bytes(models_file)) if models_file.exists() else {}
+    settings = json.loads(private_bytes(settings_file)) if settings_file.exists() else {}
+    model, window = verified['model'], verified['window']
+    key_command = ('!pass show ' + config['pass_entry'] + ' | head -n 1' if 'pass_entry' in config
+                   else '!head -n 1 < "$HOME/.config/source-llm/key"')
+    models.setdefault('providers', {})['source-llm'] = {
+        'api': 'openai-completions', 'apiKey': key_command, 'baseUrl': config['base_url'].rstrip('/') + '/v1',
+        'models': [{'id': model, 'name': model, 'input': ['text'], 'contextWindow': window,
+                    'maxTokens': min(8192, window - verified['compact_at'])}]}
+    settings.update(defaultProvider='source-llm', defaultModel=model, enabledModels=['source-llm/' + model])
+    settings.setdefault('compaction', {}).update(enabled=True, reserveTokens=window - verified['compact_at'])
+    skills = settings.setdefault('skills', [])
+    if str(ROOT / 'skills') not in skills:
+        skills.append(str(ROOT / 'skills'))
+    for path, obj in [(settings_file, settings), (models_file, models)]:
+        data = (json.dumps(obj, indent=2) + '\n').encode()
+        if not path.exists() or private_bytes(path) != data:
+            replace(path, data)
+    entry = directory / 'AGENTS.md'
+    if os.path.lexists(entry) and entry.resolve() != ROOT / 'AGENTS.md':
+        raise GatewayError('The dedicated Pi instruction file has another owner. Review it before applying.')
+    if not os.path.lexists(entry):
+        entry.symlink_to(ROOT / 'AGENTS.md')
+    os.environ['PI_CODING_AGENT_DIR'] = str(directory)
+    binary = str(Path(config['pi_binary']).expanduser()) if 'pi_binary' in config else 'pi'
+    return [binary, '--provider', 'source-llm', '--model', model]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('action', choices=['sync', 'status', 'rotate-key', 'claude', 'codex', 'pi'])
+    p.add_argument('args', nargs=argparse.REMAINDER)
+    args = p.parse_args()
+    st = PRIVATE.lstat()
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o077 or PRIVATE.resolve() != PRIVATE:
+        raise GatewayError('Expected an owner-only private gateway configuration directory')
+    config = json.loads(private_bytes(PRIVATE / 'route.json'))
+    model = config['model']
+    if not isinstance(model, str) or not re.fullmatch(r'[\w.-]+(?:/[\w.-]+)*', model):
+        raise GatewayError('Invalid route model ID')
+    url = urlsplit(config['base_url'])
+    if url.scheme != 'https' or not url.hostname or url.username or url.password or url.query or url.fragment or url.path not in ('', '/'):
+        raise GatewayError('Expected a private HTTPS origin without credentials, path or query')
+    if args.action in ('sync', 'status', 'rotate-key') and args.args:
+        p.error('This action accepts no arguments')
+    if args.action == 'rotate-key':
+        if 'pass_entry' in config:
+            raise GatewayError('Rotate this credential with pass insert, then run sync.')
+        if not sys.stdin.isatty():
+            raise GatewayError('Rotate from an interactive terminal so the key stays out of shell history.')
+        key = getpass.getpass('New gateway key: ')
+        if not key or not key.isascii() or any(c.isspace() for c in key):
+            raise GatewayError('Invalid credential')
+        status, catalog = api(url, key, '/v1/models')
+        if status != 200 or {x['id'] for x in catalog.get('data', [])} != {model}:
+            raise GatewayError('New key did not confirm the configured single-model route; previous key retained.')
+        replace(PRIVATE / 'key', (key + '\n').encode())
+        print('Private key updated. Run gateway-model sync.')
+        return
+    key = read_key(config)
+    policy = json.loads((ROOT / 'harnesses/context-policy.json').read_text())
+    if not all(type(policy[k]) is int and policy[k] > 0 for k in ('compact_at_tokens','gateway_headroom_tokens')):
+        raise GatewayError('Invalid shared context policy')
+    fingerprint = hashlib.sha256(json.dumps([config, policy, key], sort_keys=True).encode()).hexdigest()
+    receipt = PRIVATE / 'verified.json'
+    if args.action == 'sync':
+        with (PRIVATE / '.sync.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            receipt.unlink(missing_ok=True)
+            verified = verify(config, url, key, policy)
+            if PROFILE.parent.is_dir() or shutil.which('codex'):
+                PROFILE.parent.mkdir(mode=0o700, exist_ok=True)
+                sync_profile(config, verified)
+            replace(receipt, json.dumps(dict(verified, fingerprint=fingerprint)).encode())
+        print(f"{model}: input budget {verified['window']}, compaction target {verified['compact_at']}")
+        return
+    if not receipt.exists():
+        raise GatewayError('No current route verification. Run gateway-model sync.')
+    verified = json.loads(private_bytes(receipt))
+    if verified['fingerprint'] != fingerprint:
+        raise GatewayError('Route, key or context policy changed. Run gateway-model sync.')
+    if args.action == 'status':
+        print(json.dumps({k: v for k, v in verified.items() if k != 'fingerprint'}, indent=2))
+        return
+    protocol = 'chat' if args.action == 'pi' else args.action
+    if not verified['supports'][protocol]:
+        raise GatewayError(f'This route did not pass {APIS[protocol]}. Use a qualified client or repair gateway translation and run sync.')
+    blocked = ('--model', '--models', '--provider', '--api-key', '--profile', '--config', '--fallback-model',
+               '--settings', '--agents', '--agent', '--advisor', '--autocompact', '--remote', '--oss', '--local-provider')
+    short_overrides = ('-m', '-p', '-c') if args.action == 'codex' else ('-m',)
+    if any(a.split('=')[0] in blocked or a.startswith(short_overrides) for a in args.args):
+        raise GatewayError('An explicit routing override requires a separately qualified profile.')
+    if args.action == 'claude':
+        if verified['compact_at'] < 100000:
+            raise GatewayError('The verified target is below Claude Code\'s minimum auto-compact window.')
+        os.environ.pop('ANTHROPIC_API_KEY', None)
+        os.environ.update(ANTHROPIC_AUTH_TOKEN=key, ANTHROPIC_BASE_URL=config['base_url'],
+                          ANTHROPIC_MODEL=model, ANTHROPIC_CUSTOM_MODEL_OPTION=model, CLAUDE_CODE_SUBAGENT_MODEL=model)
+        settings = {'availableModels': [model], 'autoCompactEnabled': True, 'permissions': {'deny': ['Agent']}}
+        # A denied named subagent can silently run on the default model. Named reviews use a native session.
+        cli = ['claude', '--model', model, '--settings', json.dumps(settings), '--autocompact',
+               str(verified['compact_at'])]
+    elif args.action == 'codex':
+        sync_profile(config, verified)
+        os.environ['SOURCE_LLM_KEY'] = key
+        cli = ['codex', '--profile', 'glm', '--model', model]
+    else:
+        cli = pi_command(config, verified)
+    os.execvp(cli[0], [*cli, *args.args])
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except GatewayError as exc:
+        sys.exit(str(exc))
+    except (ValueError, TypeError, AttributeError, OSError, KeyError, IndexError,
+            http.client.HTTPException, subprocess.CalledProcessError) as exc:
+        # Parse and transport errors can include credentials, private URLs or response bodies.
+        sys.exit(f'Gateway operation failed ({type(exc).__name__}). Check private configuration and connectivity.')

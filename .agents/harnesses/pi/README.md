@@ -1,17 +1,20 @@
-# Pi - future integration
+# Pi
 
-No pi executable was found on PATH during the 2026-11-18 inventory. This note is
-an admission recipe, not installed configuration or a successful runtime test.
+Use `pi-glm` for the verified Chat Completions route. The launcher sets
+`PI_CODING_AGENT_DIR` to `~/.local/share/agent-gateway/pi`, writes native
+`models.json` and `settings.json` there, and links its `AGENTS.md` to the
+generated common instructions. The native skills setting points at
+`~/.agents/skills`. The model configuration resolves the gateway key on demand.
 
-Qualify the actual product/version before activation. Prefer native shared
-`.agents/skills` discovery, and verify a skill plus companion resource. Native
-personal guidance commonly uses `~/.pi/agent/AGENTS.md`; inspect existing
-settings and loader precedence before selecting a generator target or link.
-Keep packages, extensions, permissions and auth.json native.
+On 2026-11-24, Pi 0.52.9 bundled with OpenClaw completed a real model/tool
+round trip. Its loader resolved 48 canonical skills, common instructions and
+the typography companion resource. Use a standalone pinned Pi executable when
+you want an upgrade lifecycle independent of OpenClaw. Set the private route's
+`pi_binary` or install `pi` on PATH, then rerun verification.
 
-Pi reserveTokens counts free headroom, so 300000 is not the same as Codex's
-used-token trigger or Claude's compaction window. Use model capacity and the
-installed schema when later configuring it. Record source/destination ownership,
-validation and rollback before adding any output to generation.
-
-Source: [Pi](https://github.com/earendil-works/pi).
+`compaction.reserveTokens` is free headroom. The launcher calculates it from
+the verified input capacity and the [shared policy](../context-policy.json).
+For profile ownership, rotation and protocol results see the
+[gateway runbook](../../docs/gateway.md). [Pi models](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md),
+[skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md),
+[compaction](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md)

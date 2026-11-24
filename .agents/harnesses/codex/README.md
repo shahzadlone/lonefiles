@@ -1,5 +1,11 @@
 # Codex CLI
 
+Use plain Codex for native OpenAI reviews. The `codex-glm` launcher
+uses a separate private model/provider profile and requires a verified
+Responses endpoint. The scoped provider reads `SOURCE_LLM_KEY` from the
+launcher. Its exact model, review model and effective context budget are
+generated from the verified route. See [gateway routing](../../docs/gateway.md).
+
 Qualified version: 0.169.0 on 2026-11-18; selected model gpt-6.2-sol.
 
 Rulesync's explicit global rule target writes regular `~/.codex/AGENTS.md`.

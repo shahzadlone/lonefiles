@@ -13,6 +13,15 @@ one project. Store internal review material and personal work records outside
 the dotfiles. Read them from the skill when the task calls for them. Built-in
 and plugin catalogs have their own owners and update paths.
 
+If the workflow instructions themselves are confidential, keep the entire
+skill in a separate access-controlled checkout outside `~/.agents`. An
+opted-in native client can discover it through a private skill directory
+or its own local link. Record the provider and intended clients privately.
+Verify the destination model is approved for that content before loading
+the skill. For Lource, the shareable workflow and private data directory
+already provide the needed split. Store API and bot credentials using the
+[credential runbook](gateway.md).
+
 ## What the inventory counts
 
 The 48 shared entries comprise the 38 original shared skills and ten

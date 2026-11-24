@@ -13,3 +13,9 @@ used-token threshold.
 
 Add a generator target only after the native baseline passes; the common
 sources and skill format need no redesign for this future tool.
+
+The OpenSec Pi-Bolt distribution documents a shared default `~/.pi/agent`
+directory and identifies the upstream Pi release for each build. Test its
+profile-directory override and tool/skill behavior on an isolated copy before
+using it for the same gateway. The Pi qualification covers the bundled Node
+CLI on this machine. [Pi-Bolt documentation](https://pi-bolt.opensec.in/docs/)

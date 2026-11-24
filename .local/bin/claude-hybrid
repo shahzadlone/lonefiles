@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "Hybrid routing is retired. Use plain claude for Anthropic or claude-glm for the verified GLM route." >&2
+exit 2

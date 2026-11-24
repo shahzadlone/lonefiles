@@ -10,8 +10,9 @@
   skills/<name>/                   public personal skills and resources
   harnesses/<tool>/README.md       paths, ownership and qualification
   harnesses/claude/skill-aliases.json  legacy command names for validation
-  harnesses/claude/compaction.json  public native settings fragment
-  harnesses/codex/compaction.toml   public native settings fragment
+  harnesses/context-policy.json    editable target and gateway headroom
+  harnesses/claude/compaction.json  rendered Claude settings fragment
+  harnesses/codex/compaction.toml   rendered Codex settings fragment
   tools/rulesync/                  pinned npm manifest and dependency lock
   scripts/                         bounded maintenance commands
   docs/                            methodology, operations and evidence
@@ -56,8 +57,10 @@ and generic entries in its native order. Work inside this configuration tree
 may load global and project artifacts; singular source ownership does not
 promise universal runtime deduplication.
 
-Pi and Pi-Bolt are future integrations here. Add another tool through its own
-small qualification note without changing the shared skill format.
+The dedicated Pi gateway profile loads the same 48 skills and common instructions.
+Pi-Bolt and Oh My Pi have admission notes beside the other harnesses. Add each
+new client through its native adapter and qualification note. Private routing
+and credential references have their own [runbook](gateway.md).
 
 
 Claude's compatibility launcher names are listed in

@@ -25,6 +25,12 @@ version/help output and source inspection alone are not live compatibility.
 | Pi and Pi-Bolt | Not installed; qualification recipes only |
 | Final Opus review | Full and closing exact-model xhigh audits complete; no blocking/high/medium issues remain |
 
+On 2026-11-24 the Pi CLI bundled with OpenClaw was qualified on the new
+Chat Completions gateway. Its loader found the common instructions and all
+48 canonical skills. An actual model-driven tool read and a local companion
+resource check passed. Native gateway compatibility and the per-model context
+budget are recorded in [model routing](gateway.md).
+
 After consolidating Lource, a fresh Codex session opened the shared standup
 entry and both companion guides. Claude Opus 5.5 invoked `lource-standup`
 and read the same two guides with zero tool errors after its usage reset.
