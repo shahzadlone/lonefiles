@@ -74,6 +74,29 @@ file requires an adapter and is not automatically understood by every client.
 
 When editing `~/.agents`, read `~/.agents/README.md` and `~/.agents/STATE.md`.
 
+## Portable rules, skills and extensions
+
+When changing personal agent configuration, follow `~/.agents/docs/methodology.md`.
+Choose the source by what another harness should be able to reuse.
+
+- Put an always-applicable personal rule in `~/.agents/.rulesync/rules/00-common.md`.
+  Keep a client-only instruction in a rule with explicit targets. Regenerate
+  with `~/.agents/scripts/sync-instructions` and verify with `--check`.
+- Put a reusable task workflow in `~/.agents/skills/<name>/SKILL.md`. Keep its
+  portable scripts, references and assets beside it. Each harness discovers,
+  links or imports the same source through its supported native mechanism.
+- Use `~/.agents/harnesses/<tool>/` for publishable native settings and adapter
+  notes. A new harness can inherit the common rules and skills and add its own
+  overrides. Record its actual lookup paths, precedence and capabilities.
+- Use an extension for executable behavior such as a tool, command or hook.
+  Keep reusable logic independent of the host. Add small native entrypoints
+  when APIs differ. OMP supports extensions. Qualify the actual interaction
+  in every target client before marking it portable.
+- Commit portable sources, reviewed public outputs and owned discovery links
+  as explicit dotfiles. Keep credentials, private routes and runtime state
+  in their private locations. Verify native rule loading, skill discovery and
+  a companion-resource read when adding a client or changing these paths.
+
 ## Rust build cleanup (required)
 
 Build artifacts are temporary. Clean up your own Rust outputs regularly, after

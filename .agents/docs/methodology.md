@@ -6,6 +6,30 @@ directly where supported. Keep native settings, permissions, hooks, MCP and
 authentication under their own clients. Similar field names do not establish
 equivalent behavior.
 
+## Decide where a change belongs
+
+| If a future agent needs to... | Put the change here | Example |
+| --- | --- | --- |
+| Follow a standing instruction across projects and harnesses | `~/.agents/.rulesync/rules/00-common.md`; regenerate and check the native outputs | A convention for handling private data |
+| Complete a repeatable task on demand | `~/.agents/skills/<name>/SKILL.md` and its companion files | A review workflow with a helper and references |
+| Follow one client's special instruction or enable a native setting | An explicitly targeted rule or `harnesses/<tool>/` | Claude-specific tool permissions or OMP's model retry behavior |
+| Add a tool, slash command, hook or UI feature | A host extension with shared implementation and a small entrypoint for each incompatible API | The same command registered in Pi, Pi-Bolt and OMP |
+| Resolve a credential or private endpoint | The private store or route; put its reference and required formatting in the consumer adapter | One bare Discord token formatted for the server that needs the Bot prefix |
+
+Apply these choices to each new harness. RuleSync generates instructions for
+its qualified targets. A client that reads the shared output natively or
+imports skills through a runtime database can reuse the same sources. Record
+how that client receives instructions and skills and what it can enforce. Only
+add an override when a specific native behavior calls for it.
+
+A standing rule should be short enough to load on every task. Put detailed
+procedures in a skill or this runbook, and link to them from the rule.
+Keep project-specific agreements in the project's own instruction files.
+If an OMP customization should survive a switch to Pi, put its portable
+instruction or workflow in the common layer first. For executable behavior,
+test one host-neutral entrypoint wherever possible, then adapt the differences.
+[Pi family portability and verification](pi-clients.md)
+
 ## Ownership and delivery
 
 - `.rulesync/rules/00-common.md` owns personal common instructions, including
