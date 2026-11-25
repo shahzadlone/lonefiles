@@ -1,7 +1,7 @@
 # Model routing and credentials
 
 Start `pi`, `pi-bolt`, or `omp` and select the provider and model inside
-the session. Only the custom GLM provider uses the private gateway. An
+the session. Only the custom `source-llm` provider uses the private gateway. An
 Anthropic, OpenAI or Kimi subscription uses its own provider's sign-in.
 See [Pi family setup and portability](pi-clients.md) for the actual profile
 paths, sign-in commands and dotfile restore procedure.
@@ -16,9 +16,10 @@ paths, sign-in commands and dotfile restore procedure.
 | Shared compaction target and gateway headroom | [Context policy](../harnesses/context-policy.json) |
 | Daily harness | `pi`, `pi-bolt` or `omp`. The optional private `pi_binary` belongs to the legacy single-model profile |
 
-1. Obtain a virtual key restricted to the exact deployment ID. For a model
-   migration, change `model` in the private route before validating the new
-   key. Keep the origin in private configuration and use a directory mode of
+1. Use a virtual key restricted to the exact deployment ID. For a model
+   migration, update the private route's `model` field. An existing key can
+   be reused once its catalog lists only the replacement model.
+   Keep the origin in private configuration and use a directory mode of
    0700 and file modes of 0600.
 2. Run `~/.agents/scripts/gateway-model sync`. This checks the model catalog,
    obtains the advertised input capacity and makes small real inference calls
@@ -43,12 +44,12 @@ verification receipt and generated profiles can be recreated.
 
 ## What runs today
 
-On 2026-11-24 the replacement virtual key listed one model. The non-Flash
-deployment served Chat Completions and function calls. An actual Pi 0.52.9
-session invoked its read tool and returned the expected fixture content.
-Pi's resource loader found all 48 canonical skills, the shared instructions
-and a companion reference. The two native gateway probes both returned HTTP
-400 identifying Chat Completions as the supported API.
+On 2026-11-25 the existing virtual key listed only the replacement model.
+Chat Completions, Messages and Responses each returned HTTP 200 and the exact
+requested model ID. Fresh Pi, Pi-Bolt and OMP sessions each called the read
+tool, received the fixture contents and returned the expected value. The
+older `-glm` launcher names are retained for shell compatibility and follow
+the current private route.
 
 | Client | Routing and context behavior |
 | --- | --- |
@@ -56,14 +57,14 @@ and a companion reference. The two native gateway probes both returned HTTP
 | Codex | The gateway provider lives in the private `glm.config.toml` profile. `codex-glm` requires a passing Responses probe. Plain Codex uses its native provider. |
 | Claude Code | `claude-glm` requires a passing Messages probe. The old hybrid launcher exits with directions. Use plain Claude for named Anthropic reviews. |
 | [Pi-Bolt](../harnesses/pi-bolt/README.md) | The installed build shares Pi 1.6's native config, skills, sessions and subscription logins. |
-| [Oh My Pi](../harnesses/oh-my-pi/README.md) | The installed adapter renders native YAML and selects the same GLM deployment. OMP stores its own subscriptions and can rotate among accounts of one provider. |
+| [Oh My Pi](../harnesses/oh-my-pi/README.md) | The installed adapter renders native YAML and selects the same gateway deployment. OMP stores its own subscriptions and can rotate among accounts of one provider. |
 | [Gents](../harnesses/gents/README.md) | A named backend and profile fit a persistent agent. Its database and schema migration need independent qualification before enabling it on existing data. |
 | Kimi Code and OpenClaw | Each has native model, skill and compaction settings. Check the active profile, effective budget, summary model and tool round trip separately for each. Kimi live testing is deferred. |
 
 The shared policy requests 300000 tokens. For a gateway route the adapter uses
 `min(shared target, verified input window - gateway headroom)`. The current
-advertised input limit is 262144. The chosen reserve of 32768 gives an
-estimated used-token trigger of 229376 in Pi. The larger generic token value
+advertised input limit is 524288. After reserving at least 32768 tokens,
+the full 300000-token compaction target fits. The larger generic token value
 in model metadata is insufficient evidence for a larger input window. Native
 token accounting, summaries and output reserves can move the actual boundary.
 On a replacement deployment the adapter derives the budget again.
@@ -85,13 +86,12 @@ request's exact model before forwarding. The server-side allowlist rejects
 requests after arrival. Keep the upstream credential at that filter if it
 must be the sole outbound path. [LiteLLM virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)
 
-To enable the native gateway clients, qualify translation on the gateway. For
+When switching deployments, qualify each native client's protocol. For
 a compatible vLLM upstream, LiteLLM documents a Responses-to-Chat bridge
 including the `use_chat_completions_api` deployment option. Check Anthropic
 Messages translation separately. Test streaming, a tool call followed by its
 result, usage accounting and session compaction through each real client.
-Keep the client-visible model ID fixed. The current deployment only passed the
-Chat Completions path. [Responses bridge](https://docs.litellm.ai/docs/response_api),
+Keep the client-visible model ID fixed. [Responses bridge](https://docs.litellm.ai/docs/response_api),
 [Messages compatibility](https://docs.litellm.ai/docs/anthropic_unified),
 [Codex providers](https://developers.openai.com/codex/config-reference/),
 [Claude gateways](https://code.claude.com/docs/en/llm-gateway-connect)

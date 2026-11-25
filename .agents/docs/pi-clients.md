@@ -1,8 +1,8 @@
 # Pi, Pi-Bolt and Oh My Pi
 
 Run `pi`, `pi-bolt` or `omp` directly. Choose the provider and model in the
-session. Use `/model` in Pi and Pi-Bolt or `/models` in OMP. GLM belongs
-to the private Chat Completions provider. Opus, Astra and Kimi each belong to
+session. Use `/model` in Pi and Pi-Bolt or `/models` in OMP. Select the
+deployment under `source-llm` for the private gateway. Opus, Astra and Kimi each belong to
 their own subscription provider. A conversation continues when you switch:
 choose a fresh session if its previous messages should stay with one provider.
 

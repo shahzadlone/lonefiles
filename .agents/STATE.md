@@ -24,14 +24,11 @@ Kimi live testing is deferred by the user; preserve all its legacy client,
 data and rollback copies. Gents production was not adopted; its isolated
 fixture passed. Plain Pi, Pi-Bolt and Oh My Pi are installed.
 
-On 2026-11-24 the non-Flash gateway passed a streamed Pi tool round trip
-using the Pi CLI bundled with OpenClaw. Subsequent verification covered all three
-plain launchers, 48 canonical skills, the model pickers and a portable test extension.
-See [Pi family setup](docs/pi-clients.md). The deployment reports a 262144-token maximum input.
-Its effective Pi compaction target is 229376 under the shared 300000 policy.
-Both native gateway aliases stop because their required APIs returned HTTP
-400. Key rotation, vault migration and client qualification are documented
-in the [gateway runbook](docs/gateway.md).
+On 2026-11-25 the gateway moved to a replacement deployment using the existing
+key. All three API probes returned the requested model. Pi, Pi-Bolt and OMP
+each completed a live read-tool round trip. The verified maximum input is
+524288 tokens and the effective compaction target is 300000. See the
+[gateway runbook](docs/gateway.md) and [Pi family setup](docs/pi-clients.md).
 
 A subsequent inventory found OpenClaw already consuming 38 shared
 skills in one profile. Its other checked profile listed bundled skills only.

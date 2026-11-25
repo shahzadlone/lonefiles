@@ -39,10 +39,10 @@ is not evidence that another agent's existing records would be preserved.
 
 Pinned source: [skill import](https://github.com/gents-ai/gents/blob/v0.18.5/crates/gents-cli/src/commands/config/skill.rs).
 
-For the GLM route, qualify a native Chat Completions backend and bind both
+For the private gateway, qualify a native Chat Completions backend and bind both
 the active model and summary profile to that deployment. In 0.18.5 the
-compaction threshold is a fraction. With a budget of 262144, 0.875 gives
-229376 tokens. Verify the budget that the backend actually reports. A previous
+compaction threshold is a fraction. Divide the verified compaction target
+by the input budget the backend actually reports. A previous
 startup encountered an incompatible persisted inference schema. Rehearse the
 supported migration and recovery in a disposable database before changing
 the existing service. [Compaction schema](https://github.com/gents-ai/gents/blob/v0.18.5/crates/gents/src/document_config/compaction.rs),
