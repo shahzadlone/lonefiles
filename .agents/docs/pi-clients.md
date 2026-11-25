@@ -10,7 +10,7 @@ choose a fresh session if its previous messages should stay with one provider.
 | --- | --- | --- |
 | Pi 1.6.0 | `~/.pi/agent/` | `/login` and select the subscription. OpenAI Codex is `openai-codex`; Kimi Code is `kimi-coding`. |
 | Pi-Bolt 1.3.0 | Same Pi profile, including logins and skills. This build embeds Pi 1.6.0. | Sign in once in either Pi or Pi-Bolt. |
-| OMP 19.1.1 | `~/.omp/agent/`, with its own credential database | `omp login` or `/login`. OpenAI Codex is `openai-codex`; Kimi Code is `kimi-code`. |
+| OMP 19.2.1 | `~/.omp/agent/`, with its own credential database | `omp login` or `/login`. OpenAI Codex is `openai-codex`; Kimi Code is `kimi-code`. |
 
 Check the provider in the picker before selecting a model. The credential and
 endpoint belong to that provider. A missing subscription login is resolved
@@ -66,6 +66,37 @@ user-global or project-local. Decide that scope explicitly when installing it.
 [OMP extensions](https://github.com/can1357/oh-my-pi/blob/main/docs/extensions.md),
 [Pi-Bolt extensions](https://pi-bolt.opensec.in/docs/extensions.html)
 
+### Auto-continue
+
+Pi owns the npm install of `@latent-variable/pi-auto-continue`. Its version
+is pinned in the [Pi settings fragment](../harnesses/pi/settings.json).
+Pi-Bolt reads the same package declaration. OMP points to a small
+[abort adapter](../extensions/pi-auto-continue/abort-compat.js) in its
+[native fragment](../harnesses/oh-my-pi/config.yml). The adapter imports
+the installed package and translates an aborted final assistant message
+into the signal upstream expects. The legacy gateway Pi profile can load
+the same adapter.
+
+Start a fresh session. Auto-continue starts off. For example, run these
+commands in order, then send your task.
+
+```text
+/auto-continue-max 3
+/auto-continue-set Continue the next unfinished step.
+```
+
+This permits up to three automatic follow-ups. The upstream default cap
+is 100. Use `/auto-continue-on` to enable the current message and
+`/auto-continue-off` to stop. An abort during generation also stops the
+loop. An ordinary completion or a model error can trigger a follow-up.
+[Upstream commands and behavior](https://github.com/latent-variable/pi-auto-continue)
+
+On 2026-11-25 a local model fixture exercised the registered commands in
+Pi 1.6.0, Pi-Bolt 1.3.0, OMP 19.2.1 and the dedicated gateway Pi 0.52.9.
+Each started disabled, warned on an invalid cap, sent the configured message
+once with a cap of one, and stopped on explicit disable and on a mid-turn abort.
+Repeat these checks on upgrades, including the abort case.
+
 ## Multiple accounts for one provider
 
 **OMP** supports multiple OAuth identities for one provider. Repeat `omp login
@@ -104,9 +135,16 @@ npm install --global --ignore-scripts --prefix "$HOME/.local/share/agent-config-
 mkdir -p "$HOME/.local/bin"
 ln -s ../share/agent-config-tools/pi/bin/pi "$HOME/.local/bin/pi"
 curl -fsSL https://pi-bolt.opensec.in/install.sh | PIBOLT_VERSION=bolt-v1.3.0 PIBOLT_EXTENSIONS=no sh
-curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v19.1.1
+curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v19.2.1
 cd "$HOME/.agents"
+pi install npm:@latent-variable/pi-auto-continue@0.1.0
 scripts/gateway-model sync
+```
+
+For an existing dedicated gateway Pi profile, register the local adapter once.
+
+```sh
+PI_CODING_AGENT_DIR="$HOME/.local/share/agent-gateway/pi" pi install "$HOME/.agents/extensions/pi-auto-continue/abort-compat.js"
 ```
 
 The link command is for a fresh installation. Use the subscription login flows

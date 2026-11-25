@@ -1,5 +1,7 @@
 compaction:
   enabled: true
+extensions:
+  - ~/.agents/extensions/pi-auto-continue/abort-compat.js
 retry:
   modelFallback: false
 skills:
