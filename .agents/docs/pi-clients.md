@@ -68,34 +68,45 @@ user-global or project-local. Decide that scope explicitly when installing it.
 
 ### Auto-continue
 
-Pi owns the npm install of `@latent-variable/pi-auto-continue`. Its version
-is pinned in the [Pi settings fragment](../harnesses/pi/settings.json).
-Pi-Bolt reads the same package declaration. OMP points to a small
-[abort adapter](../extensions/pi-auto-continue/abort-compat.js) in its
-[native fragment](../harnesses/oh-my-pi/config.yml). The adapter imports
-the installed package and translates an aborted final assistant message
-into the signal upstream expects. The legacy gateway Pi profile can load
-the same adapter.
+In a fresh session, send the task normally. The shared extension treats it
+as the objective. For a question, the answer itself is the deliverable.
+For an action request, the model checks the requested deliverables and calls
+`report_task_outcome` with a short evidence summary before its final answer.
+`complete`, `needs_input`, and `blocked` all stop automatic follow-ups.
+If the model ends a normal run with the task still open, the extension requests
+another check. It also yields if the final reply ends in a question mark or
+repeats the previous reply. An abort or provider error stops the task. A new
+user prompt becomes the objective in the context of the conversation.
 
-Start a fresh session. Auto-continue starts off. For example, run these
-commands in order, then send your task.
+The default limit is three additional goal checks per prompt. Ordinary tool
+calls within a run have their native limits. Recording the outcome usually
+takes one tool exchange even for a short answer. The model judges completion
+and can mark a task complete too early or miss the outcome call and receive
+an extra check. The outcome tool must be enabled. OMP's native goal, loop
+and plan modes take precedence. Task state is in memory.
 
-```text
-/auto-continue-max 3
-/auto-continue-set Continue the next unfinished step.
-```
+| Command | Effect in this session |
+| --- | --- |
+| `/auto-continue-off` | Disable automatic follow-ups. |
+| `/auto-continue-goal` | Restore the completion-aware default for subsequent prompts. |
+| `/auto-continue-max 5` | Set the follow-up cap for goal checks and manual repeats. |
+| `/auto-continue-on` or `/auto-continue-set <text>` | Explicitly switch to the upstream repeat loop. It repeats even after an answer or error. Its initial cap is 100. |
 
-This permits up to three automatic follow-ups. The upstream default cap
-is 100. Use `/auto-continue-on` to enable the current message and
-`/auto-continue-off` to stop. An abort during generation also stops the
-loop. An ordinary completion or a model error can trigger a follow-up.
-[Upstream commands and behavior](https://github.com/latent-variable/pi-auto-continue)
+The [Pi settings fragment](../harnesses/pi/settings.json) installs the pinned
+npm package and filters its direct extension entry so commands register once.
+Pi and Pi-Bolt use the native pre-settle hook. OMP and the legacy gateway Pi
+use the [compatibility entry](../extensions/pi-auto-continue/abort-compat.js).
+All four share the [task logic](../extensions/pi-auto-continue/task.js) and
+the same npm installation for manual commands.
+[Upstream repeat commands](https://github.com/latent-variable/pi-auto-continue)
 
-On 2026-11-25 a local model fixture exercised the registered commands in
-Pi 1.6.0, Pi-Bolt 1.3.0, OMP 19.2.1 and the dedicated gateway Pi 0.52.9.
-Each started disabled, warned on an invalid cap, sent the configured message
-once with a cap of one, and stopped on explicit disable and on a mid-turn abort.
-Repeat these checks on upgrades, including the abort case.
+On 2026-11-25 local RPC fixtures exercised completion, missing input, blockers,
+unfinished work, cap exhaustion, abort, provider errors and manual overrides
+in Pi 1.6.0, Pi-Bolt 1.3.0, OMP 19.2.1 and the dedicated gateway Pi 0.52.9.
+An unfinished task also resumed in all three daily terminal clients and in
+OMP's one-shot mode. With a live model, Pi and Pi-Bolt answered an arithmetic
+question and stopped. OMP asked for a missing document and target language,
+then waited. Repeat these checks when upgrading the clients or package.
 
 ## Multiple accounts for one provider
 

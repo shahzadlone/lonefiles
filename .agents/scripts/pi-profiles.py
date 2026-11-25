@@ -31,6 +31,24 @@ def read_mapping(path):
     return before, data
 
 
+def merge_package(packages, item):
+    # Pi accepts both source strings and objects with resource filters.
+    matches = [
+        i for i, entry in enumerate(packages)
+        if (entry.get('source') if isinstance(entry, dict) else entry) == item['source']
+    ]
+    if not matches:
+        packages.append(item)
+        return
+    filters = {}
+    for i in matches:
+        if isinstance(packages[i], dict):
+            filters.update(packages[i])
+    packages[matches[0]] = {**filters, **item}
+    for i in reversed(matches[1:]):
+        del packages[i]
+
+
 def merge(dest, fragment):
     for key, value in fragment.items():
         if isinstance(value, dict):
@@ -38,7 +56,9 @@ def merge(dest, fragment):
         elif isinstance(value, list):
             existing = dest.setdefault(key, [])
             for item in value:
-                if item not in existing:
+                if key == 'packages' and isinstance(item, dict) and 'source' in item:
+                    merge_package(existing, item)
+                elif item not in existing:
                     existing.append(item)
         else:
             dest[key] = value

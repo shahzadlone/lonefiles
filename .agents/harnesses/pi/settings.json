@@ -1,5 +1,6 @@
 {
   "compaction": {"enabled": true},
-  "packages": ["npm:@latent-variable/pi-auto-continue@0.1.0"],
+  "packages": [{"source": "npm:@latent-variable/pi-auto-continue@0.1.0", "extensions": []}],
+  "extensions": ["~/.agents/extensions/pi-auto-continue/pi.js"],
   "skills": ["~/.agents/skills"]
 }
