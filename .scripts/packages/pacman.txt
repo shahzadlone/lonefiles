@@ -82,6 +82,7 @@ android-file-transfer
 mplayer
 mysql-workbench
 gnome-keyring
+pass
 
 breeze-gtk
 xorg-setxkbmap
