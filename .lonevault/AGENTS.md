@@ -5,6 +5,12 @@ second machine. The bare home dotfiles repo tracks this guide and the two
 empty markers `.keep` and `store/.keep`. Use explicit paths with `lit`. Keep
 `visit.log`, credentials, private routes, backups and all other files out of Git.
 
+Git ignores the whole `store/` directory. The already-tracked empty marker
+restores it on checkout. The `lit` pre-commit hook checks the proposed index
+and rejects other store paths and changes that put data into the marker.
+Restoring the tracked Git configuration and hook enables the same check on
+a new machine with the bare repo at `~/.lonefiles`.
+
 ## Every visit
 
 Before entering, listing, reading, adding, modifying, deleting, backing up,

@@ -2,10 +2,7 @@
 
 **/.claude/settings.local.json
 
-# Only the vault markers and public agent instructions belong in dotfiles.
+# The store is ignored as a directory. Git restores its already-tracked .keep.
 /.lonevault/*
 !/.lonevault/.keep
 !/.lonevault/AGENTS.md
-!/.lonevault/store/
-/.lonevault/store/*
-!/.lonevault/store/.keep
