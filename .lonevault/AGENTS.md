@@ -1,0 +1,54 @@
+# Lonevault
+
+Keep secrets out of Git, update each credential once, and test recovery on a
+second machine. The bare home dotfiles repo tracks only `.keep` and this file
+in this directory. Use explicit paths with `lit`. Keep `visit.log`, `store/`,
+private routes, backups and every other vault file out of Git.
+
+## Every visit
+
+Before entering, listing, reading, adding, modifying, deleting, backing up,
+restoring or verifying anything here, use `~/.agents/scripts/lonevault.py`.
+This also applies to absolute-path access and reads of this guide or the log.
+Supply the action and a short purpose, then the program to run after `--`.
+Wrap one logical operation at a time. To enter an interactive shell, log a
+`visit` and continue to wrap each later operation. The logger's internal
+bookkeeping is exempt. If logging fails, stop before accessing the credential.
+
+Provide `LONEVAULT_HARNESS`, `LONEVAULT_MODEL`, `LONEVAULT_SESSION` (a short
+session description), and `LONEVAULT_PROJECT` (the originating project path)
+in the operation's environment. Use known identities and a neutral
+description. Use `unknown` for unavailable identities. Omit the project
+override only if the working directory is the originating project. Never put
+credentials, prompts, raw command lines, conversation contents or authentication
+session IDs in these fields. Example after supplying the session metadata:
+
+```sh
+~/.agents/scripts/lonevault.py read --purpose 'Review vault rules before setup' -- cat ~/.lonevault/AGENTS.md
+```
+
+Every actual managed credential lookup goes through the helper's `lookup`
+operation or its Python function. A lookup gets its own private JSON line in
+`visit.log` before the backend read. The record contains UTC time, purpose,
+action, consumer and entry when applicable, harness, model, rough session
+description and project path. A second line with the same ID records success
+or failure. An unmatched begin can indicate interruption. Cached key use
+does not read the vault. To count lookups, count begin records whose action
+is `runtime_lookup`. This is cooperative logging under the user's account.
+Use a nonsensitive test credential to qualify each new consumer.
+
+## Credential storage and recovery
+
+The gateway currently supports its owner-only key file and a named `pass`
+entry. A future encrypted vault can use `~/.lonevault/store/` as
+`PASSWORD_STORE_DIR`. Store bare tokens and apply consumer-specific formats
+at use, including the required single `Bot ` prefix for the relevant Discord
+server. Keep subscription logins in their native clients and SSH private keys
+in their existing SSH or hardware storage. A credential migration requires
+a verified consumer read and a tested recovery plan before retiring originals.
+
+Restore the public dotfiles into a vault directory with mode 0700. Git does
+not preserve directory permissions. Restore the private backup separately.
+For `pass`, also recover the GPG decryption key and passphrase from their
+separate recovery locations and decrypt a test entry. The audit log has
+mode 0600 and contains private session and project metadata.

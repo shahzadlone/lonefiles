@@ -98,8 +98,27 @@ Keep the client-visible model ID fixed. [Responses bridge](https://docs.litellm.
 
 ## Recommended vault and migration
 
-For this Linux/WSL setup, use one encrypted `pass` store outside tracked
-dotfiles. Give each credential an entry, for example `ai/gateway/inference`
+The private vault is `~/.lonevault/`. Its public [.keep](../../.lonevault/.keep)
+and [instructions](../../.lonevault/AGENTS.md) are the only tracked vault
+files. Managed gateway and MCP lookups go through the
+[audit helper](../scripts/lonevault.py). Each actual read writes a begin record
+and a correlated result to private `visit.log`, including failed reads.
+Reuse of a previously retrieved token does not perform a lookup. Start new
+client sessions after changing native provider commands. OAuth logins and SSH
+use their existing credential managers.
+
+Fresh Pi, Pi-Bolt and OMP gateway sessions each returned a live reply and
+produced one successful lookup with the expected harness, model, supplied
+session label and project path. A harness can supply the session context
+using the four variables in the vault instructions. Missing identities are
+recorded as `unknown`. Pi and Pi-Bolt share a provider file. On Linux the
+helper uses the running executable to distinguish them when available.
+
+For an encrypted `pass` store, use `~/.lonevault/store/`. When it has an
+initialized `.gpg-id`, the helper uses it unless the operator explicitly sets
+`PASSWORD_STORE_DIR`. Until then it honors the normal `pass` store selection.
+Set the same directory for manual `pass` administration and use the vault
+helper to wrap agent operations. Give each credential an entry, for example `ai/gateway/inference`
 and `discord/bots/<role>`. Keep a private inventory of entry name, consumer,
 issuer and rotation procedure. The gateway launcher already accepts a
 `pass_entry`. The current working key still uses the owner-only file.
@@ -134,7 +153,7 @@ to the following list, replacing the example role and the final executable
 and arguments with the originals:
 
 ```json
-["--entry", "discord/bots/example", "--env", "DISCORD_BOT_TOKEN",
+["--entry", "discord/bots/example", "--consumer", "discord-mcp", "--env", "DISCORD_BOT_TOKEN",
  "--format", "discord-bot", "--", "node", "/path/to/existing-mcp.js"]
 ```
 

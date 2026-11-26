@@ -36,6 +36,13 @@ on heavy pages. Do not put browser state or snapshots under `~/.agents`.
 
 ## Shared configuration and secret handling (required)
 
+For any visit to `~/.lonevault/`, including from another project, use
+`~/.agents/scripts/lonevault.py read --purpose 'Read vault rules' -- cat
+~/.lonevault/AGENTS.md` first. Set LONEVAULT_HARNESS, LONEVAULT_MODEL,
+LONEVAULT_SESSION (a short description) and LONEVAULT_PROJECT for the
+operation. Follow the vault rules and log every actual credential lookup
+through the helper. Supply only non-secret metadata.
+
 Treat `~/.agents/` as publishable dotfiles, even when a file is untracked,
 ignored or intended for a private repository. It is the canonical home for
 portable personal agent instructions, shared skills and non-secret settings.

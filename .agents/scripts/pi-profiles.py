@@ -74,7 +74,7 @@ def yaml_path(directory, stem):
     return directory / (stem + '.yml')
 
 
-def configure(root, provider, verified, policy, replace):
+def configure(root, client_providers, verified, policy, replace):
     target = policy['compact_at_tokens']
     model = verified['model']
     route = 'source-llm/' + model
@@ -87,6 +87,7 @@ def configure(root, provider, verified, policy, replace):
             raise ValueError('Linked native profile directory')
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         is_pi = name == 'pi'
+        provider = client_providers.get(name)
         settings_path = directory / 'settings.json' if is_pi else yaml_path(directory, 'config')
         models_path = directory / 'models.json' if is_pi else yaml_path(directory, 'models')
         original_models, models = read_mapping(models_path)
