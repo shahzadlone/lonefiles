@@ -1,9 +1,9 @@
 # Lonevault
 
 Keep secrets out of Git, update each credential once, and test recovery on a
-second machine. The bare home dotfiles repo tracks only `.keep` and this file
-in this directory. Use explicit paths with `lit`. Keep `visit.log`, `store/`,
-private routes, backups and every other vault file out of Git.
+second machine. The bare home dotfiles repo tracks this guide and the two
+empty markers `.keep` and `store/.keep`. Use explicit paths with `lit`. Keep
+`visit.log`, credentials, private routes, backups and all other files out of Git.
 
 ## Every visit
 

@@ -98,9 +98,9 @@ Keep the client-visible model ID fixed. [Responses bridge](https://docs.litellm.
 
 ## Recommended vault and migration
 
-The private vault is `~/.lonevault/`. Its public [.keep](../../.lonevault/.keep)
-and [instructions](../../.lonevault/AGENTS.md) are the only tracked vault
-files. Managed gateway and MCP lookups go through the
+In `~/.lonevault/`, the dotfiles track the public
+[instructions](../../.lonevault/AGENTS.md) and the empty markers
+`.keep` and `store/.keep`. Managed gateway and MCP lookups go through the
 [audit helper](../scripts/lonevault.py). Each actual read writes a begin record
 and a correlated result to private `visit.log`, including failed reads.
 Reuse of a previously retrieved token does not perform a lookup. Start new

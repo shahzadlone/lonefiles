@@ -2,7 +2,10 @@
 
 **/.claude/settings.local.json
 
-# Only the vault marker and public agent instructions belong in dotfiles.
+# Only the vault markers and public agent instructions belong in dotfiles.
 /.lonevault/*
 !/.lonevault/.keep
 !/.lonevault/AGENTS.md
+!/.lonevault/store/
+/.lonevault/store/*
+!/.lonevault/store/.keep
