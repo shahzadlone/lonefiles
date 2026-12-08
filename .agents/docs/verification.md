@@ -16,7 +16,7 @@ version/help output and source inspection alone are not live compatibility.
 | Relocated scripted skill | Helpers byte-identical; 279 + 29 + 4 + 63 = 375 tests pass |
 | Native field merge | 300K Claude/Codex controls; unrelated values preserved; reapply byte-idempotent |
 | Codex 0.169.0 | Fresh native catalog lists 48 shared skills and five system skills. The original rollout verified config and an authenticated resource read |
-| Claude 2.1.325 | Fresh native catalog registers 48 canonical commands and three legacy launchers. The original rollout verified 300k and an authenticated resource read |
+| Claude 2.1.331 | Fresh native catalog registers all 48 `my:` skills and three legacy launchers. A live Skill call loaded `my:handover` and Read returned its template through the plugin link. The original rollout verified 300k on 2.1.325 |
 | Kimi Code 2.6.3 | Upgrade/doctor pass; live session deferred by user; login and watcher capacity remain prerequisites |
 | Gents 0.18.5 | 46 import/reimport, AgentContext binding and source-resource checks pass in isolated runtime |
 | Gents cleanup | Fixture server stopped; temporary identity/database removed; default runtime untouched |

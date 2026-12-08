@@ -19,11 +19,24 @@ The [Claude rule](../../.rulesync/rules/90-claude.md) is the editable source for
 Claude-only instructions. The [compaction settings](compaction.json) and
 [skill alias map](skill-aliases.json) live beside this guide.
 
-The 48 shared personal skills use canonical relative links from
-`~/.claude/skills` into `~/.agents/skills`, plus three legacy manual launchers
-that delegate to canonical content. Lource reads its evidence from its
-private data directory. Original personal implementations are retained. Keep
-plugins, synced skills and vendor-managed entries unchanged.
+## Shared skills
+
+The personal plugin lives at `~/.claude/skills/my/`. Track its
+`.claude-plugin/plugin.json` and its relative symlink `skills -> ../../../.agents/skills`
+as native dotfiles. Claude discovers the plugin on ordinary launches. Add a
+workflow under `~/.agents/skills/<name>/` and start a fresh session to use
+`/my:<name>`. The Skill tool uses `my:<name>`. Resolve companion files from
+the skill directory. Three legacy manual launchers sit beside the plugin, as
+does Claude's separately managed account sync. A direct personal link to the
+same canonical skill can suppress the plugin command.
+
+On 2026-12-08, Claude Code 2.1.331 listed all 48 plugin skills and the three
+legacy launchers from an unrelated directory. An authenticated session invoked
+`my:handover` with the Skill tool and read its template through the plugin link.
+Claude's manifest validator skips symlinked skill directories. Use
+`scripts/validate-skills --native` to check the target and the shared files.
+
+## Native settings and previous verification
 
 The existing reviewed public settings.json remains native. The compaction
 fragment sets 300000 globally and for Opus 5.5 while preserving xhigh effort
@@ -57,7 +70,5 @@ it to 17720. This observes real compaction under that window; it is not a
 controlled exact-300000 boundary or summary-quality benchmark.
 
 
-Installed-version discovery showed that using multiple links to the same skill
-did not register every canonical/legacy command name. Canonical links plus
-small manual launchers preserve both interfaces. The alias manifest is consumed
-by maintenance validation; Claude reads the actual native launcher files.
+The alias manifest is consumed by maintenance validation. Claude reads the
+native launcher files for the three historical commands.

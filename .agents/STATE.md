@@ -11,6 +11,9 @@ eight validator guard fixtures, Codex/Claude discovery and authenticated
 resource reads, native 300K controls, observed Claude compaction and legacy
 command compatibility. See [verification](docs/verification.md) for limits.
 
+Claude Code now exposes shared skills as `/my:<name>` through one local
+plugin. The three manual legacy commands retain their original names.
+
 Lource and its standup workflow are maintained with the other skills. Their
 database and historical references live in Lource's private data directory.
 Restoring dotfiles restores the workflows. Restore the data directory

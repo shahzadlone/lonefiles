@@ -47,14 +47,14 @@ unsuitable for this mixed existing profile.
 Common instructions and task workflows are portable. Native permissions,
 hooks, invocation policies and tool availability remain explicit. A common
 schema would require maintained adapters and would not make clients interpret
-settings equivalently. Native discovery and individual Claude skill links
-already satisfy skill delivery; no additional skill compiler was needed.
+settings equivalently. Native discovery and Claude's local skills plugin
+deliver the shared library without a separate skill compiler.
 
 ## Current native differences
 
 Codex has global override-file precedence and direct shared-skill discovery.
 Its compaction trigger counts used tokens. Claude supports native instruction
-files/imports and individual skill links; its compaction window includes a
+files/imports and a personal skills plugin; its compaction window includes a
 native buffer and can be overridden per model or invocation.
 [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-reference),
 [Claude settings](https://code.claude.com/docs/en/settings-reference).

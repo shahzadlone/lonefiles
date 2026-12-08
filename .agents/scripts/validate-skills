@@ -12,7 +12,7 @@ import sys
 import yaml
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--native', action='store_true', help='Also check this home\'s public Claude links')
+parser.add_argument('--native', action='store_true', help='Also check the Claude my plugin and legacy launchers')
 args = parser.parse_args()
 source = Path(__file__).resolve().parent.parent
 root = source / 'skills'
@@ -108,14 +108,21 @@ if len({aliases.get(name, name) for name in names}) != len(names):
     aliases_valid = False
 if args.native and aliases_valid:
     native = Path.home() / '.claude/skills'
-    expected = {name: name for name in names}
-    for native_name, name in expected.items():
-        path = native / native_name
-        if not path.is_symlink() or path.resolve() != root / name:
-            errors.append(f'Claude public discovery entry missing or changed: {native_name}')
-    actual = {p.name for p in native.iterdir() if p.is_symlink() and p.resolve().is_relative_to(root)} if native.is_dir() else set()
-    for extra in actual - set(expected):
-        errors.append(f'Unowned extra Claude link into public library: {extra}')
+    plugin = native / 'my'
+    manifest = plugin / '.claude-plugin/plugin.json'
+    try:
+        settings = json.loads(manifest.read_text())
+        if not isinstance(settings, dict) or settings.get('name') != 'my':
+            errors.append('Claude plugin manifest must name the plugin my')
+    except (OSError, ValueError) as error:
+        errors.append(f'Cannot read Claude my plugin manifest: {error}')
+    library = plugin / 'skills'
+    if not library.is_symlink() or library.readlink() != Path('../../../.agents/skills') or library.resolve() != root:
+        errors.append('Claude my plugin must link skills to ../../../.agents/skills')
+    if native.is_dir():
+        for path in native.iterdir():
+            if path.is_symlink() and path.resolve().is_relative_to(root):
+                errors.append(f'Extra Claude link into the public library: {path.name}')
     for canonical, native_name in aliases.items():
         directory = native / native_name
         entry = directory / 'SKILL.md'
@@ -132,4 +139,4 @@ if args.native and aliases_valid:
 if errors:
     print('\n'.join(errors), file=sys.stderr)
     raise SystemExit(1)
-print(f'{count} personal skills: metadata, dependencies, Python syntax and companion resources pass.' + (' Public Claude links match.' if args.native else ''))
+print(f'{count} personal skills: metadata, dependencies, Python syntax and companion resources pass.' + (' Claude my plugin and legacy launchers match.' if args.native else ''))

@@ -1,0 +1,251 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: task-scratch COMMAND --manifest PATH [options]
+
+Commands:
+  record KIND OWNER PATH [REASON]
+  check [LIMIT_GIB]
+  retire PATH
+  retire-all
+  list
+
+The manifest records task-owned scratch paths outside shared caches. PATH must
+be absolute. KIND is cargo-target, browser-profile, test-scratch, report, or
+other-task-owned. `check` fails when total recorded scratch exceeds LIMIT_GIB
+(default 5) or its backing filesystem has less than 20 GiB free. `retire`
+verifies that no process command names the exact path before removing it.
+USAGE
+}
+
+fail() {
+  printf 'task-scratch: %s\n' "$1" >&2
+  exit 2
+}
+
+require_manifest() {
+  [ -n "${manifest:-}" ] || fail "manifest is required"
+  case "$manifest" in
+    /*) ;;
+    *) fail "manifest must be absolute" ;;
+  esac
+}
+
+manifest_data() {
+  if [ -s "$manifest" ]; then
+    jq -e '.version == 1 and (.paths | type == "array")' "$manifest" >/dev/null ||
+      fail "invalid scratch manifest: $manifest"
+  else
+    mkdir -p -- "$(dirname -- "$manifest")"
+    printf '{"version":1,"paths":[]}\n' > "$manifest"
+  fi
+}
+
+absolute() {
+  realpath -ms -- "$1"
+}
+
+check_target() {
+  local path="$1"
+  [ "$path" = "$(realpath -m -- "$path")" ] || fail "scratch path is linked or noncanonical"
+  case "$path" in
+    /tmp/*|"$HOME"/.cache/agent-task-scratch/*) ;;
+    *) fail "task scratch must be below /tmp or ~/.cache/agent-task-scratch" ;;
+  esac
+  case "$(realpath -m -- "$manifest")" in
+    "$path"|"$path"/*) fail "the scratch path contains its manifest" ;;
+  esac
+}
+
+recorded() {
+  jq -e --arg path "$1" '.paths[] | select(.path == $path)' "$manifest" >/dev/null
+}
+
+path_busy() {
+  local path="$1" probe_status=0
+  [ -e "$path" ] || return 1
+  [ -r /proc/self/cmdline ] || fail "cannot verify live consumers without procfs"
+  command -v python3 >/dev/null || fail "python3 is required for live consumer checks"
+  # The retire command itself takes the target as an argument.
+  python3 - "$path" "$$" <<'PY' || probe_status=$?
+import os
+from pathlib import Path
+import sys
+
+root = os.fsencode(sys.argv[1])
+skip = {str(os.getpid()), sys.argv[2]}
+
+def inside(value):
+    return value == root or value.startswith(root + b"/")
+
+for proc in Path("/proc").iterdir():
+    if not proc.name.isdigit() or proc.name in skip:
+        continue
+    try:
+        args = (proc / "cmdline").read_bytes().split(b"\0")
+        if any(inside(arg) or inside(arg.partition(b"=")[2]) for arg in args):
+            sys.exit(0)
+        if any(inside(os.fsencode(os.readlink(proc / name))) for name in ("cwd", "exe")):
+            sys.exit(0)
+    except (FileNotFoundError, ProcessLookupError, PermissionError):
+        continue
+sys.exit(3)
+PY
+  case "$probe_status" in
+    0) return 0 ;;
+    3) return 1 ;;
+    *) fail "could not check scratch consumers" ;;
+  esac
+}
+
+measure() {
+  local total=0
+  while IFS= read -r path; do
+    [ -e "$path" ] || continue
+    total=$((total + $(du -sb -- "$path" | awk '{print $1}')))
+  done < <(jq -r '.paths[].path' "$manifest")
+  printf '%s\n' "$total"
+}
+
+free_bytes() {
+  local path="$1"
+  df -B1 --output=avail -- "$path" 2>/dev/null | awk 'NR == 2 {print $1}'
+}
+
+remove_entry() {
+  local target="$1"
+  check_target "$target"
+  local kind reason bytes bytes_after
+  kind="$(jq -r --arg path "$target" '.paths[] | select(.path == $path) | .kind' "$manifest")"
+  reason="$(jq -r --arg path "$target" '.paths[] | select(.path == $path) | .reason // ""' "$manifest")"
+  [ -e "$target" ] || {
+    jq --arg path "$target" '.paths |= map(select(.path != $path))' "$manifest" > "$manifest.tmp"
+    mv "$manifest.tmp" "$manifest"
+    printf 'already absent: %s\n' "$target"
+    return 0
+  }
+  if path_busy "$target"; then
+    printf 'refusing busy path: %s\n' "$target" >&2
+    return 75
+  fi
+  bytes="$(du -sb -- "$target" | awk '{print $1}')"
+  if [ "$kind" = cargo-target ]; then
+    local manifest_path="${reason#manifest=}"
+    [ -n "$manifest_path" ] && [ -f "$manifest_path" ] ||
+      fail "cargo-target entry needs reason manifest=/absolute/Cargo.toml"
+    cargo clean --manifest-path "$manifest_path" --target-dir "$target"
+  else
+    rm -rf -- "$target"
+  fi
+  [ ! -e "$target" ] || fail "cleanup did not remove exact path: $target"
+  jq --arg path "$target" '.paths |= map(select(.path != $path))' "$manifest" > "$manifest.tmp"
+  mv "$manifest.tmp" "$manifest"
+  bytes_after="$(measure)"
+  printf 'removed %s (%s bytes); recorded scratch now %s bytes\n' "$target" "$bytes" "$bytes_after"
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --manifest)
+      [ "$#" -ge 2 ] || fail "--manifest requires a path"
+      manifest="$(absolute "$2")"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    record|check|retire|retire-all|list)
+      command="$1"
+      shift
+      break
+      ;;
+    *)
+      fail "unknown option: $1"
+      ;;
+  esac
+done
+
+command -v jq >/dev/null || fail "jq is required"
+command -v cargo >/dev/null || fail "cargo is required"
+
+arguments=()
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --manifest)
+      [ "$#" -ge 2 ] || fail "--manifest requires a path"
+      manifest="$(absolute "$2")"
+      shift 2
+      ;;
+    *)
+      arguments+=("$1")
+      shift
+      ;;
+  esac
+done
+set -- "${arguments[@]}"
+
+require_manifest
+manifest_data
+
+case "$command" in
+  record)
+    [ "$#" -ge 3 ] || fail "record requires KIND OWNER PATH"
+    kind="$1"
+    owner="$2"
+    target="$(absolute "$3")"
+    reason="${4:-}"
+    case "$kind" in
+      cargo-target|browser-profile|test-scratch|report|other-task-owned) ;;
+      *) fail "unsupported scratch kind: $kind" ;;
+    esac
+    check_target "$target"
+    if recorded "$target"; then
+      jq --arg path "$target" --arg kind "$kind" --arg owner "$owner" --arg reason "$reason" \
+        '(.paths[] | select(.path == $path)) |= {path:$path,kind:$kind,owner:$owner,reason:$reason,recorded_at:(now|todate)}' \
+        "$manifest" > "$manifest.tmp"
+    else
+      jq --arg path "$target" --arg kind "$kind" --arg owner "$owner" --arg reason "$reason" \
+        '.paths += [{path:$path,kind:$kind,owner:$owner,reason:$reason,recorded_at:(now|todate)}]' \
+        "$manifest" > "$manifest.tmp"
+    fi
+    mv "$manifest.tmp" "$manifest"
+    printf 'recorded %s\n' "$target"
+    ;;
+  check)
+    limit_gib="${1:-5}"
+    limit=$((limit_gib * 1024 * 1024 * 1024))
+    bytes="$(measure)"
+    free="$(free_bytes "$manifest")"
+    printf 'recorded_scratch=%s free=%s limit=%s\n' "$bytes" "$free" "$limit"
+    [ "$free" -ge $((20 * 1024 * 1024 * 1024)) ] || {
+      printf 'backing filesystem is below 20 GiB free; retire named entries before more work\n' >&2
+      exit 75
+    }
+    [ "$bytes" -lt "$limit" ] || {
+      printf 'recorded scratch reached %s GiB; review and retire entries now\n' "$limit_gib" >&2
+      jq -r '.paths[].path' "$manifest" >&2
+      exit 75
+    }
+    ;;
+  retire)
+    [ "$#" -eq 1 ] || fail "retire requires one exact path"
+    target="$(absolute "$1")"
+    recorded "$target" || fail "path is not recorded: $target"
+    remove_entry "$target"
+    ;;
+  retire-all)
+    while IFS= read -r target; do
+      [ -n "$target" ] || continue
+      remove_entry "$target"
+    done < <(jq -r '.paths[].path' "$manifest")
+    ;;
+  list)
+    jq -r '.paths[] | [.path, .kind, .owner, .reason] | @tsv' "$manifest"
+    ;;
+  *)
+    fail "unknown command: $command"
+    ;;
+esac

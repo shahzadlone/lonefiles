@@ -32,19 +32,19 @@ flowchart LR
   R --> L[.claude/CLAUDE.md]
   A --> K[Kimi native discovery]
   S[.agents/skills] --> X[Codex and Kimi discovery]
-  S --> Y[Individual Claude links]
+  S --> Y[Claude my plugin]
 ```
 
 | Surface | Owner and delivery | Publication |
 | --- | --- | --- |
 | Common instructions | Rulesync sources to explicit regular native files | Source and reviewed output |
-| Public personal skills | Canonical directories; discovery or individual links | Sources, resources and owned links |
+| Public personal skills | Canonical directories with native discovery, imports or the Claude my plugin | Sources, resources and owned adapters |
 | Private skill data | Lource's data directory holds its database, reviewer mappings and historical records | Kept outside dotfiles |
 | Claude settings | Native file with bounded compaction merge | Existing reviewed public settings and fragment |
 | Codex settings | Native mixed/private TOML with bounded merge | Public fragment and procedure only |
 | Kimi settings and MCP | Modern native .kimi-code profile | Remain private |
 | Gents skills | Explicit import into the selected runtime database | Sources only; database remains private |
-| Vendor, synced and plugin skills | Native managers | Excluded |
+| Vendor, synced and third-party plugin skills | Native managers | Excluded |
 | Credentials, sessions, backups and logs | Private storage outside .agents | Never staged |
 
 There is no universal settings model. A text instruction does not replace a
@@ -66,7 +66,7 @@ and credential references have their own [runbook](gateway.md).
 
 Claude's compatibility launcher names are listed in
 `harnesses/claude/skill-aliases.json`. This is a maintenance manifest consumed by
-validation; Claude itself reads the canonical native links and manual compatibility
+validation; Claude itself loads the local `my` plugin and manual compatibility
 launchers. Canonical names are used
 inside portable skill workflows. Historical manager state lives only in
 `docs/provenance/skill-lock.v3.json`; no external updater owns the curated paths.

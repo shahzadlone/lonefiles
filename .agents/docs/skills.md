@@ -60,8 +60,9 @@ extensions. It requires Python 3.11+ and PyYAML.
 
 ## Discovery and provenance
 
-Codex and Kimi Code discover `.agents/skills` natively. Claude uses one relative
-directory link per public skill. Keep vendor, plugin, built-in and synced skills
+Codex and Kimi Code discover `.agents/skills` natively. Claude's personal
+`my` plugin links its `skills/` directory to the library and exposes
+`/my:<name>`. Keep vendor, third-party plugin, built-in and synced skills
 under their native managers. Lource's guides, helpers and offline tests live
 in the shared library. Its private data directory is selected by
 `LOURCE_DATA_DIR` and defaults to `~/.local/share/lource`. Restore that directory
@@ -77,7 +78,7 @@ an updater that overwrites the curated library. Retain existing license
 metadata and attribution. Unknown provenance is not permission to invent a
 license. The explicit v1 design skill remains available for callers that need
 its original direction. Exact duplicate implementations were removed from
-discovery after preserving them privately. Claude has 48 canonical links and
+discovery after preserving them privately. Claude has 48 shared plugin skills and
 three manual launchers. `defradb:bump:golang` maps to `defradb-bump-golang`,
 `lource:standup` maps to `lource-standup`, and
 `react-view-transitions` maps to `vercel-react-view-transitions`. The manifest
@@ -108,5 +109,5 @@ working discovery links are deployment artifacts, not obsolete copies.
 `find-skills` searches and fetches only into scratch project scope. Installation
 must be within the user's requested scope; review the selected source and then
 apply it as a patch. Global add/update commands do not maintain this curated
-library. A missing or changed native public link fails `--native` validation;
-private, plugin and vendor entries are outside that check's ownership.
+library. Native validation checks the `my` manifest, its library link, legacy
+launchers and extra direct links that could shadow the plugin commands.

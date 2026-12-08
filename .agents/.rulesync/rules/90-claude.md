@@ -5,9 +5,10 @@ targets: [claudecode]
 
 ## Claude Code integration
 
-Personal portable skills are discovered through individual links from
-`~/.claude/skills` to `~/.agents/skills`. Keep built-in, synced and plugin skills
-under their native managers; do not copy them into the shared library.
+Invoke shared personal skills as `my:<name>` with the Skill tool or
+`/my:<name>` at the prompt. The local `my` plugin reads `~/.agents/skills`
+through `~/.claude/skills/my/skills`. Keep canonical names in portable
+workflows. Keep account-synced and vendor skills under their native managers.
 
 The native Chrome DevTools MCP entry must retain `--isolated` so simultaneous
 sessions use independent browser profiles. Preserve that argument when editing

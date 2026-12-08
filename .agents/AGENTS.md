@@ -104,37 +104,88 @@ Choose the source by what another harness should be able to reuse.
   in their private locations. Verify native rule loading, skill discovery and
   a companion-resource read when adding a client or changing these paths.
 
+## Rust code shape (required)
+
+- Put trait bounds in a `where` clause on functions, impls, types and traits,
+  not inline in the generic parameter list.
+- Use named callback traits or `type` aliases, with meaningful lifetime names.
+- Use only `thiserror` for errors. Each crate derives its own top-level error
+  enum and defines its own `Result`; public fallible APIs return that `Result`,
+  while internal helpers may use narrower specific errors.
+- Convert dependency errors at the owning crate's public boundary. Preserve
+  typed causes and existing conversions. Do not pull a higher crate's error into
+  a lower crate, and keep required external trait signatures unchanged.
+- Do not use `anyhow`, `eyre`, or `Box<dyn Error>` in signatures. Tests return
+  `()` and assert, or return the crate's `Result`.
+
 ## Rust build cleanup (required)
 
-Build artifacts are temporary. Clean up your own Rust outputs regularly, after
-completed checkpoints and before finishing or handing off a task. Do not wait
-for the user to notice disk growth.
+Build artifacts are temporary. Keep an inventory of the build and scratch
+paths you create, their owners, and the checks that still need them. Clean
+completed outputs throughout the task and before handoff.
 
-- Before a substantial build, identify the actual target directory, including
-  `CARGO_TARGET_DIR`, Cargo config overrides, nested workspaces and worktrees.
-  Measure disk use at checkpoint boundaries. If project build caches exceed
-  5 GiB, review and remove obsolete caches before adding more; this is a review
-  threshold, not permission to delete active outputs.
-- Keep only caches needed for current work. Remove completed experiment,
-  qualification, cross-compilation and abandoned worktree build outputs. Use
-  distinct target directories when concurrent checkouts require isolation;
-  retire each directory when that checkout's validation is complete.
-- Once builds/tests and downstream consumers are finished, prefer
-  `cargo clean --manifest-path /absolute/path/Cargo.toml --target-dir /absolute/path/to/target`.
-  For a verified default workspace target, `cargo clean` is sufficient.
-  Confirm the resolved paths and ownership first; never run a broad cleanup
-  against a shared or unknown target directory.
-- Before cleaning, check for active Cargo, rustc, nextest, test and application
-  processes using those outputs, including other agents. Never interrupt them
-  or delete their files. Recheck later if the outputs are still in use.
-- Save required test reports, audit evidence and requested release binaries
-  outside the target directory before cleaning. Preserve source, uncommitted
-  changes, lockfiles, installed tools and user data. Do not clear shared Cargo
-  registry/git caches or Rust toolchains as routine project cleanup.
-- Remove your temporary Git worktrees only when clean, no longer in use and
-  their commits are retained in the intended integration branch. Never force
-  removal of a dirty worktree to recover space.
-- Keep an active cache when imminent work genuinely needs it, then clean it
-  after its last consumer finishes. Do not clean after every compile if that
-  would just force repeated rebuilds. At task completion, verify and briefly
-  report recovered space and any deliberately retained build cache.
+- Before starting a substantial build, resolve the actual target and build
+  directories. Check Cargo metadata, `--target-dir`, `CARGO_TARGET_DIR`,
+  `build.build-dir` and `CARGO_BUILD_BUILD_DIR`, including nested workspaces,
+  worktrees and tool wrappers. Include Dylint targets, alternate profiles,
+  cross-compilation targets and test scratch. Use a dedicated target for each
+  concurrently used checkout. Record paths and measurements outside the targets.
+- Measure allocated space with `du -xsh` and filesystem headroom with `df -h`.
+  On WSL also check the Windows volume holding the distro's VHDX (usually
+  `/mnt/c`). Linux free space and Windows free space are separate budgets.
+  Estimate the next build's growth and reserve at least 20 GiB on each known
+  backing volume after that growth. If headroom is insufficient, reclaim idle
+  task outputs or use a smaller check. Defer the large build if it still will
+  not fit. Do not change VM disk settings or stop the distro for cleanup.
+- On a memory-constrained or shared machine, run one heavy build, test, model
+  checker or benchmark job at a time. Start Cargo with at most two compile
+  jobs and no incremental compilation for broad validation, and choose the
+  lightest profile that verifies the change. Reduce test concurrency when
+  tests launch subprocesses or databases. Check available RAM and swap before
+  starting and while the job runs. If available RAM falls below 2 GiB or swap
+  grows quickly, defer other heavy jobs and reduce concurrency for the next run.
+- Measure again at each completed check and periodically during long builds
+  (about every five minutes). When the combined task caches exceed 5 GiB,
+  account for the growth and retire obsolete profiles, fixtures and targets
+  before starting more compilation. The threshold triggers review. Keep a
+  larger cache only for a named imminent consumer and clean it after that use.
+- Check for active consumers using exact target arguments, environment and
+  open files or executables. Include Cargo, rustc, nextest, test subprocesses
+  and other agents. Never interrupt active consumers or remove their files.
+  Save test results, audit evidence and requested binaries outside the target.
+- Prefer `cargo clean --manifest-path /absolute/path/Cargo.toml --target-dir
+  /absolute/path/to/target` after verifying ownership and the resolved path.
+  For a verified default workspace target, `cargo clean` is sufficient. If a
+  wrapper created a target without Cargo's cache marker, inspect its contents
+  and remove only the exact, verified task-owned directory once it is idle.
+  Preserve source, lockfiles, tools, shared Cargo registries and Git caches,
+  Rust toolchains and user data. Never delete by a broad name glob.
+- Remove temporary worktrees only when clean, idle and their commits are
+  retained. At handoff, verify reclaimed bytes, explain any retained caches,
+  and on WSL report host free space separately. Freeing blocks inside WSL
+  may require separate offline maintenance to reduce the VHDX on Windows.
+
+## Task scratch lifecycle (required)
+
+Every task-owned scratch path is disposable. Record it in the task manifest
+with `~/.agents/scripts/task-scratch record ... --manifest /tmp/task-scratch/
+<task>.json` before growing it: Cargo targets are `cargo-target` with a
+`manifest=/absolute/Cargo.toml` reason; browser profiles, test scratch,
+reports, screenshots and diagnostics use their matching kinds. Use only `/tmp`
+or `~/.cache/agent-task-scratch`; never record user data, shared caches,
+source trees or credential-bearing state.
+
+- Run `task-scratch check --manifest ...` before a substantial build and after
+  every completed check. The default 5 GiB total and 20 GiB filesystem-free
+  thresholds trigger retirement, not more accumulation. If a larger cache is
+  required, name its imminent consumer, keep it only through that use, then
+  retire it immediately.
+- After each check, retire outputs that no longer serve the next check. On
+  interruption or handoff, run `retire-all` unless a named consumer still needs
+  the cache. `retire` removes only an exact recorded path after checking for
+  active command-line consumers; never interrupt a live job or use a broad
+  deletion pattern.
+- Keep logs, reports and evidence the user requested outside the scratch path.
+  At handoff, report recorded bytes, reclaimed bytes and any intentionally
+  retained cache plus the check that still needs it. On WSL, report Linux and
+  Windows free space separately; compacting the VHDX is an owner action.

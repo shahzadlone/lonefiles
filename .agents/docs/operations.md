@@ -23,7 +23,9 @@ both scopes, checks the pinned version, refuses linked instruction outputs and
 unexpected operations, and never stages files or starts a watcher. Apply in an
 exclusive maintenance window. Multi-file generation is not atomic.
 
-Claude uses relative per-skill links committed separately from their targets.
+For Claude, restore `~/.claude/skills/my/.claude-plugin/plugin.json` and the
+`~/.claude/skills/my/skills` symlink with the canonical skill sources.
+Run `scripts/validate-skills --native` and check `/my:handover` in a fresh session.
 Codex and Kimi discover public skills directly. Restart sessions after changing
 discovery. Do not assume existing threads reloaded native instructions/settings. Never replace a whole client directory with a common link.
 

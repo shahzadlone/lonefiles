@@ -1,6 +1,7 @@
 .lonefiles
 
 **/.claude/settings.local.json
+/.agents/**/__pycache__/
 
 # The store is ignored as a directory. Git restores its already-tracked .keep.
 /.lonevault/*
