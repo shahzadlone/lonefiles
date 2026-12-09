@@ -1,6 +1,6 @@
 # Lonevault backup and recovery
 
-Use this procedure before the first production migration, when a recipient or device changes, and when restoring onto another machine. Keep the actual backup destinations, recipient fingerprints and private inventory in your own recovery records. This document is public.
+Use this procedure before the first production migration, when a recipient or device changes, and when restoring onto another machine. Keep the actual backup destinations, recipient fingerprints and private inventory in your own recovery records. This document is public. Document the machine credential workflow here. Omit personal account inventories and private backup locations.
 
 ## What to keep
 
@@ -45,6 +45,36 @@ read -r -p 'Public GPG primary fingerprint: ' recipient
 ```
 
 Use a harmless single-line test value for `recovery/check`. Record its expected value independently. After a successful restore drill, insert real credentials through the same audited `add` operation and the native `pass insert` hidden prompt. Keep values out of command arguments and chat. Rotate a key previously shared in chat at its issuer. Migrate one consumer at a time, verify its identity and a successful audited lookup, and keep the prior working route available during verification.
+
+## Choosing or importing a GPG key
+
+The GPG key pair belongs to the store. The public part lets pass encrypt entries. The secret encryption subkey unlocks entries when GnuPG decrypts them. A provider API token is one replaceable value inside the store. Rotating that token normally leaves the GPG key pair and fingerprint unchanged. An ordinary data snapshot captures the new ciphertext. Refresh the independent key backup when the key material or its protection changes.
+
+For a new local software key on a modern machine, choose ECC with signing and encryption in `gpg --full-generate-key`, then Curve 25519 when offered. This typically yields an Ed25519 primary and a cv25519 encryption subkey. Look for `[E]` on the secret subkey listing. A two-year expiration is a reasonable starting choice if you schedule a renewal reminder. Expiry limits future encryption and certification. An intact expired private key can still decrypt its old ciphertext. Keep the primary secret key recoverable so you can renew the key or issue another subkey.
+
+For explicit roles, these interactive commands work with the GnuPG 2.4.5 tested here. Use a local label and the full primary fingerprint from the listing. GnuPG opens pinentry for passphrase entry when needed.
+
+```bash
+gpg --quick-generate-key 'Lonevault' ed25519 cert 2y
+gpg --list-secret-keys --with-subkey-fingerprint 'Lonevault'
+# Substitute the full public primary fingerprint in the next command.
+gpg --quick-add-key PRIMARY_FINGERPRINT cv25519 encr 2y
+gpg --list-secret-keys --with-subkey-fingerprint 'Lonevault'
+```
+
+A certification-only primary authorizes its subkeys. A signing-capable primary can also sign ordinary data. This vault needs encryption and can use either primary configuration. RSA with an encryption subkey is an alternative when older software or hardware requires it. A hardware-held decryption subkey requires a compatible device and a planned recovery recipient or protected offline original. An offline primary reduces exposure of certification authority but adds key maintenance and recovery steps. A signing-only key alone cannot encrypt the store. Symmetric file encryption uses another storage workflow.
+
+For an **existing key**, import the protected secret-key export directly from your trusted medium with `gpg --import "/path/on/private-medium/recipient-secret.asc"`. Compare its full primary and encryption subkey fingerprints with an independent record. Confirm the private encryption subkey is usable; a public export can encrypt but cannot restore reads, and a card stub needs its card. Perform the clean read-and-write drill below. Pinentry is the GnuPG dialog or terminal UI that asks for a private key's passphrase. The passphrase protects the stored software secret key against someone obtaining the key file. Enter a long, unique passphrase there. A blank passphrase makes possession of a usable private key file sufficient for decryption. The GPG agent caches an unlock for the configured interval.
+
+## Snapshot destination, cadence and retention
+
+Keep the live store at `~/.lonevault/store/`. Choose a dedicated `lonevault/snapshots/` directory on an **independently encrypted, mounted backup volume**. Example paths are `/mnt/backup/lonevault/snapshots/` on Linux, `/mnt/e/lonevault/snapshots/` on WSL when E: is your unlocked encrypted external drive, and `/Volumes/Backup/lonevault/snapshots/` on macOS. Check the mount and volume identity before writing. On WSL a directory elsewhere in the same distro still shares the distro disk. Give each snapshot a unique UTC timestamp and keep its archive and checksum together. Keep the protected GPG key backup on a separate medium.
+
+**Proposed policy (manual today).** Take a full snapshot after initialization, each successful credential or recipient change, and before a migration affecting multiple entries. During routine use skip unchanged days. If automation is added, take a daily catch-up snapshot only when the store differs from the last verified backup. Keep the last 7 snapshots, the newest snapshot in each of the last 4 completed weeks with changes, and the newest in each of the last 3 completed months with changes. Use calendar windows; an empty week or month contributes no snapshot. One snapshot may fill several slots. That is at most 14 distinct snapshots per destination after pruning. Keep the last known-good snapshot when offline and prune only after a successful replacement backup and verification. A second offline destination has its own retention. No scheduler or pruning is installed.
+
+With GNU tar in a synthetic test using short names, one recipient, and an encrypted 64-byte value per entry, 10 entries occupied 20 KiB per full archive, 100 occupied 110 KiB and 1,000 occupied about 0.99 MiB. Fourteen 100-entry archives total about 1.5 MiB per destination, before checksums and filesystem overhead. Attachments, long paths, additional recipients, and other backup payloads increase the cost. After the first real snapshot, measure its byte length with `wc -c < "$snapshot/store.tar"`. Compare that with allocated directory space using `du -sh "$snapshot"`.
+
+**First rotation rehearsal.** After the key setup, seed an innocuous test entry with value A, take snapshot A, update the same entry to a distinct harmless B, and take snapshot B. Restore each into its own fresh profile and verify the expected value through the helper. Confirm both use the same GPG recipient. Then, if a live test is wanted, issue a replacement provider token privately, validate it at the issuer, switch the consumer, take a snapshot, and revoke the old token after successful cutover. An old snapshot can recover old bytes; only the issuer determines whether that token still works.
 
 ## Back up the store and its decryption key
 
@@ -100,4 +130,4 @@ read -r -p 'Expected harmless restore check: ' expected
 
 **After a cold start.** From your private terminal, set the session metadata as above and run the audited `lookup` for `recovery/check` with stdout redirected to `/dev/null`. Enter the GPG passphrase in pinentry, then retry the consumer. The normal cache expires at 30 minutes idle or 8 hours maximum. Check which pinentry opens from the actual launcher on each machine. An always-on job needs its own scoped service credential and cold-start test.
 
-See the [vault rules](AGENTS.md), [design and tradeoffs](../.agents/docs/lonevault.md), [gateway migration](../.agents/docs/gateway.md), [pass documentation](https://www.passwordstore.org/) and [GnuPG key management](https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html).
+See the [vault rules](AGENTS.md), [design and tradeoffs](../.agents/docs/lonevault.md), [gateway migration](../.agents/docs/gateway.md), [pass documentation](https://www.passwordstore.org/) and [GnuPG key management](https://www.gnupg.org/documentation/manuals/gnupg/OpenPGP-Key-Management.html).
