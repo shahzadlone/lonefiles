@@ -337,6 +337,19 @@ oc-logs() {
 }
 # -------------------- }}}
 
-# -----[ Claude Code ]----- {{{
+# -----[ Harness Aliases ]----- {{{
 alias claude-yolo='claude --permission-mode bypassPermissions'
+alias claude-yoloc='claude --permission-mode bypassPermissions --continue'
+
+alias codex-yolo='codex --ask-for-approval never --sandbox danger-full-access'
+alias codex-yoloc='codex --ask-for-approval never --sandbox danger-full-access resume --last'
+
+alias pi-yolo='pi -a'
+alias pi-yoloc='pi -a --continue'
+
+alias pi-bolt-yolo='pi-bolt -a'
+alias pi-bolt-yoloc='pi-bolt -a --continue'
+
+alias omp-yolo='omp --auto-approve'
+alias omp-yoloc='omp --auto-approve --continue'
 # -------------------- }}}
