@@ -112,10 +112,14 @@ def lookup(entry, consumer, purpose, *, harness=None, model=None):
                 checked_owner(os.fstat(stream.fileno()), stat.S_ISREG)
                 value = stream.read().strip()
         else:
-            # Keep pre-existing password-store selection until the vault is initialized.
-            env = os.environ.copy()
-            if (ROOT / 'store/.gpg-id').is_file():
-                env.setdefault('PASSWORD_STORE_DIR', str(ROOT / 'store'))
+            store = ROOT / 'store'
+            recipient = store / '.gpg-id'
+            ciphertext = store / (entry + '.gpg')
+            if not recipient.is_file() or recipient.resolve() != recipient:
+                raise ValueError('Initialize the Lonevault password store first')
+            if not ciphertext.is_file() or ciphertext.resolve() != ciphertext:
+                raise ValueError('Expected a regular encrypted entry in Lonevault')
+            env = dict(os.environ, PASSWORD_STORE_DIR=str(store))
             result = subprocess.run(['pass', 'show', entry], env=env, stdout=subprocess.PIPE,
                                     stderr=subprocess.DEVNULL, check=True)
             value = result.stdout.partition(b'\n')[0].removesuffix(b'\r')

@@ -117,10 +117,9 @@ using the four variables in the vault instructions. Missing identities are
 recorded as `unknown`. Pi and Pi-Bolt share a provider file. On Linux the
 helper uses the running executable to distinguish them when available.
 
-For an encrypted `pass` store, use `~/.lonevault/store/`. When it has an
-initialized `.gpg-id`, the helper uses it unless the operator explicitly sets
-`PASSWORD_STORE_DIR`. Until then it honors the normal `pass` store selection.
-Set the same directory for manual `pass` administration and use the vault
+Named lookups require an initialized `~/.lonevault/store/` and a regular
+encrypted entry there. The helper pins `PASSWORD_STORE_DIR` for the child.
+Set that directory for manual `pass` administration and use the vault
 helper to wrap agent operations. Give each credential an entry, for example `ai/gateway/inference`
 and `discord/bots/<role>`. Keep a private inventory of entry name, consumer,
 issuer and rotation procedure. The gateway launcher already accepts a

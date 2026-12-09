@@ -38,8 +38,8 @@ operation or its Python function. A lookup gets its own private JSON line in
 `visit.log` before the backend read. The record contains UTC time, purpose,
 action, consumer and entry when applicable, harness, model, rough session
 description and project path. A second line with the same ID records success
-or failure. An unmatched begin can indicate interruption. Cached key use
-does not read the vault. To count lookups, count begin records whose action
+or failure. An unmatched begin can indicate interruption. Each managed lookup is logged even when GPG uses its unlock cache.
+Reusing a token already held by the consuming application requires no new lookup. To count lookups, count begin records whose action
 is `runtime_lookup`. This is cooperative logging under the user's account.
 Use a nonsensitive test credential to qualify each new consumer.
 
