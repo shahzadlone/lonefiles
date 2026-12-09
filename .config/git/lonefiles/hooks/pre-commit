@@ -4,10 +4,18 @@ import subprocess
 import sys
 
 empty_blob = subprocess.check_output(["git", "hash-object", "--stdin"], input=b"").strip()
-for directory in (".lonevault/store", ".lonevault/snapshots"):
+for directory in (".lonevault/store", ".lonevault/snapshots", ".lonevault/revocations"):
     entries = subprocess.check_output([
         "git", "ls-files", "--stage", "--full-name", "-z", "--", f":(top,literal){directory}"
     ])
     marker = f" 0\t{directory}/.keep\0".encode()
     if entries and entries != b"100644 " + empty_blob + marker:
         sys.exit(f"Commit blocked. Only an empty regular {directory}/.keep may be tracked here.")
+
+link = ".gnupg/openpgp-revocs.d"
+linked_entries = subprocess.check_output([
+    "git", "ls-files", "--stage", "--full-name", "-z", "--", f":(top,literal){link}"
+])
+target_blob = subprocess.check_output(["git", "hash-object", "--stdin"], input=b"../.lonevault/revocations").strip()
+if linked_entries and linked_entries != b"120000 " + target_blob + f" 0\t{link}\0".encode():
+    sys.exit(f"Commit blocked. Only the Lonevault directory symlink may be tracked at {link}.")

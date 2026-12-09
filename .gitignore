@@ -3,13 +3,13 @@
 **/.claude/settings.local.json
 /.agents/**/__pycache__/
 
-# The store is ignored as a directory. Git restores its already-tracked .keep.
+# Private vault directories stay ignored. Git restores their tracked empty markers.
 /.lonevault/*
 !/.lonevault/.keep
 !/.lonevault/AGENTS.md
 !/.lonevault/RECOVERY.md
 !/.lonevault/README.md
 
-# Only the public cache policy belongs in dotfiles.
+# GnuPG contents stay private. Git tracks the public cache policy and the native revocations symlink.
 /.gnupg/*
 !/.gnupg/gpg-agent.conf

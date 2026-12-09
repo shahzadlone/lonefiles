@@ -103,7 +103,7 @@ service identities, backups, SSH and Herdr workspaces.
 
 In `~/.lonevault/`, the dotfiles track the public
 [instructions](../../.lonevault/AGENTS.md), [recovery guide](../../.lonevault/RECOVERY.md) and the empty markers
-`.keep`, `store/.keep` and `snapshots/.keep`. Managed gateway and MCP lookups go through the
+`.keep`, `store/.keep`, `snapshots/.keep` and `revocations/.keep`. Managed gateway and MCP lookups go through the
 [audit helper](../scripts/lonevault.py). Each actual read writes a begin record
 and a correlated result to private `visit.log`, including failed reads.
 Reuse of a previously retrieved token does not perform a lookup. Start new

@@ -1,13 +1,14 @@
 # Lonevault
 
 Keep secrets out of Git, update each credential once, and test recovery on a
-second machine. The bare home dotfiles repo tracks this guide, the [illustrated FAQ](README.md), the [backup and recovery runbook](RECOVERY.md) and three
-empty markers: `.keep`, `store/.keep` and `snapshots/.keep`. Use explicit paths with `lit`. Keep
+second machine. The bare home dotfiles repo tracks this guide, the [illustrated FAQ](README.md), the [backup and recovery runbook](RECOVERY.md) and four
+empty markers: `.keep`, `store/.keep`, `snapshots/.keep` and `revocations/.keep`. Use explicit paths with `lit`. Keep
 `visit.log`, credentials, private routes, backups and all other files out of Git.
 
-Git ignores the `store/` and `snapshots/` directories. Their tracked markers
-restore both directories on checkout. The `lit` pre-commit hook permits only
+Git ignores the `store/`, `snapshots/` and `revocations/` directories. Their tracked markers
+restore these directories on checkout. The `lit` pre-commit hook permits only
 an empty regular, non-executable `.keep` in each directory.
+The tracked relative symlink at `~/.gnupg/openpgp-revocs.d` directs certificates for every primary key created in this GnuPG home into `~/.lonevault/revocations/`. Use the vault audit helper for access through either path.
 Restoring the tracked Git configuration and hook enables the same check on
 a new machine with the bare repo at `~/.lonefiles`.
 

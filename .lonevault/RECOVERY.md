@@ -8,7 +8,7 @@ Use this procedure before the first production migration, when a recipient or de
 
 | Where | Contents |
 | --- | --- |
-| Bare dotfiles (`lit`) | Public rules, this guide, all three empty markers, resolver code, public consumer references and the two GPG cache settings. A checkout restores the layout. |
+| Bare dotfiles (`lit`) | Public rules, this guide, all four empty markers, resolver code, public consumer references and the two GPG cache settings. A checkout restores the layout. |
 | Private pass store | One entry per independently issued machine token. Store the bare value on the first line. The inference key uses `ai/gateway/inference`. Discord bots use `discord/bots/<role>`. The Discord adapter adds the single required `Bot ` prefix. OpenClaw uses `openclaw/gateway/token` and, if configured, `ai/providers/moonshot/api-key`. A Kimi subscription login is separate from such an API key. |
 | Encrypted data backup | The complete `~/.lonevault/store/` tree, including all hidden and nested `.gpg-id` recipient files and any signatures. Also back up the private route and inventory of issuers, consumers and rotation steps in encrypted storage. Include separately encrypted documents if used. Entry names and routing metadata can be sensitive. Decide separately whether to retain private audit logs. |
 | Independent recovery kit | A usable, passphrase-protected private GPG encryption key, or a separately held recovery private key whose public key was included as a recipient of every relevant entry. Keep the public key and verified fingerprint for identification, plus a protected revocation certificate. Keep unlock material separately from the key backup. |
@@ -18,7 +18,7 @@ Use this procedure before the first production migration, when a recipient or de
 
 1. Local store snapshots are automatic. Choose a separate protected location for the private key backup and, when ready, an independent destination for copies of completed snapshots. An encrypted removable drive kept offline is one option. Verify you can unlock the destination independently of Lonevault.
 2. Import your existing private GPG encryption key from trusted media or run `gpg --full-generate-key`. Choose a key with an encryption subkey and a strong passphrase. Use `gpg --list-secret-keys --with-subkey-fingerprint` locally to find the primary fingerprint and check for a usable encryption subkey marked `[E]`. Keep private keys and passphrases in your terminal or pinentry. The public fingerprint is enough to initialize the store.
-3. On a fresh machine, set a private umask before checking out the vault markers. Ensure the vault root, store, snapshots and GnuPG directories are owned by you and mode 0700. Git does not restore directory permissions. On a personal clean account, pre-create private directories before checkout with `install -d -m 700 "$HOME/.gnupg" "$HOME/.lonevault" "$HOME/.lonevault/store" "$HOME/.lonevault/snapshots"`. If the checkout has already been performed, confirm these paths are real directories you own and correct their modes. Set up the audit helper and read the vault rules before other vault operations.
+3. On a fresh machine, set a private umask before checking out the vault markers. Ensure the vault root, store, snapshots, revocations and GnuPG directories are owned by you and mode 0700. Git does not restore directory permissions. On a personal clean account, pre-create private directories before checkout with `install -d -m 700 "$HOME/.gnupg" "$HOME/.lonevault" "$HOME/.lonevault/store" "$HOME/.lonevault/snapshots" "$HOME/.lonevault/revocations"`. If the checkout has already been performed, confirm these paths are real directories you own and correct their modes. Set up the audit helper and read the vault rules before other vault operations.
 4. Initialize only the new, empty store. On an existing store, `pass init` can change recipients and re-encrypt entries. Use the restore procedure below for an existing backup.
 
 Run the examples below in a private Bash terminal, including on macOS. For an agent-run operation, supply that agent's actual harness, model, short session description and originating project instead. The fingerprint prompt takes a public identifier.
@@ -119,7 +119,19 @@ mkdir -m 700 -- "$key_backup" &&
   gpg --armor --output "$key_backup/recipient-secret.asc" --export-secret-keys "$recipient"
 ```
 
-A hardware key or a GPG stub may have no exportable private decryption material. Use a separately enrolled recovery recipient or the original protected offline key in that case. A public key, revocation certificate or stub cannot decrypt the store. Only a clean restore proves the backup works. GnuPG normally creates the primary key's revocation certificate in `~/.gnupg/openpgp-revocs.d/`. Save it separately on protected media. For signed recipient lists, retain the public verification key and trusted signer fingerprint policy. Arrange recovery of the signing capability for future policy changes. Keep older decryption keys for retained snapshots, and refresh exports when subkeys or expiration dates change. Keep a second independent store snapshot for data that cannot be reissued.
+A hardware key or a GPG stub may have no exportable private decryption material. Use a separately enrolled recovery recipient or the original protected offline key in that case. A public key, revocation certificate or stub cannot decrypt the store. Only a clean restore proves the backup works. GnuPG writes revocation certificates through the tracked native directory symlink described below. For signed recipient lists, retain the public verification key and trusted signer fingerprint policy. Arrange recovery of the signing capability for future policy changes. Keep older decryption keys for retained snapshots, and refresh exports when subkeys or expiration dates change. Keep a second independent store snapshot for data that cannot be reissued.
+
+## Revocation certificates
+
+The default GnuPG home uses the relative symlink `~/.gnupg/openpgp-revocs.d -> ../.lonevault/revocations`. It applies to every new primary key generated in this GnuPG home. A different GnuPG home has its own directory. The bare dotfiles track the link and the empty `~/.lonevault/revocations/.keep` marker. Real certificates remain private. Their holder can announce the matching key's revocation.
+
+On a clean machine restore the dotfiles with a private umask before generating keys, and ensure `~/.lonevault/revocations/` is owned by you and mode 0700. On an existing machine preserve any native certificate files first. Compare and reconcile duplicates before installing the directory link. Never replace an existing directory by force.
+
+GnuPG creates the file through the native path. Agents generating a primary key must first read the vault rules, set the required audit metadata and wrap the GPG invocation in the helper's `add` action. A direct GnuPG invocation can write through the link without creating a Lonevault lookup record.
+
+On the WSL host, a test generated a disposable primary key in an isolated GPG home and routed its certificate through the live native directory link. Both paths identified the same file, Git ignored it, and removal of the dummy left the existing files unchanged.
+
+Include the contents of the revocation directory in your protected offline recovery kit. The pass-store snapshot covers only `store/`. Keep the revocation copy accessible if the GPG decryption key or its passphrase is lost. On recovery put private certificates back into the owner-only target from the trusted backup. Copying certificates there does not revoke a key.
 
 ## Restore drill and new-machine recovery
 

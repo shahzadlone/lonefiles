@@ -39,7 +39,7 @@ Look for `sec` with `[C]` (certify) and `ssb` with `[E]` (encrypt). Verify both 
 
 **What extra protection does separation buy?** You can keep the private primary key offline and give the workstation just the private encryption subkey. A compromised workstation could then expose its entries while the offline certification authority remains protected. If you keep both private halves together, a usable copy of the whole export grants both capabilities. Backing them up together is the simpler starting point.
 
-**Must I rotate a subkey? What does "never" mean?** Neither key has scheduled expiry in this setup. You can keep using both, add a subkey later, or revoke a compromised key. Save the revocation certificate during setup. A fixed expiry creates a renewal deadline; it does not make old ciphertext unreadable to someone holding its matching private key. Hardware-held keys add a physical access requirement and need an enrolled recovery recipient or recoverable offline original. [Key choices and tradeoffs](RECOVERY.md#choosing-or-importing-a-gpg-key)
+**Must I rotate a subkey? What does "never" mean?** Neither key has scheduled expiry in this setup. You can keep using both, add a subkey later, or revoke a compromised key. GnuPG saves revocation certificates through the tracked directory link into `~/.lonevault/revocations/`. Copy them to protected offline media. A fixed expiry creates a renewal deadline; it does not make old ciphertext unreadable to someone holding its matching private key. Hardware-held keys add a physical access requirement and need an enrolled recovery recipient or recoverable offline original. [Key choices and tradeoffs](RECOVERY.md#choosing-or-importing-a-gpg-key)
 
 ## What changes when?
 
@@ -64,8 +64,8 @@ Look for `sec` with `[C]` (certify) and `ssb` with `[E]` (encrypt). Verify both 
 
 | Keep | Where or how | Purpose |
 | --- | --- | --- |
-| Public README, rules, runbook and the three empty `.keep` markers | Track with `lit`. Public diagrams live under `assets/lonevault/` in the dotfiles repo. | Restore the layout and procedures. |
-| Complete store snapshots, including recipient lists | Automatically under `~/.lonevault/snapshots/`. Copy selected completed timestamp directories to an independent, protected machine or medium. | Recover entry contents and store policy. The tar contains ciphertext; names and directory structure remain visible. |
+| Public README, rules, runbook and the four empty `.keep` markers | Track with `lit`. Public diagrams live under `assets/lonevault/` in the dotfiles repo. | Restore the layout and procedures. |
+| Complete store snapshots, including recipient lists | Automatically under `~/.lonevault/snapshots/`. Copy selected completed timestamp directories to an independent, protected machine or medium. | Recover entry contents and store policy. Back up the sibling revocation directory separately. The tar contains ciphertext; names and directory structure remain visible. |
 | Protected secret-key export, public certificate, verified fingerprints and revocation certificate | Keep in an independently recoverable private key backup. Keep the passphrase recoverable separately. | Recover the key pairs, identify them, or revoke the certificate. |
 | Private routes and any credentials still using a file-backed adapter | Back up separately through a protected process. SSH stays in its native location or hardware signer. | Restore state outside the pass store. |
 
