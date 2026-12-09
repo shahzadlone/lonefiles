@@ -229,7 +229,7 @@ def main():
         p.error('This action accepts no arguments')
     if args.action == 'rotate-key':
         if 'pass_entry' in config:
-            raise GatewayError('Rotate this credential with pass insert, then run sync.')
+            raise GatewayError('Rotate this pass entry through lonevault.py modify --purpose "Rotate gateway key" -- pass insert ENTRY, then run sync.')
         if not sys.stdin.isatty():
             raise GatewayError('Rotate from an interactive terminal so the key stays out of shell history.')
         key = getpass.getpass('New gateway key: ')
@@ -239,7 +239,7 @@ def main():
         if status != 200 or {x['id'] for x in catalog.get('data', [])} != {model}:
             raise GatewayError('New key did not confirm the configured single-model route; previous key retained.')
         with visit('modify', 'Rotate verified gateway credential', consumer='gateway-model',
-                   entry='ai/gateway/inference'):
+                   entry='ai/gateway/inference', writes_store=False):
             replace(PRIVATE / 'key', (key + '\n').encode())
         print('Private key updated. Run gateway-model sync.')
         return

@@ -42,6 +42,11 @@ or failure. An unmatched begin can indicate interruption. Each managed lookup is
 Reusing a token already held by the consuming application requires no new lookup. To count lookups, count begin records whose action
 is `runtime_lookup`. This is cooperative logging under the user's account.
 Use a nonsensitive test credential to qualify each new consumer.
+Use the managed add, modify, delete or restore actions for store mutations.
+They serialize writers and capture changed encrypted store contents under
+`~/.lonevault/snapshots/`. Run bulk changes under one outer write action,
+or use an integrated writer that already snapshots. Read and lookup actions
+are read-only. Copy completed snapshots off the device independently.
 
 ## Credential storage and recovery
 

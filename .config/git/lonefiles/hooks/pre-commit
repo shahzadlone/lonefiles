@@ -11,3 +11,8 @@ if entries:
     marker = b"100644 " + empty_blob + b" 0\t.lonevault/store/.keep\0"
     if entries != marker:
         sys.exit("Commit blocked. Only an empty regular .lonevault/store/.keep may be tracked in the vault store.")
+
+if subprocess.check_output([
+    "git", "ls-files", "-z", "--", ":(top,literal).lonevault/snapshots"
+]):
+    sys.exit("Commit blocked. Local Lonevault snapshots belong outside dotfiles.")

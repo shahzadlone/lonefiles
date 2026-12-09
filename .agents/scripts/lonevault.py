@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -B
 """Record a vault operation or resolve one configured credential for a consumer."""
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import fcntl
 import json
@@ -12,6 +12,12 @@ import stat
 import subprocess
 import sys
 import uuid
+
+# Under Python safe-path mode, trust only this installed script directory for its sibling.
+if __name__ == '__main__' and getattr(sys.flags, 'safe_path', False):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lonevault_snapshots import SnapshotError, store_change
 
 
 ROOT = Path.home() / '.lonevault'
@@ -54,7 +60,7 @@ def append(log, fields):
 
 
 @contextmanager
-def visit(action, purpose, *, consumer=None, entry=None, harness=None, model=None):
+def visit(action, purpose, *, consumer=None, entry=None, harness=None, model=None, writes_store=True):
     # Persist the intent before allowing the credential read or wrapped action.
     ROOT.mkdir(mode=0o700, exist_ok=True)
     directory = os.open(ROOT, os.O_RDONLY | os.O_NOFOLLOW | os.O_DIRECTORY)
@@ -91,7 +97,13 @@ def visit(action, purpose, *, consumer=None, entry=None, harness=None, model=Non
         append(log, fields)
         result = 'failed'
         try:
-            yield
+            def record(stamp, phase):
+                append(log, {'id': op, 'event': 'snapshot', 'snapshot': stamp, 'phase': phase})
+            guard = nullcontext()
+            if writes_store and action in ('add', 'modify', 'delete', 'restore', 'snapshot', 'backup'):
+                guard = store_change(ROOT, action, record)
+            with guard:
+                yield
             result = 'ok'
         finally:
             append(log, {'id': op, 'event': 'result', 'result': result})
@@ -133,7 +145,7 @@ def main(argv):
     split = argv.index('--') if '--' in argv else len(argv)
     command = argv[split + 1:]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=(*ACTIONS, 'lookup'))
+    parser.add_argument('action', choices=(*ACTIONS, 'lookup', 'snapshot'))
     parser.add_argument('--purpose', required=True)
     parser.add_argument('--consumer')
     parser.add_argument('--harness')
@@ -150,10 +162,20 @@ def main(argv):
         value = lookup(args.entry, args.consumer, args.purpose, harness=args.harness, model=args.model)
         sys.stdout.buffer.write(value + b'\n')
         return
+    if args.action == 'snapshot':
+        if command or args.entry or args.gateway_file:
+            parser.error('The snapshot action takes no command or credential source')
+        with visit('snapshot', args.purpose, consumer=args.consumer, harness=args.harness, model=args.model):
+            if not (ROOT / 'store/.gpg-id').is_file():
+                raise ValueError('Initialize the store before requesting a snapshot')
+        return
     if args.entry or args.gateway_file or not command:
         parser.error('Supply the operation as -- program [arguments]')
     with visit(args.action, args.purpose, consumer=args.consumer, harness=args.harness, model=args.model):
-        subprocess.run(command, check=True)
+        env = os.environ.copy()
+        if args.action in ('add', 'modify', 'delete', 'restore'):
+            env['PASSWORD_STORE_DIR'] = str(ROOT / 'store')
+        subprocess.run(command, check=True, env=env)
 
 
 if __name__ == '__main__':
@@ -161,5 +183,7 @@ if __name__ == '__main__':
         main(sys.argv[1:])
     except subprocess.CalledProcessError as exc:
         sys.exit(exc.returncode if exc.returncode > 0 else 128 - exc.returncode)
+    except SnapshotError as exc:
+        sys.exit(str(exc))
     except (ValueError, OSError) as exc:
         sys.exit(f'Vault operation failed ({type(exc).__name__}). Check permissions, storage and audit access.')

@@ -14,7 +14,7 @@ Use this procedure before the first production migration, when a recipient or de
 
 ## First setup in a private terminal
 
-1. Choose an independently recoverable encrypted destination for versioned store snapshots, and a separate protected location for the key backup. An encrypted removable drive kept offline is one option. Verify you can unlock the destination independently of Lonevault.
+1. Local store snapshots are automatic. Choose a separate protected location for the private key backup and, when ready, an independent destination for copies of completed snapshots. An encrypted removable drive kept offline is one option. Verify you can unlock the destination independently of Lonevault.
 2. Import your existing private GPG encryption key from trusted media or run `gpg --full-generate-key`. Choose a key with an encryption subkey and a strong passphrase. Use `gpg --list-secret-keys --with-subkey-fingerprint` locally to find the primary fingerprint and check for a usable encryption subkey marked `[E]`. Keep private keys and passphrases in your terminal or pinentry. The public fingerprint is enough to initialize the store.
 3. On a fresh machine, set a private umask before checking out the vault markers. Ensure the vault root, store and GnuPG directory are owned by you and mode 0700. Git does not restore directory permissions. On a personal clean account, pre-create private directories before checkout with `install -d -m 700 "$HOME/.gnupg" "$HOME/.lonevault" "$HOME/.lonevault/store"`. If the checkout has already been performed, confirm these paths are real directories you own and correct their modes. Set up the audit helper and read the vault rules before other vault operations.
 4. Initialize only the new, empty store. On an existing store, `pass init` can change recipients and re-encrypt entries. Use the restore procedure below for an existing backup.
@@ -50,15 +50,15 @@ Use a harmless single-line test value for `recovery/check`. Record its expected 
 
 The GPG key pair belongs to the store. The public part lets pass encrypt entries. The secret encryption subkey unlocks entries when GnuPG decrypts them. A provider API token is one replaceable value inside the store. Rotating that token normally leaves the GPG key pair and fingerprint unchanged. An ordinary data snapshot captures the new ciphertext. Refresh the independent key backup when the key material or its protection changes.
 
-For a new local software key on a modern machine, choose ECC with signing and encryption in `gpg --full-generate-key`, then Curve 25519 when offered. This typically yields an Ed25519 primary and a cv25519 encryption subkey. Look for `[E]` on the secret subkey listing. A two-year expiration is a reasonable starting choice if you schedule a renewal reminder. Expiry limits future encryption and certification. An intact expired private key can still decrypt its old ciphertext. Keep the primary secret key recoverable so you can renew the key or issue another subkey.
+For a new local software key on a modern machine, choose ECC with signing and encryption in `gpg --full-generate-key`, then Curve 25519 when offered. This typically yields an Ed25519 primary and a cv25519 encryption subkey. Look for `[E]` on the secret subkey listing. For the selected non-expiring setup, choose 0 (no expiry) in the interactive expiration prompt. Verify both the primary and encryption subkey. No automatic retirement means revocation and recovery need a deliberate plan. Expiry limits future encryption and certification. An intact expired private key can still decrypt its old ciphertext. Keep the primary secret key recoverable so you can renew the key or issue another subkey.
 
 For explicit roles, these interactive commands work with the GnuPG 2.4.5 tested here. Use a local label and the full primary fingerprint from the listing. GnuPG opens pinentry for passphrase entry when needed.
 
 ```bash
-gpg --quick-generate-key 'Lonevault' ed25519 cert 2y
+gpg --quick-generate-key 'Lonevault' ed25519 cert never
 gpg --list-secret-keys --with-subkey-fingerprint 'Lonevault'
 # Substitute the full public primary fingerprint in the next command.
-gpg --quick-add-key PRIMARY_FINGERPRINT cv25519 encr 2y
+gpg --quick-add-key PRIMARY_FINGERPRINT cv25519 encr never
 gpg --list-secret-keys --with-subkey-fingerprint 'Lonevault'
 ```
 
@@ -66,27 +66,48 @@ A certification-only primary authorizes its subkeys. A signing-capable primary c
 
 For an **existing key**, import the protected secret-key export directly from your trusted medium with `gpg --import "/path/on/private-medium/recipient-secret.asc"`. Compare its full primary and encryption subkey fingerprints with an independent record. Confirm the private encryption subkey is usable; a public export can encrypt but cannot restore reads, and a card stub needs its card. Perform the clean read-and-write drill below. Pinentry is the GnuPG dialog or terminal UI that asks for a private key's passphrase. The passphrase protects the stored software secret key against someone obtaining the key file. Enter a long, unique passphrase there. A blank passphrase makes possession of a usable private key file sufficient for decryption. The GPG agent caches an unlock for the configured interval.
 
+The primary and each subkey are distinct public/private pairs. The primary certifies the binding to the encryption subkey. GnuPG packages the public portions together in one certificate. The vault setup keeps that certificate local unless you choose to share it. New entries normally use the encryption subkey selected for that certificate. Adding a replacement encryption subkey creates a new pair and a new subkey fingerprint. The primary fingerprint in `.gpg-id` can stay the same. Distribute the updated public certificate to other writers and retain the old secret encryption subkey for older snapshots. Replacing the primary changes the recipient identity and requires updating the store policy and writers. A routine passphrase change does neither.
+
+## Changing the software key passphrase
+
+Changing the passphrase re-protects the existing software secret key. Its fingerprints, the recipient policy, the pass entries and existing store snapshots stay the same. Re-export the private key to update the offline recovery kit.
+
+1. In a private terminal, confirm the full primary fingerprint with `gpg --list-secret-keys --with-subkey-fingerprint`. Set `recipient` to that public fingerprint. Run `gpg --change-passphrase "$recipient"` and complete the old/new passphrase prompts in pinentry. Check the exit status.
+2. Make a **new dated private-key export** on protected key-backup media using the key backup commands below. Select a new directory for `key_backup`. Refresh the separately held passphrase recovery record. Keep the previous working kit until the new one is proven.
+3. On a clean profile with an independent GPG agent, import only the new export, compare fingerprints, and use the new passphrase to decrypt a harmless entry from an existing snapshot. Check any independently protected subkeys needed for older snapshots. The store ciphertext and recipient policy need no rewrite.
+4. Existing exports and other devices retain their own previous passphrase protection. Update the devices you intend to keep and retire superseded exports under your retention policy. A stolen usable export and its old passphrase still work. If secret key material is compromised, replace affected keys and rotate exposed provider tokens. Passphrase changes alone cannot revoke copies.
+
 ## Snapshot destination, cadence and retention
 
-Keep the live store at `~/.lonevault/store/`. Choose a dedicated `lonevault/snapshots/` directory on an **independently encrypted, mounted backup volume**. Example paths are `/mnt/backup/lonevault/snapshots/` on Linux, `/mnt/e/lonevault/snapshots/` on WSL when E: is your unlocked encrypted external drive, and `/Volumes/Backup/lonevault/snapshots/` on macOS. Check the mount and volume identity before writing. On WSL a directory elsewhere in the same distro still shares the distro disk. Give each snapshot a unique UTC timestamp and keep its archive and checksum together. Keep the protected GPG key backup on a separate medium.
+Managed writes trigger snapshots. Run the catch-up action after any direct pass writes. Local snapshots go in `~/.lonevault/snapshots/<UTC-timestamp>/`, beside `store/`. Each completed directory contains `store.tar` and `store.tar.sha256`. The tar holds encrypted pass entries and recipient policy. Filenames remain visible. Only the store is captured. File-backed gateway tokens, private routing, logs and private GPG keys have separate backup needs.
 
-**Proposed policy (manual today).** Take a full snapshot after initialization, each successful credential or recipient change, and before a migration affecting multiple entries. During routine use skip unchanged days. If automation is added, take a daily catch-up snapshot only when the store differs from the last verified backup. Keep the last 7 snapshots, the newest snapshot in each of the last 4 completed weeks with changes, and the newest in each of the last 3 completed months with changes. Use calendar windows; an empty week or month contributes no snapshot. One snapshot may fill several slots. That is at most 14 distinct snapshots per destination after pruning. Keep the last known-good snapshot when offline and prune only after a successful replacement backup and verification. A second offline destination has its own retention. No scheduler or pruning is installed.
+Use the normal managed write command, for example `"$vault" modify --purpose 'Rotate inference token' -- pass insert ai/gateway/inference`. Enter the bare value privately at the pass prompt. The helper selects the Lonevault store for the child and takes the writer lock. It checks the state before the write and after success, publishes a complete local snapshot only when the archive differs from the latest verified copy, and records newly created snapshot names in the private audit log. Initialization, insertion, rotation, deletion, recipient changes, and clean restores use this same path. Managed bulk changes get a pre-change copy when needed. Two simultaneous writers or nested managed writers receive a retry error. Readers do not take the write lock or create snapshots. Retry a lookup that races a write. Use a standalone pass store without a nested Git repository.
 
-With GNU tar in a synthetic test using short names, one recipient, and an encrypted 64-byte value per entry, 10 entries occupied 20 KiB per full archive, 100 occupied 110 KiB and 1,000 occupied about 0.99 MiB. Fourteen 100-entry archives total about 1.5 MiB per destination, before checksums and filesystem overhead. Attachments, long paths, additional recipients, and other backup payloads increase the cost. After the first real snapshot, measure its byte length with `wc -c < "$snapshot/store.tar"`. Compare that with allocated directory space using `du -sh "$snapshot"`.
+If the pre-write snapshot fails, the command does not run. If a change succeeds but its snapshot fails, fix the reported issue and run the catch-up command below without repeating the write. After an interrupted or partially failed bulk operation, inspect and reconcile the store first. Direct shell writes or external tools that bypass the wrapper require catch-up. There is no filesystem watcher, daily timer or external transfer job.
+
+Keep the last 7 snapshots plus the newest from each of the previous 7 completed UTC days, 4 completed UTC calendar weeks and 3 completed UTC calendar months. Empty periods contribute none. A snapshot can fill several slots, giving up to 21 managed snapshots after pruning. Copy the entire completed timestamp directory to your external machine before the desired version ages out. Local snapshots share the live store's disk and can be lost with it. Copy only published timestamp directories and verify the checksum at the destination. Before a rapid batch of changes, copy any specific pre-migration version you must keep. Daily retention preserves the most recent version for a completed day. It cannot retain every intermediate version indefinitely.
+
+For a manual transfer, set `snapshot` to a completed timestamp directory and `dest` to an existing private directory such as `backup-host:/private/backup/path` on your own machine. Keep real destinations in private configuration.
+
+```bash
+"$vault" backup --purpose 'Copy chosen recovery point off-device' -- scp -rp "$snapshot" "$dest/"
+```
+
+The backup action holds a shared lock so managed writes cannot prune the source during the copy. Use a fresh destination timestamp or verify an existing copy. Verify its checksum on the destination before treating the transfer as complete. Leave destination retention independent. No remote transfer runs automatically.
+
+With the installed snapshot helper in a synthetic test using short names, one recipient, and an encrypted 64-byte value per entry, 10 entries occupied 20 KiB per full archive, 100 occupied 110 KiB and 1,000 occupied about 0.99 MiB. Twenty-one 100-entry archives total about 2.3 MiB per destination, before checksums and filesystem overhead. Attachments, long paths, additional recipients, and other backup payloads increase the cost. After the first real snapshot, measure its byte length with `wc -c < "$snapshot/store.tar"`. Compare that with allocated directory space using `du -sh "$snapshot"`.
 
 **First rotation rehearsal.** After the key setup, seed an innocuous test entry with value A, take snapshot A, update the same entry to a distinct harmless B, and take snapshot B. Restore each into its own fresh profile and verify the expected value through the helper. Confirm both use the same GPG recipient. Then, if a live test is wanted, issue a replacement provider token privately, validate it at the issuer, switch the consumer, take a snapshot, and revoke the old token after successful cutover. An old snapshot can recover old bytes; only the issuer determines whether that token still works.
 
 ## Back up the store and its decryption key
 
-**Store snapshot.** Mount and unlock the chosen encrypted backup medium. Confirm it is mounted at the expected location, has enough space and is writable. In the following commands, set `snapshot` to a **new** dated directory on that mounted medium. With the helper and environment from above, these commands make an archive of the store without decrypting entries. Run while the store is idle. If a write fails, keep previous backups and repeat in a new directory.
+**Store snapshot.** Managed writes already capture changes. For a manual catch-up with the shell environment above:
 
 ```bash
-mkdir -m 700 -- "$snapshot" &&
-  "$vault" backup --purpose 'Archive complete encrypted store' -- tar -cf "$snapshot/store.tar" -C "$HOME/.lonevault" store &&
-  (cd "$snapshot" && sha256sum store.tar > store.tar.sha256)
+"$vault" snapshot --purpose 'Capture current encrypted store'
 ```
 
-On macOS use `shasum -a 256` where this guide uses `sha256sum`. The checksum detects accidental damage. Keep the medium under your control. The tar archive itself adds no encryption. Back up any private routing file and interim file-backed credentials through your protected backup process as well. Take another snapshot after each insertion, recipient change or rotation. Retain a version offline where a failed sync or deletion on the workstation cannot erase it.
+Set `snapshot` to the completed timestamp directory you intend to copy or restore. Use `sha256sum -c store.tar.sha256` from inside its copy, or `shasum -a 256 -c store.tar.sha256` on macOS. For agent access, wrap the operation in the helper's verify action. A local checksum detects accidental corruption. Keep the off-device copy and key backup under independent protection.
 
 **Key backup.** For an exportable software key, mount a separate protected destination. Set `key_backup` to a new private directory there and keep your chosen public primary fingerprint in `recipient`. Use GnuPG's output option so private key bytes never appear in the terminal. Arrange coverage for every nested recipient group. One recoverable private key per group is sufficient if it is an actual encryption recipient. Verify that coverage with a separate check entry for each group. Confirm both commands succeed, then unmount the medium. Keep the passphrase or its offline recovery instructions in separate custody.
 
@@ -105,7 +126,11 @@ A hardware key or a GPG stub may have no exportable private decryption material.
 3. On the clean destination, verify the snapshot and restore it into the vault containing just its public files and empty store marker. Extract only an archive you created and trust. Preserve restrictive permissions. Avoid extracting over an initialized store.
 
 ```bash
-(cd "$snapshot" && sha256sum -c store.tar.sha256) &&
+(cd "$snapshot" && {
+  if command -v sha256sum >/dev/null; then sha256sum -c store.tar.sha256
+  else shasum -a 256 -c store.tar.sha256
+  fi
+}) &&
   "$vault" restore --purpose 'Restore trusted store into empty destination' -- bash -eu -o pipefail -c '
     store=$1
     [[ -d "$store" && ! -L "$store" ]]

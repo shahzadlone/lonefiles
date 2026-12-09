@@ -12,7 +12,7 @@ paths, sign-in commands and dotfile restore procedure.
 | --- | --- |
 | Private HTTPS origin and exact model ID | `~/.config/source-llm/route.json`, fields `base_url` (origin only) and `model` |
 | Gateway credential | `~/.agents/scripts/gateway-model rotate-key` prompts privately and validates the replacement before writing the owner-only `~/.config/source-llm/key` |
-| Selected encrypted store (cutover pending) | Set `pass_entry` in the private route. The launcher uses the first line from that password-store entry. Rotate with `pass insert` |
+| Selected encrypted store (cutover pending) | Set `pass_entry` in the private route. The launcher uses the first line from that password-store entry. Rotate through `lonevault.py modify --purpose "Rotate gateway token" -- pass insert ENTRY` |
 | Shared compaction target and gateway headroom | [Context policy](../harnesses/context-policy.json) |
 | Daily harness | `pi`, `pi-bolt` or `omp`. The optional private `pi_binary` belongs to the legacy single-model profile |
 
