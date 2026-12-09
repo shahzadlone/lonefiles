@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Check Git's proposed index without opening files in the password store."""
+"""Check Git's proposed index without opening any private vault files."""
 import subprocess
 import sys
 
-entries = subprocess.check_output([
-    "git", "ls-files", "--stage", "--full-name", "-z", "--", ":(top,literal).lonevault/store"
-])
-if entries:
-    empty_blob = subprocess.check_output(["git", "hash-object", "--stdin"], input=b"").strip()
-    marker = b"100644 " + empty_blob + b" 0\t.lonevault/store/.keep\0"
-    if entries != marker:
-        sys.exit("Commit blocked. Only an empty regular .lonevault/store/.keep may be tracked in the vault store.")
-
-if subprocess.check_output([
-    "git", "ls-files", "-z", "--", ":(top,literal).lonevault/snapshots"
-]):
-    sys.exit("Commit blocked. Local Lonevault snapshots belong outside dotfiles.")
+empty_blob = subprocess.check_output(["git", "hash-object", "--stdin"], input=b"").strip()
+for directory in (".lonevault/store", ".lonevault/snapshots"):
+    entries = subprocess.check_output([
+        "git", "ls-files", "--stage", "--full-name", "-z", "--", f":(top,literal){directory}"
+    ])
+    marker = f" 0\t{directory}/.keep\0".encode()
+    if entries and entries != b"100644 " + empty_blob + marker:
+        sys.exit(f"Commit blocked. Only an empty regular {directory}/.keep may be tracked here.")

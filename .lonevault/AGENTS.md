@@ -1,13 +1,13 @@
 # Lonevault
 
 Keep secrets out of Git, update each credential once, and test recovery on a
-second machine. The bare home dotfiles repo tracks this guide, the [backup and recovery runbook](RECOVERY.md) and the two
-empty markers `.keep` and `store/.keep`. Use explicit paths with `lit`. Keep
+second machine. The bare home dotfiles repo tracks this guide, the [backup and recovery runbook](RECOVERY.md) and three
+empty markers: `.keep`, `store/.keep` and `snapshots/.keep`. Use explicit paths with `lit`. Keep
 `visit.log`, credentials, private routes, backups and all other files out of Git.
 
-Git ignores the whole `store/` directory. The already-tracked empty marker
-restores it on checkout. The `lit` pre-commit hook checks the proposed index
-and rejects other store paths and changes that put data into the marker.
+Git ignores the `store/` and `snapshots/` directories. Their tracked markers
+restore both directories on checkout. The `lit` pre-commit hook permits only
+an empty regular, non-executable `.keep` in each directory.
 Restoring the tracked Git configuration and hook enables the same check on
 a new machine with the bare repo at `~/.lonefiles`.
 

@@ -71,7 +71,7 @@ Choose the runtime platform before choosing the service design. This WSL session
 
 | Path | Recommended contents and ownership |
 | --- | --- |
-| `~/.lonevault/` | Private root (0700), with public AGENTS.md, RECOVERY.md and two empty markers. The owner-only visit.log contains private metadata. |
+| `~/.lonevault/` | Private root (0700), with public AGENTS.md, RECOVERY.md and three empty markers. The owner-only visit.log contains private metadata. |
 | `~/.lonevault/store/` | Canonical pass store; the helper pins this location for named reads. Use `PASSWORD_STORE_DIR="$HOME/.lonevault/store"` for administration. Only its existing empty marker belongs in dotfiles. |
 | `~/.gnupg/` | Leave the GPG keyring, private key material and agent configuration in the native home. Debian-like Linux, Arch/Manjaro, WSL and macOS may use different runtime socket paths. Discover them with gpgconf rather than hard-coding or symlinking them. |
 | `~/.ssh/` | The selected layout keeps SSH configuration in `~/.ssh/` with its public selectors. Track only non-sensitive host stanzas and publishable public keys. Agent sockets are local runtime endpoints. |
