@@ -14,6 +14,7 @@ in `skills/<name>/`, retaining useful resources and licensing.
 - [Regeneration, native settings and rollback](docs/operations.md)
 - [Pi, Pi-Bolt and OMP setup, accounts and portable extensions](docs/pi-clients.md)
 - [Model routing, key rotation and vault recovery](docs/gateway.md)
+- [Lonevault decision, unlock behavior, service isolation and team use](docs/lonevault.md)
 - [Skill structure and maintenance](docs/skills.md)
 - [Research and design decisions](docs/research.md)
 - [Verification and limits](docs/verification.md)

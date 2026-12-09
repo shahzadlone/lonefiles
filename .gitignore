@@ -7,3 +7,8 @@
 /.lonevault/*
 !/.lonevault/.keep
 !/.lonevault/AGENTS.md
+!/.lonevault/RECOVERY.md
+
+# Only the public cache policy belongs in dotfiles.
+/.gnupg/*
+!/.gnupg/gpg-agent.conf

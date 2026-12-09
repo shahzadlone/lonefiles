@@ -40,3 +40,8 @@ offline. See the [harness verification](docs/verification.md).
 
 No push or history rewrite is part of this rollout. Private runtime evidence
 and retained originals remain outside this publishable tree.
+
+The selected machine credential store is pass + GnuPG under Lonevault.
+Backend selection is approved; live
+gateway cutover, service isolation and restore qualification are pending.
+See the [decision and operating guide](docs/lonevault.md).

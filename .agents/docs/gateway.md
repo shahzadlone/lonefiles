@@ -12,7 +12,7 @@ paths, sign-in commands and dotfile restore procedure.
 | --- | --- |
 | Private HTTPS origin and exact model ID | `~/.config/source-llm/route.json`, fields `base_url` (origin only) and `model` |
 | Gateway credential | `~/.agents/scripts/gateway-model rotate-key` prompts privately and validates the replacement before writing the owner-only `~/.config/source-llm/key` |
-| Encrypted-store alternative | Set `pass_entry` in the private route. The launcher uses the first line from that password-store entry. Rotate with `pass insert` |
+| Selected encrypted store (cutover pending) | Set `pass_entry` in the private route. The launcher uses the first line from that password-store entry. Rotate with `pass insert` |
 | Shared compaction target and gateway headroom | [Context policy](../harnesses/context-policy.json) |
 | Daily harness | `pi`, `pi-bolt` or `omp`. The optional private `pi_binary` belongs to the legacy single-model profile |
 
@@ -96,10 +96,13 @@ Keep the client-visible model ID fixed. [Responses bridge](https://docs.litellm.
 [Codex providers](https://developers.openai.com/codex/config-reference/),
 [Claude gateways](https://code.claude.com/docs/en/llm-gateway-connect)
 
-## Recommended vault and migration
+## Selected vault and migration
+
+Use pass + GnuPG for machine credentials. See the [decision and operating guide](lonevault.md) for pinentry,
+service identities, backups, SSH and Herdr workspaces.
 
 In `~/.lonevault/`, the dotfiles track the public
-[instructions](../../.lonevault/AGENTS.md) and the empty markers
+[instructions](../../.lonevault/AGENTS.md), [recovery guide](../../.lonevault/RECOVERY.md) and the empty markers
 `.keep` and `store/.keep`. Managed gateway and MCP lookups go through the
 [audit helper](../scripts/lonevault.py). Each actual read writes a begin record
 and a correlated result to private `visit.log`, including failed reads.
@@ -138,10 +141,7 @@ Password-store entry names remain visible in a backup. Keep the GPG recovery
 key and its passphrase separately, and test decryption on a second machine.
 After each new consumer works, revoke the old token and retire its former
 plaintext location, including any old backups under your retention policy.
-A managed alternative is 1Password CLI with a separate vault and scoped
-service identity for unattended jobs. Choose one authority per credential.
-[pass](https://www.passwordstore.org/),
-[1Password runtime injection](https://developer.1password.com/docs/cli/secrets-environment-variables/)
+Use one authoritative value per credential. [Password Store](https://www.passwordstore.org/)
 
 ### Pi Discord MCP example
 

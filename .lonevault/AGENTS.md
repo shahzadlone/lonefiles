@@ -1,7 +1,7 @@
 # Lonevault
 
 Keep secrets out of Git, update each credential once, and test recovery on a
-second machine. The bare home dotfiles repo tracks this guide and the two
+second machine. The bare home dotfiles repo tracks this guide, the [backup and recovery runbook](RECOVERY.md) and the two
 empty markers `.keep` and `store/.keep`. Use explicit paths with `lit`. Keep
 `visit.log`, credentials, private routes, backups and all other files out of Git.
 
@@ -46,8 +46,10 @@ Use a nonsensitive test credential to qualify each new consumer.
 ## Credential storage and recovery
 
 The gateway currently supports its owner-only key file and a named `pass`
-entry. A future encrypted vault can use `~/.lonevault/store/` as
-`PASSWORD_STORE_DIR`. Store bare tokens and apply consumer-specific formats
+entry. Use pass + GnuPG for machine credentials, with `~/.lonevault/store/`
+as `PASSWORD_STORE_DIR`. See the
+[decision and operating guide](../.agents/docs/lonevault.md) for pinentry,
+service isolation, SSH, backup and Herdr handoffs. Store bare tokens and apply consumer-specific formats
 at use, including the required single `Bot ` prefix for the relevant Discord
 server. Keep subscription logins in their native clients and SSH private keys
 in their existing SSH or hardware storage. A credential migration requires
