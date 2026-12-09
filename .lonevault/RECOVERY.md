@@ -1,5 +1,7 @@
 # Lonevault backup and recovery
 
+For the illustrated explanation of keys, passphrases and snapshots, start with the [Lonevault FAQ](README.md).
+
 Use this procedure before the first production migration, when a recipient or device changes, and when restoring onto another machine. Keep the actual backup destinations, recipient fingerprints and private inventory in your own recovery records. This document is public. Document the machine credential workflow here. Omit personal account inventories and private backup locations.
 
 ## What to keep

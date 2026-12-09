@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="342" viewBox="0 0 660 342" role="img" aria-labelledby="title desc">
+<title id="title">How a recovery drill proves both backups</title>
+<desc id="desc">The encrypted store is snapshotted automatically. A protected secret-key export is backed up separately. Restore both into a fresh account to read a known harmless value, then test a new write.</desc>
+<style>text {font-family: 'DejaVu Sans', sans-serif; fill:#183c37}
+.title {font-family: Georgia, 'DejaVu Serif', serif; font-size:29px}
+.head {font-size:22px;font-weight:bold}
+.label {font-size:16px;font-weight:bold;letter-spacing:.6px}
+.body {font-size:18px}
+.mono {font-family:'DejaVu Sans Mono',monospace;font-size:17px}
+.line {fill:none;stroke:#367567;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect width="660" height="342" rx="14" fill="#f7f6ef"/>
+<text x="24" y="42" class="title">What a restore needs</text>
+<rect x="24" y="67" width="296" height="105" rx="9" fill="#e1ebe4"/>
+<rect x="340" y="67" width="296" height="105" rx="9" fill="#f2e4cc"/>
+<text x="41" y="102" class="head">Store snapshot</text>
+<text x="41" y="132" class="body">Automatic on managed</text>
+<text x="41" y="156" class="body">changes. Copy off-device.</text>
+<text x="357" y="102" class="head">Secret-key export</text>
+<text x="357" y="132" class="body">Back up independently.</text>
+<text x="357" y="156" class="body">Unlock with its passphrase.</text>
+<path class="line" d="M171 175 V194 H489 V175"/>
+<path class="line" d="M330 195 V221 m-5 -6 5 6 5 -6"/>
+<rect x="24" y="227" width="612" height="91" rx="9" fill="#e6e9e6"/>
+<text x="42" y="261" class="head">Fresh OS account or disposable VM</text>
+<text x="42" y="295" class="body">Read the known test value, then write and read a new one.</text>
+</svg>
