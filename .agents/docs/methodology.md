@@ -89,8 +89,8 @@ including mixed native configuration, without printing resolved secret values.
 Never run `lit add .` from home or add whole client directories. Public source
 and reviewed generated native instruction files are committed together; a
 symlink commit records its target text and does not include the target content.
-Private settings/state/backups are never publication artifacts. No push or
-history rewrite is part of the consolidation.
+Private settings/state/backups are never publication artifacts. Commit and push each verified logical change promptly. Confirm the remote
+branch tip and preserve unrelated staged work.
 
 ## Adding another harness
 

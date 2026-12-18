@@ -27,8 +27,8 @@ target from the active bump issue, repository policy, branch name, and official 
 5. Do not turn an upgrade into a broad modernization. `go fix` suggestions, style rewrites, newer
    APIs, unrelated TODOs, dependency refreshes, and optional refactors stay out unless the issue or
    target release requires them.
-6. Do not open an issue, push, force-push, or mutate GitHub unless the user explicitly authorizes
-   that external action. Always provide ready-to-paste issue and PR text.
+6. Push each clean, verified commit to the intended feature branch. Obtain explicit authorization
+   for issue creation, force-pushes and other GitHub mutations. Always provide ready-to-paste issue and PR text.
 7. Verify claims empirically. A failing command is not a regression until prerequisites,
    concurrency, platform limitations, and pre-existing behavior have been ruled out.
 
@@ -218,5 +218,5 @@ Lead with the completed bump and commit hashes. Then provide, concisely but comp
 - exact validation commands and any honest CI-only/unavailable checks;
 - copy-ready next-issue title/body/labels;
 - copy-ready PR title/body;
-- remaining human TODOs: create the next issue, replace `#TBD`, push/open the PR, and watch the
+- remaining human TODOs: create the next issue, replace `#TBD`, open the PR, and watch the
   platform, container, Packer/AMI, lint, Go, and JS/Wasm CI jobs.

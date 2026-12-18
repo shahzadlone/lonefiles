@@ -63,7 +63,7 @@ cost savings or every model's capacity.
 
 Use `lit s`, inspect intended staged blobs and commit explicit paths. Commit
 public source and rendered instructions together. Never add a whole client
-home to capture one setting. No push or history rewrite is part of rollout.
+home to capture one setting. Commit and push each reviewed increment and verify its remote branch.
 
 For rollback, stop only your own writers, compare current outputs and restore
 affected originals from the private backup. Preserve intervening edits and

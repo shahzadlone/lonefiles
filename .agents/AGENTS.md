@@ -24,6 +24,18 @@ canonical `~/.agents/skills/<name>/SKILL.md`; slash commands are optional UI.
 If an essential capability or dependency is unavailable, report the missing
 capability rather than silently skipping a required step.
 
+## Commit and push during development
+
+Automatically commit and push your own changes in small, frequent, coherent
+increments. Each commit should cover one logical change, include the relevant
+tests or documentation, and pass focused checks. Use Conventional Commits.
+Review the staged diff and outgoing history for secrets, unrelated work and
+private data before publishing. Preserve other people's staged and unstaged
+edits. Use the intended repository, remote and branch, and verify the remote
+tip after each push. Honor explicit local-only requests and branch protections.
+Report a blocked push and preserve the local commit. Never force-push or
+rewrite published history without explicit authorization.
+
 ## Bounded browser diagnostics
 
 When using Chrome DevTools or an equivalent browser connector, return small

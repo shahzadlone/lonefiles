@@ -187,7 +187,7 @@ For each feature: id, name, description, acceptance criteria, status (planned / 
 - DESIGN.md is the authority for all UI. Consume tokens, not literals. Build for every device/browser.
 
 ## Commits
-- Conventional Commits. Commit freely; do NOT push without the maintainer's confirmation.
+- Conventional Commits. Commit and push each reviewed, tested change automatically to the feature branch.
 
 ## Lessons learned
 - <date> - <what went wrong> -> <how to avoid it next time>. Append every time a mistake is made (a bug, wrong assumption, tool/process misstep); never repeat a logged mistake. Promote general/cross-project lessons to persistent memory too.
@@ -372,7 +372,7 @@ For features touching auth, user data, external input, payments, admin, file upl
 - Branch per feature; one logical change per commit; Conventional Commits. main is protected: required CI checks (lint, typecheck, tests, SCA + secret scan, build, migrations, perf/a11y where relevant) must be green; no direct pushes except logged emergencies; CODEOWNERS + required review for risky areas.
 - Every change: unit + integration tests + the docs/TESTING_CHECKLIST.md (re-run each stage). No skipping tests.
 - Run lint/format/typecheck/tests before committing: <commands>.
-- Do not push without the maintainer's confirmation.
+- Push small, verified commits throughout development and confirm the remote tip.
 
 ## Code style
 <link to AGENTS.md conventions; ASCII-only writing rule>

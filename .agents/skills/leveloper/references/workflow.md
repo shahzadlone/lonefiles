@@ -76,7 +76,7 @@ The feature works - now deliberately look for how to make it (and the next featu
 - Update `SPEC.md` (feature status), `STATE.md` (stage status + next), `CHANGELOG.md` (what changed), and persistent memory (anything not derivable from code). Do this in THIS stage, never "later."
 - **Capture lessons from any mistakes** this stage (a bug, a wrong assumption, a tool/process misstep) into the project's lessons log (the `AGENTS.md` "Lessons learned" section, or `docs/LESSONS.md`), each with how to avoid it next time; promote general ones to persistent memory. The point is to not repeat mistakes.
 
-### 9. Commit (clean, conventional, not pushed)
+### 9. Commit and push verified increments
 
 - One logical change per commit. Conventional Commits: `type(scope): summary`.
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Breaking change: `type(scope)!: ...` and/or a `BREAKING CHANGE:` footer.
@@ -86,7 +86,7 @@ The feature works - now deliberately look for how to make it (and the next featu
   - `test(zakat): cover nisab edge cases at gold/silver boundary`
   - `fix(qibla): correct bearing when user longitude crosses antimeridian`
   - `docs(state): mark stage 4 complete, set stage 5 current`
-- **Commit freely; never push.** The user pushes manually unless they explicitly say otherwise.
+- **Commit and push automatically.** Publish each small, reviewed change on its intended branch and verify the remote tip. Preserve unrelated work.
 
 ### 10. Advance (only through the Hard Gate)
 

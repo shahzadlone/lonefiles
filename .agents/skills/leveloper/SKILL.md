@@ -60,7 +60,7 @@ Read `references/workflow.md` for the full detail. The loop:
    - **Share + ask.** Present the insights and open questions. Capture accepted changes in `SPEC.md` / `docs/planning/roadmap.md` / `ASSUMPTIONS.md` / new `STATE.md` stages; park good-but-later ideas in the roadmap's ideas list (or `DESCOPED.md` with sign-off). Never silently drop an insight.
    - **If reflection changes code, re-gate.** Any code, behavior, dependency, schema, infra, or UI change made during reflection RESETS the gate: return to Test -> Manual checklist -> Audit before Account/Commit/Advance (the prior audit does not cover post-audit changes). Right-size the reflection to the change, and CONVERGE - capture ideas as future stages rather than looping indefinitely; only loop back to test for a real correctness gap, not for polish.
 8. **Account.** Log any assumptions to `ASSUMPTIONS.md`, any approved cuts to `DESCOPED.md`, learnings worth keeping (e.g. SEO) to their file. Update `SPEC.md`, `STATE.md`, `CHANGELOG.md`, and persistent memory IN THE SAME stage - never "later."
-9. **Commit.** Conventional Commits style, clean and scoped. Commit freely; **never push** until the user confirms (they usually push manually).
+9. **Commit.** Make frequent, focused Conventional Commits. Automatically push each verified change to its intended branch and confirm the remote tip.
 10. **Advance.** Only after the Hard Gate is fully green, move to the next stage and update `STATE.md`'s current pointer.
 
 ---
@@ -80,7 +80,7 @@ A feature/stage may not advance until:
 - [ ] `docs/SPEC.md`, `docs/STATE.md`, `docs/CHANGELOG.md` updated to reflect reality.
 - [ ] Persistent memory updated (product context, locked decisions, current-stage pointer) - never advance with stale memory.
 - [ ] Post-feature reflection done and shared: edge-case re-sweep; architecture/code + UI/UX improvement ideas (UI via /makeover, in the DESIGN.md language); new insights + questions surfaced to the user; any scope-affecting ones captured in SPEC/roadmap/ASSUMPTIONS (none silently dropped).
-- [ ] Conventional Commit made (not pushed) on a feature branch (never the default branch).
+- [ ] Each focused Conventional Commit pushed and verified on the feature branch.
 
 **Plus, when the stage touches the relevant surface (depth in `references/engineering-gates.md`; write "N/A" in the stage notes when one genuinely does not apply, never leave it ambiguous):**
 
@@ -128,7 +128,7 @@ For ANY UI, brand, theming, logo, favicon, or asset work, use **/makeover** (the
 
 ## Commits and git
 
-Conventional Commits (https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary` (the canonical type set - `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert` - is in `references/workflow.md`), with `!`/`BREAKING CHANGE:` for breaks. Work on a feature branch per stage, never the default branch. Keep commits clean and scoped to one logical change. You MAY commit; you may NOT push until the user confirms.
+Conventional Commits (https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary` (the canonical type set - `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert` - is in `references/workflow.md`), with `!`/`BREAKING CHANGE:` for breaks. Work on a feature branch per stage, never the default branch. Keep commits clean and scoped to one logical change. Commit and push verified increments throughout the stage. Verify each remote update.
 
 ## Observability-first (from day one)
 
