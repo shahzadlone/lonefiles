@@ -38,10 +38,15 @@ skills in one profile. Its other checked profile listed bundled skills only.
 The Gents default database inventory is unverified while the service is
 offline. See the [harness verification](docs/verification.md).
 
-No push or history rewrite is part of this rollout. Private runtime evidence
-and retained originals remain outside this publishable tree.
+Push reviewed commits frequently and verify the remote branch. Private
+runtime evidence and retained originals remain outside this publishable tree.
 
-The selected machine credential store is pass + GnuPG under Lonevault.
-Backend selection is approved; live
-gateway cutover, service isolation and restore qualification are pending.
+The standalone Lonevault CLI manages `~/.lonevault/pass/` and snapshots.
+The encrypted tree matched its latest archive before and after migration.
+The locker paths are reserved for owner setup. Before the rename, the
+harmless pass recovery entry matched
+the expected value through the audited resolver after an owner unlock.
+A disposable clean-machine drill passed for a copied store, multiline note
+and binary document. The owner's key-backup restore drill, live gateway
+cutover and service isolation are pending.
 See the [decision and operating guide](docs/lonevault.md).

@@ -1,16 +1,32 @@
 # Lonevault
 
 Keep secrets out of Git, update each credential once, and test recovery on a
-second machine. The bare home dotfiles repo tracks this guide, the [illustrated FAQ](README.md), the [backup and recovery runbook](RECOVERY.md) and four
-empty markers: `.keep`, `store/.keep`, `snapshots/.keep` and `revocations/.keep`. Use explicit paths with `lit`. Keep
+second machine. The bare home dotfiles repo tracks this guide, the [guide index](README.md), the [recovery link](RECOVERY.md), the [migration link](MIGRATION.md) and five
+empty markers: `.keep`, `pass/.keep`, `snapshots/.keep`, `revocations/.keep` and `keys/.keep`. Use explicit paths with `lit`. Keep
 `visit.log`, credentials, private routes, backups and all other files out of Git.
 
-Git ignores the `store/`, `snapshots/` and `revocations/` directories. Their tracked markers
+Git ignores the `pass/`, `snapshots/`, `revocations/` and `keys/` directories. Their tracked markers
 restore these directories on checkout. The `lit` pre-commit hook permits only
 an empty regular, non-executable `.keep` in each directory.
 The tracked relative symlink at `~/.gnupg/openpgp-revocs.d` directs certificates for every primary key created in this GnuPG home into `~/.lonevault/revocations/`. Use the vault audit helper for access through either path.
 Restoring the tracked Git configuration and hook enables the same check on
 a new machine with the bare repo at `~/.lonefiles`.
+
+For a vault copied to a new machine, follow [the new-machine checklist](MIGRATION.md) in place. Verify the whole encrypted store first, then test the known recovery entry. The owner imports the existing key and unlocks it privately. Follow the [manual document guide](https://github.com/shahzadlone/lonevault/blob/main/docs/MANUAL.md) for owner workflows. Agents may verify the encrypted store without opening manual documents or adding them to harness configurations.
+
+## Locker and backup boundaries
+
+Only the owner opens the locker. Never scan the readable `locker/` path or
+put loose files into `.locker.enc/`. The two paths and their contents stay
+outside Git, including markers. The closed mountpoint should reject writes.
+Back up the complete encrypted backing tree after a clean close separately
+from the automatic pass snapshots. Never recursively copy this vault root.
+The trusted CLI checkout lives at `~/~~/lonevault`. Install it before using
+the compatibility helper. Keep the owner in charge of all key imports.
+
+## Owner-only key files
+
+Leave `~/.lonevault/keys/` to the owner. Agents must never list, search, open, preview, hash, copy, export or stage its contents, including through a link or a recursive vault scan. The only permitted Git entry there is the known empty regular `keys/.keep` marker. Review marker tracking from the Git index. Use synthetic files elsewhere for tests. Owners can follow the [key recovery guide](https://github.com/shahzadlone/lonevault/blob/main/docs/KEYS.md#restore-a-gpg-backup) in their private terminal.
 
 ## Every visit
 
@@ -52,7 +68,7 @@ are read-only. Copy completed snapshots off the device independently.
 ## Credential storage and recovery
 
 The gateway currently supports its owner-only key file and a named `pass`
-entry. Use pass + GnuPG for machine credentials, with `~/.lonevault/store/`
+entry. Use pass + GnuPG for machine credentials, with `~/.lonevault/pass/`
 as `PASSWORD_STORE_DIR`. See the
 [decision and operating guide](../.agents/docs/lonevault.md) for pinentry,
 service isolation, SSH, backup and Herdr handoffs. Store bare tokens and apply consumer-specific formats

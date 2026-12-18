@@ -102,8 +102,8 @@ Use pass + GnuPG for machine credentials. See the [decision and operating guide]
 service identities, backups, SSH and Herdr workspaces.
 
 In `~/.lonevault/`, the dotfiles track the public
-[instructions](../../.lonevault/AGENTS.md), [recovery guide](../../.lonevault/RECOVERY.md) and the empty markers
-`.keep`, `store/.keep`, `snapshots/.keep` and `revocations/.keep`. Managed gateway and MCP lookups go through the
+[instructions](../../.lonevault/AGENTS.md), [recovery guide](https://github.com/shahzadlone/lonevault/blob/main/docs/RECOVERY.md) and the empty markers
+`.keep`, `pass/.keep`, `snapshots/.keep`, `revocations/.keep` and `keys/.keep`. Managed gateway and MCP lookups go through the
 [audit helper](../scripts/lonevault.py). Each actual read writes a begin record
 and a correlated result to private `visit.log`, including failed reads.
 Reuse of a previously retrieved token does not perform a lookup. Start new
@@ -117,7 +117,7 @@ using the four variables in the vault instructions. Missing identities are
 recorded as `unknown`. Pi and Pi-Bolt share a provider file. On Linux the
 helper uses the running executable to distinguish them when available.
 
-Named lookups require an initialized `~/.lonevault/store/` and a regular
+Named lookups require an initialized `~/.lonevault/pass/` and a regular
 encrypted entry there. The helper pins `PASSWORD_STORE_DIR` for the child.
 Set that directory for manual `pass` administration and use the vault
 helper to wrap agent operations. Give each credential an entry, for example `ai/gateway/inference`

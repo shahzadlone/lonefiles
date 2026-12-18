@@ -7,6 +7,7 @@
 /.lonevault/*
 !/.lonevault/.keep
 !/.lonevault/AGENTS.md
+!/.lonevault/MIGRATION.md
 !/.lonevault/RECOVERY.md
 !/.lonevault/README.md
 
