@@ -4,13 +4,21 @@ import subprocess
 import sys
 
 empty_blob = subprocess.check_output(["git", "hash-object", "--stdin"], input=b"").strip()
-for directory in (".lonevault/store", ".lonevault/snapshots", ".lonevault/revocations"):
-    entries = subprocess.check_output([
-        "git", "ls-files", "--stage", "--full-name", "-z", "--", f":(top,literal){directory}"
-    ])
-    marker = f" 0\t{directory}/.keep\0".encode()
-    if entries and entries != b"100644 " + empty_blob + marker:
-        sys.exit(f"Commit blocked. Only an empty regular {directory}/.keep may be tracked here.")
+markers = {".keep", "store/.keep", "pass/.keep", "snapshots/.keep",
+           "revocations/.keep", "keys/.keep"}
+guides = {"README.md", "AGENTS.md", "RECOVERY.md", "MIGRATION.md"}
+entries = subprocess.check_output([
+    "git", "ls-files", "--stage", "--full-name", "-z", "--", ":(top,literal).lonevault"
+])
+for entry in entries.split(b"\0"):
+    if not entry:
+        continue
+    details, path = entry.split(b"\t", 1)
+    name = path.removeprefix(b".lonevault/").decode("utf-8", errors="replace")
+    mode, blob, stage = details.split()
+    if (mode != b"100644" or stage != b"0" or
+            not (name in guides or (name in markers and blob == empty_blob))):
+        sys.exit("Commit blocked. Only public vault guides and approved empty markers belong in Git.")
 
 link = ".gnupg/openpgp-revocs.d"
 linked_entries = subprocess.check_output([

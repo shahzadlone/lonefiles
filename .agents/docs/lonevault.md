@@ -1,10 +1,14 @@
 # Lonevault decision and operating guide
 
+## Install the runtime
+
+Clone the reviewed [Lonevault project](https://github.com/shahzadlone/lonevault) to `~/~~/lonevault` before using the vault. The tracked `~/.local/bin/lonevault` link and the existing `~/.agents/scripts/lonevault.py` adapter load the same implementation. The adapter preserves the legacy gateway source. Verify the checkout with `lonevault --help` and run `python3 -B -m unittest` inside the project. No credentials are required for these tests.
+
 ## Decision
 
 Use pass + GnuPG in `~/.lonevault/store/` for machine credentials. Keep subscriptions in each harness's native login flow, and SSH in OpenSSH or a hardware-backed signer. Maintain one authoritative value for each credential. The shared dotfiles contain logical references, code, public configuration and the existing empty markers. The store contents, logs, secret-bearing settings, recovery materials and backups stay outside Git.
 
-The approved backend and a completed migration are different milestones. OMP already uses a generated command-backed provider in its native YAML. Pi and Pi-Bolt use their native provider config. The Codex and Claude Code custom gateway launchers use process-scoped credentials. OpenClaw has a prepared migration. Kimi live testing is deferred; Gents production qualification is outstanding. Keep the gateway's existing file-backed route until its replacement has passed rotation, recovery and consumer tests. The shorter command below is the proposed public interface. The installed helper uses the longer `lookup` form. [Gateway operations](gateway.md) and [OMP adapter](../harnesses/oh-my-pi/README.md).
+The approved backend and a completed migration are different milestones. OMP already uses a generated command-backed provider in its native YAML. Pi and Pi-Bolt use their native provider config. The Codex and Claude Code custom gateway launchers use process-scoped credentials. OpenClaw's [native provider](../harnesses/openclaw/README.md) is registered in both profiles. Its pass integration is verified with disposable entries. Live credential cutover follows the recovery drill. Kimi live testing is deferred; Gents production qualification is outstanding. Keep the gateway's existing file-backed route until its replacement has passed rotation, recovery and consumer tests. The public CLI supports the shortcut below. Explicit `lookup` calls include richer audit metadata. [Gateway operations](gateway.md) and [OMP adapter](../harnesses/oh-my-pi/README.md).
 
 ```json
 { "apiKey": "!lonevault get ai/gateway/inference" }
@@ -71,12 +75,13 @@ Choose the runtime platform before choosing the service design. This WSL session
 
 | Path | Recommended contents and ownership |
 | --- | --- |
-| `~/.lonevault/` | Private root (0700), with public AGENTS.md, RECOVERY.md and four empty markers. The owner-only visit.log contains private metadata. |
+| `~/.lonevault/` | Private root (0700), with public AGENTS.md, README.md, RECOVERY.md and five empty markers. The owner-only visit.log contains private metadata. |
+| `~/.lonevault/keys/` | Reserved for the owner. Agents must never list or inspect its contents. The dotfiles index permits only the empty `.keep` marker. |
 | `~/.lonevault/store/` | Canonical pass store; the helper pins this location for named reads. Use `PASSWORD_STORE_DIR="$HOME/.lonevault/store"` for administration. Only its existing empty marker belongs in dotfiles. |
 | `~/.lonevault/revocations/` | GnuPG writes revocation certificates for all primary keys in the default keyring here through the native directory symlink. Only the empty marker is tracked. Copy these files separately to protected offline media. |
 | `~/.gnupg/` | Leave the GPG keyring, private key material and agent configuration in the native home. Debian-like Linux, Arch/Manjaro, WSL and macOS may use different runtime socket paths. Discover them with gpgconf rather than hard-coding or symlinking them. |
 | `~/.ssh/` | The selected layout keeps SSH configuration in `~/.ssh/` with its public selectors. Track only non-sensitive host stanzas and publishable public keys. Agent sockets are local runtime endpoints. |
-| `~/.lonevault/files/`, optional | For binary files that actually need keeping, store individually encrypted payloads or the encrypted backing files for a dedicated document vault. Ordinary files in this directory are ordinary plaintext until encrypted. Keep any decrypted mount and temporary previews outside the bare repo's tracked paths. File openings through a mount can bypass helper audit. |
+| `~/.lonevault/store/manual/` | Use `notes/` for multiline text and `files/` for PDFs and other small binary documents. Use pass to encrypt each item with the store's recipients. Managed snapshots include both. Owners open documents privately and the credential resolver declines these IDs. [Manual commands](../../.lonevault/README.md#private-notes-and-files) and [recovery on another machine](../../.lonevault/RECOVERY.md#recover-a-copied-lonevault). |
 | `~/.lonevault/ssh/`, optional | OpenSSH can read a passphrase-protected private key from here via an explicit IdentityFile, or a trusted human can load it into their SSH agent. Set directory mode 0700 and private file mode 0600. The path itself provides no additional encryption. |
 
 On WSL, prefer the Linux filesystem for private stores. A Windows SSH client has its own paths and permissions. Decide which side owns the private identity. Copy public selectors or provision a separate device identity as needed. A symlink into a private store from published dotfiles makes the target reachable to local tools. For a key already in an agent, OpenSSH can select it with its .pub file and IdentitiesOnly yes. GPG is the encryption backend for pass; SSH authentication and Git SSH signing are separate operations with separate lifetimes. [OpenSSH client configuration](https://man.openbsd.org/ssh_config.5) and [SSH agent lifetimes, confirmation and constraints](https://man.openbsd.org/ssh-add.1).
