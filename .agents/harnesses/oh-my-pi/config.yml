@@ -7,3 +7,5 @@ retry:
 skills:
   customDirectories:
     - ~/.agents/skills
+tui:
+  screen: fullscreen
