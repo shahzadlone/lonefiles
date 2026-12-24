@@ -83,6 +83,7 @@ mplayer
 mysql-workbench
 gnome-keyring
 pass
+gocryptfs
 
 breeze-gtk
 xorg-setxkbmap
